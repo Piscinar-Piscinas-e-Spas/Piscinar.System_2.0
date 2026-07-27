@@ -14,7 +14,6 @@ class CompraEntradaRepository
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        $this->ensureSchema();
         $this->auditLogger = new AuditLogger($pdo);
     }
 
@@ -520,93 +519,6 @@ class CompraEntradaRepository
             'total_vista' => (float) ($result['total_vista'] ?? 0),
             'total_parcelado' => (float) ($result['total_parcelado'] ?? 0),
         ];
-    }
-
-    private function ensureSchema(): void
-    {
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS compra_entradas (
-                id_compra_entrada INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                id_fornecedor INT UNSIGNED NOT NULL,
-                numero_nota VARCHAR(60) NOT NULL,
-                data_emissao DATE NOT NULL,
-                data_entrada DATE NOT NULL,
-                condicao_pagamento VARCHAR(20) NOT NULL DEFAULT 'vista',
-                subtotal_itens DECIMAL(12,2) NOT NULL DEFAULT 0,
-                valor_frete DECIMAL(12,2) NOT NULL DEFAULT 0,
-                valor_desconto DECIMAL(12,2) NOT NULL DEFAULT 0,
-                valor_outras_despesas DECIMAL(12,2) NOT NULL DEFAULT 0,
-                total_nota DECIMAL(12,2) NOT NULL DEFAULT 0,
-                observacoes TEXT NULL,
-                id_usuario_lancamento INT UNSIGNED NULL,
-                status VARCHAR(20) NOT NULL DEFAULT 'confirmada',
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                INDEX idx_compra_fornecedor (id_fornecedor),
-                INDEX idx_compra_data_entrada (data_entrada),
-                INDEX idx_compra_nota (numero_nota)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS compra_entrada_itens (
-                id_compra_entrada_item INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                id_compra_entrada INT UNSIGNED NOT NULL,
-                id_produto INT UNSIGNED NOT NULL,
-                descricao_snapshot VARCHAR(255) NOT NULL,
-                quantidade_total DECIMAL(12,3) NOT NULL DEFAULT 0,
-                quantidade_loja DECIMAL(12,3) NOT NULL DEFAULT 0,
-                quantidade_estoque_auxiliar DECIMAL(12,3) NOT NULL DEFAULT 0,
-                custo_unitario DECIMAL(12,4) NOT NULL DEFAULT 0,
-                subtotal_item DECIMAL(12,2) NOT NULL DEFAULT 0,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_compra_item_compra (id_compra_entrada),
-                INDEX idx_compra_item_produto (id_produto),
-                CONSTRAINT fk_compra_item_compra
-                    FOREIGN KEY (id_compra_entrada) REFERENCES compra_entradas(id_compra_entrada)
-                    ON DELETE CASCADE
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS compra_parcelas (
-                id_compra_parcela INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                id_compra_entrada INT UNSIGNED NOT NULL,
-                numero_parcela INT UNSIGNED NOT NULL,
-                vencimento DATE NOT NULL,
-                valor_parcela DECIMAL(12,2) NOT NULL DEFAULT 0,
-                tipo_pagamento_previsto VARCHAR(80) NOT NULL DEFAULT 'Boleto',
-                qtd_parcelas INT UNSIGNED NOT NULL DEFAULT 1,
-                total_parcelas DECIMAL(12,2) NOT NULL DEFAULT 0,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_compra_parcela_compra (id_compra_entrada),
-                INDEX idx_compra_parcela_vencimento (vencimento),
-                CONSTRAINT fk_compra_parcela_compra
-                    FOREIGN KEY (id_compra_entrada) REFERENCES compra_entradas(id_compra_entrada)
-                    ON DELETE CASCADE
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS estoque_movimentacoes (
-                id_estoque_movimentacao INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                id_produto INT UNSIGNED NOT NULL,
-                tipo_origem VARCHAR(40) NOT NULL,
-                id_origem INT UNSIGNED NULL,
-                id_origem_item INT UNSIGNED NULL,
-                destino_estoque VARCHAR(40) NOT NULL,
-                quantidade DECIMAL(12,3) NOT NULL DEFAULT 0,
-                custo_unitario DECIMAL(12,4) NOT NULL DEFAULT 0,
-                saldo_anterior DECIMAL(12,3) NOT NULL DEFAULT 0,
-                saldo_posterior DECIMAL(12,3) NOT NULL DEFAULT 0,
-                observacao VARCHAR(255) NULL,
-                id_usuario INT UNSIGNED NULL,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_mov_produto (id_produto),
-                INDEX idx_mov_origem (tipo_origem, id_origem),
-                INDEX idx_mov_data (created_at)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
     }
 
     private function buildFilterClause(array $filters): array

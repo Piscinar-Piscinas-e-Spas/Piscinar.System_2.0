@@ -16,7 +16,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $nextPost = app_url('index.php');
     }
 
-    $stmt = $pdo->prepare('SELECT id_usuario, usuario, nome_exibicao, senha_hash, ativo FROM usuarios WHERE usuario = :usuario LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id_usuario, usuario, nome_exibicao, perfil, senha_hash, ativo FROM usuarios WHERE usuario = :usuario LIMIT 1');
     $stmt->execute([':usuario' => $usuario]);
     $user = $stmt->fetch();
 
@@ -40,6 +40,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         'id' => (int) $user['id_usuario'],
         'usuario' => (string) $user['usuario'],
         'nome' => (string) ($user['nome_exibicao'] ?? $user['usuario']),
+        'perfil' => (string) ($user['perfil'] ?? ''),
     ];
     $_SESSION['last_activity_at'] = time();
 

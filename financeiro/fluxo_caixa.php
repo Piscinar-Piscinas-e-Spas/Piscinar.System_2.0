@@ -32,6 +32,8 @@ if ($vencimentoSelecionado !== '') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_valid_csrf();
+
     $source = (string) ($_POST['origem'] ?? '');
     $parcelaId = (int) ($_POST['parcela_id'] ?? 0);
     $action = (string) ($_POST['acao'] ?? '');
@@ -328,6 +330,7 @@ include '../includes/header.php';
                                 </td>
                                 <td>
                                     <form method="post" class="d-flex flex-column gap-2">
+                                        <?= csrf_input() ?>
                                         <input type="hidden" name="origem" value="<?= htmlspecialchars($origem, ENT_QUOTES, 'UTF-8') ?>">
                                         <input type="hidden" name="parcela_id" value="<?= (int) ($linha['parcela_id'] ?? 0) ?>">
                                         <input type="hidden" name="filtro_mes" value="<?= $mesSelecionado ?>">

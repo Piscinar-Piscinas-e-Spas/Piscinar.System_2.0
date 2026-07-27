@@ -1,9 +1,11 @@
 <?php
 include '../includes/db.php';
 require_login();
+require_once __DIR__ . '/_helpers.php';
 
 $usuario = '';
 $nomeExibicao = '';
+$perfil = usuario_perfil_padrao();
 $ativo = 1;
 $alert = null;
 $clearFormAfterSuccess = false;
@@ -15,6 +17,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
     $usuario = trim((string) ($_POST['usuario'] ?? ''));
     $nomeExibicao = trim((string) ($_POST['nome_exibicao'] ?? ''));
+    $perfil = usuario_normalizar_perfil($_POST['perfil'] ?? usuario_perfil_padrao());
     $senha = (string) ($_POST['senha'] ?? '');
     $confirmarSenha = (string) ($_POST['confirmar_senha'] ?? '');
     $ativo = isset($_POST['ativo']) ? 1 : 0;
@@ -46,10 +49,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         ];
     } else {
         try {
-            $stmt = $pdo->prepare('INSERT INTO usuarios (usuario, nome_exibicao, senha_hash, ativo) VALUES (:usuario, :nome_exibicao, :senha_hash, :ativo)');
+            $stmt = $pdo->prepare('INSERT INTO usuarios (usuario, nome_exibicao, perfil, senha_hash, ativo) VALUES (:usuario, :nome_exibicao, :perfil, :senha_hash, :ativo)');
             $stmt->execute([
                 ':usuario' => $usuario,
                 ':nome_exibicao' => $nomeExibicao !== '' ? $nomeExibicao : null,
+                ':perfil' => $perfil,
                 ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
                 ':ativo' => $ativo,
             ]);
@@ -65,6 +69,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
             $usuario = '';
             $nomeExibicao = '';
+            $perfil = usuario_perfil_padrao();
             $ativo = 0;
             $clearFormAfterSuccess = true;
             $backButtonClass = 'btn-success';
@@ -84,8 +89,11 @@ include '../includes/header.php';
 ?>
 
 <div class="card">
-    <div class="card-header">
-        <h4><i class="fas fa-user-plus me-2"></i>Cadastrar Usuario</h4>
+    <div class="card-header d-flex justify-content-between align-items-center gap-2 flex-wrap">
+        <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Cadastrar Usuario</h4>
+        <a href="<?= htmlspecialchars(app_url('usuarios/listar.php'), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i>Voltar para usuarios
+        </a>
     </div>
     <div class="card-body">
         <?php if (is_array($alert)): ?>
@@ -112,6 +120,17 @@ include '../includes/header.php';
                 </div>
             </div>
 
+            <div class="mb-3">
+                <label class="form-label" for="perfil">Perfil</label>
+                <select class="form-select" id="perfil" name="perfil" required>
+                    <?php foreach (usuario_perfis_disponiveis() as $perfilKey => $perfilLabel): ?>
+                        <option value="<?= htmlspecialchars($perfilKey, ENT_QUOTES, 'UTF-8') ?>" <?= $perfil === $perfilKey ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($perfilLabel, ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -133,7 +152,7 @@ include '../includes/header.php';
             </div>
 
             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                <a href="<?= app_url('index.php'); ?>" class="btn <?= htmlspecialchars($backButtonClass, ENT_QUOTES, 'UTF-8') ?> me-md-2">
+                <a href="<?= htmlspecialchars(app_url('usuarios/listar.php'), ENT_QUOTES, 'UTF-8') ?>" class="btn <?= htmlspecialchars($backButtonClass, ENT_QUOTES, 'UTF-8') ?> me-md-2">
                     <i class="fas fa-arrow-left me-1"></i> Voltar
                 </a>
                 <button type="submit" class="btn btn-primary">

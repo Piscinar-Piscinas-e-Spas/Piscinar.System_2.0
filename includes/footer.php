@@ -26,7 +26,7 @@
           <div class="footer-map-divider" aria-hidden="true"></div>
 
           <ul id="administrativas" class="footer-map list-unstyled mb-0">
-            <li><a href="<?= htmlspecialchars(app_url('usuarios/cadastrar.php'), ENT_QUOTES, 'UTF-8') ?>">Cadastro de usuarios</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('usuarios/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Usuarios</a></li>
             <li><a href="<?= htmlspecialchars(app_url('compras/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Compras</a></li>
             <li><a href="<?= htmlspecialchars(app_url('servicos/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Servicos</a></li>
             <li><a href="<?= htmlspecialchars(app_url('vendas/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Vendas</a></li>

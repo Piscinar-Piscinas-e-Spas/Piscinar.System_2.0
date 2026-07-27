@@ -11,7 +11,6 @@ class InventarioLogRepository
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        $this->ensureSchema();
     }
 
     public function create(array $registro): int
@@ -109,25 +108,6 @@ class InventarioLogRepository
         $registro = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $registro ?: null;
-    }
-
-    private function ensureSchema(): void
-    {
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS inventario_logs (
-                id_inventario_log INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                local_inventario VARCHAR(40) NOT NULL,
-                usuario_id INT UNSIGNED NULL,
-                usuario_nome VARCHAR(160) NULL,
-                quantidade_itens INT UNSIGNED NOT NULL DEFAULT 0,
-                quantidade_itens_alterados INT UNSIGNED NOT NULL DEFAULT 0,
-                caminho_arquivo VARCHAR(500) NOT NULL,
-                nome_arquivo VARCHAR(255) NOT NULL,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_inventario_log_data (created_at),
-                INDEX idx_inventario_log_local (local_inventario)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
     }
 
     private function isValidDate(string $value): bool

@@ -19,6 +19,7 @@ class UsuarioRepository
             'SELECT
                 id_usuario,
                 usuario,
+                perfil,
                 COALESCE(NULLIF(TRIM(nome_exibicao), ""), usuario) AS nome_exibicao
             FROM usuarios
             WHERE ativo = 1
@@ -34,6 +35,7 @@ class UsuarioRepository
             'SELECT
                 id_usuario,
                 usuario,
+                perfil,
                 COALESCE(NULLIF(TRIM(nome_exibicao), ""), usuario) AS nome_exibicao
             FROM usuarios
             WHERE id_usuario = :id_usuario

@@ -41,7 +41,7 @@ $menuSections = [
         ['href' => app_url('logistica/transferencia.php'), 'icon' => 'fas fa-right-left', 'label' => 'Transferencias', 'class' => 'btn-outline-secondary'],
     ],
     'Administrativo' => [
-        ['href' => app_url('usuarios/cadastrar.php'), 'icon' => 'fas fa-user-shield', 'label' => 'Usuarios', 'class' => 'btn-outline-dark'],
+        ['href' => app_url('usuarios/listar.php'), 'icon' => 'fas fa-user-shield', 'label' => 'Usuarios', 'class' => 'btn-outline-dark'],
         ['href' => app_url('logs/listar.php'), 'icon' => 'fas fa-clipboard-list', 'label' => 'Logs', 'class' => 'btn-outline-dark'],
     ],
 ];

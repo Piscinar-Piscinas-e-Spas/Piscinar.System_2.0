@@ -28,23 +28,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $user = $stmt->fetch();
 
             if (is_array($user) && (int) ($user['ativo'] ?? 0) === 1) {
-                $token = create_password_reset_token($pdo, (int) $user['id_usuario']);
-
-                $emailError = null;
-                $emailBody = "Solicitacao de troca de senha\n"
-                    . "Usuario: " . (string) $user['usuario'] . "\n"
-                    . "Token de aprovacao: {$token}\n"
-                    . "Validade: 15 minutos.\n";
-
-                if (!send_system_email('Piscinar - token de troca de senha', $emailBody, $emailError)) {
-                    $alert = ['type' => 'danger', 'message' => (string) $emailError];
-                } elseif (is_string($emailError) && $emailError !== '') {
-                    $alert = [
-                        'type' => 'warning',
-                        'message' => 'Token gerado com sucesso. ' . $emailError . ' Verifique o log operacional e confirme o envio ao e-mail de aprovacao ' . $approvalEmail . '.',
-                    ];
+                $limitMessage = null;
+                if (!can_create_password_reset_token($pdo, (int) $user['id_usuario'], $limitMessage)) {
+                    $alert = ['type' => 'warning', 'message' => $limitMessage ?: 'Aguarde antes de solicitar um novo token.'];
                 } else {
-                    $alert = ['type' => 'success', 'message' => 'Token gerado e enviado para o e-mail de aprovacao ' . $approvalEmail . '.'];
+                    $token = create_password_reset_token($pdo, (int) $user['id_usuario']);
+
+                    $emailError = null;
+                    $emailBody = "Solicitacao de troca de senha\n"
+                        . "Usuario: " . (string) $user['usuario'] . "\n"
+                        . "Token de aprovacao: {$token}\n"
+                        . "Validade: 15 minutos.\n";
+
+                    if (!send_system_email('Piscinar - token de troca de senha', $emailBody, $emailError)) {
+                        $alert = ['type' => 'danger', 'message' => (string) $emailError];
+                    } elseif (is_string($emailError) && $emailError !== '') {
+                        $alert = [
+                            'type' => 'warning',
+                            'message' => 'Token gerado com sucesso. ' . $emailError . ' Verifique o log operacional e confirme o envio ao e-mail de aprovacao ' . $approvalEmail . '.',
+                        ];
+                    } else {
+                        $alert = ['type' => 'success', 'message' => 'Token gerado e enviado para o e-mail de aprovacao ' . $approvalEmail . '.'];
+                    }
                 }
             } else {
                 $alert = ['type' => 'info', 'message' => 'Se o usuario existir e estiver ativo, o token sera gerado e enviado ao e-mail de aprovacao configurado.'];
@@ -70,31 +75,34 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
             if (!is_array($user) || (int) ($user['ativo'] ?? 0) !== 1) {
                 $alert = ['type' => 'danger', 'message' => 'Usuario nao encontrado ou inativo.'];
-            } elseif (!validate_password_reset_token($pdo, (int) $user['id_usuario'], $token)) {
-                $alert = ['type' => 'danger', 'message' => 'Token invalido ou expirado. Gere um novo token e tente novamente.'];
             } else {
-                $update = $pdo->prepare('UPDATE usuarios SET senha_hash = :senha_hash WHERE id_usuario = :id_usuario LIMIT 1');
-                $update->execute([
-                    ':senha_hash' => password_hash($novaSenha, PASSWORD_DEFAULT),
-                    ':id_usuario' => (int) $user['id_usuario'],
-                ]);
+                $tokenMessage = null;
+                if (!validate_password_reset_token($pdo, (int) $user['id_usuario'], $token, $tokenMessage)) {
+                    $alert = ['type' => 'danger', 'message' => $tokenMessage ?: 'Token invalido ou expirado. Gere um novo token e tente novamente.'];
+                } else {
+                    $update = $pdo->prepare('UPDATE usuarios SET senha_hash = :senha_hash WHERE id_usuario = :id_usuario LIMIT 1');
+                    $update->execute([
+                        ':senha_hash' => password_hash($novaSenha, PASSWORD_DEFAULT),
+                        ':id_usuario' => (int) $user['id_usuario'],
+                    ]);
 
-                $emailError = null;
-                $emailBody = "Senha alterada com sucesso\n"
-                    . "Usuario: " . (string) $user['usuario'] . "\n"
-                    . "Data/Hora (UTC): " . gmdate('Y-m-d H:i:s') . "\n"
-                    . "A alteracao foi aprovada com token numerico.\n";
-                send_system_email('Piscinar - senha alterada', $emailBody, $emailError);
+                    $emailError = null;
+                    $emailBody = "Senha alterada com sucesso\n"
+                        . "Usuario: " . (string) $user['usuario'] . "\n"
+                        . "Data/Hora (UTC): " . gmdate('Y-m-d H:i:s') . "\n"
+                        . "A alteracao foi aprovada com token numerico.\n";
+                    send_system_email('Piscinar - senha alterada', $emailBody, $emailError);
 
-                $alertMessage = 'Senha redefinida com sucesso. Faca login com a nova senha.';
-                if (is_string($emailError) && $emailError !== '') {
-                    $alertMessage .= ' Observacao: a confirmacao por e-mail foi registrada no log operacional de fallback.';
+                    $alertMessage = 'Senha redefinida com sucesso. Faca login com a nova senha.';
+                    if (is_string($emailError) && $emailError !== '') {
+                        $alertMessage .= ' Observacao: a confirmacao por e-mail foi registrada no log operacional de fallback.';
+                    }
+
+                    $alert = ['type' => 'success', 'message' => $alertMessage];
+                    $usuario = '';
+                    $clearFormsAfterSuccess = true;
+                    $backToLoginButtonClass = 'btn-outline-success';
                 }
-
-                $alert = ['type' => 'success', 'message' => $alertMessage];
-                $usuario = '';
-                $clearFormsAfterSuccess = true;
-                $backToLoginButtonClass = 'btn-outline-success';
             }
         }
     }

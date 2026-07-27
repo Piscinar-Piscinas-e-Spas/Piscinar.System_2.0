@@ -21,7 +21,6 @@ class DocumentStockService
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        $this->ensureSchema();
     }
 
     public function applyDocumentStock(string $tipoOrigem, int $origemId, array $itens, int $usuarioId = 0): void
@@ -259,48 +258,4 @@ class DocumentStockService
         return 'Baixa de estoque via documento #' . $origemId;
     }
 
-    private function ensureSchema(): void
-    {
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS estoque_movimentacoes (
-                id_estoque_movimentacao INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                id_produto INT UNSIGNED NOT NULL,
-                tipo_origem VARCHAR(40) NOT NULL,
-                id_origem INT UNSIGNED NULL,
-                id_origem_item INT UNSIGNED NULL,
-                destino_estoque VARCHAR(40) NOT NULL,
-                quantidade DECIMAL(12,3) NOT NULL DEFAULT 0,
-                custo_unitario DECIMAL(12,4) NOT NULL DEFAULT 0,
-                saldo_anterior DECIMAL(12,3) NOT NULL DEFAULT 0,
-                saldo_posterior DECIMAL(12,3) NOT NULL DEFAULT 0,
-                observacao VARCHAR(255) NULL,
-                id_usuario INT UNSIGNED NULL,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_mov_produto (id_produto),
-                INDEX idx_mov_origem (tipo_origem, id_origem),
-                INDEX idx_mov_data (created_at)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        $this->ensureColumnExists('estoque_movimentacoes', 'tipo_origem', "ALTER TABLE estoque_movimentacoes ADD COLUMN tipo_origem VARCHAR(40) NOT NULL AFTER id_produto");
-        $this->ensureColumnExists('estoque_movimentacoes', 'id_origem', "ALTER TABLE estoque_movimentacoes ADD COLUMN id_origem INT UNSIGNED NULL AFTER tipo_origem");
-        $this->ensureColumnExists('estoque_movimentacoes', 'id_origem_item', "ALTER TABLE estoque_movimentacoes ADD COLUMN id_origem_item INT UNSIGNED NULL AFTER id_origem");
-        $this->ensureColumnExists('estoque_movimentacoes', 'destino_estoque', "ALTER TABLE estoque_movimentacoes ADD COLUMN destino_estoque VARCHAR(40) NOT NULL DEFAULT 'loja' AFTER id_origem_item");
-        $this->ensureColumnExists('estoque_movimentacoes', 'custo_unitario', "ALTER TABLE estoque_movimentacoes ADD COLUMN custo_unitario DECIMAL(12,4) NOT NULL DEFAULT 0 AFTER quantidade");
-        $this->ensureColumnExists('estoque_movimentacoes', 'saldo_anterior', "ALTER TABLE estoque_movimentacoes ADD COLUMN saldo_anterior DECIMAL(12,3) NOT NULL DEFAULT 0 AFTER custo_unitario");
-        $this->ensureColumnExists('estoque_movimentacoes', 'saldo_posterior', "ALTER TABLE estoque_movimentacoes ADD COLUMN saldo_posterior DECIMAL(12,3) NOT NULL DEFAULT 0 AFTER saldo_anterior");
-        $this->ensureColumnExists('estoque_movimentacoes', 'observacao', "ALTER TABLE estoque_movimentacoes ADD COLUMN observacao VARCHAR(255) NULL AFTER saldo_posterior");
-        $this->ensureColumnExists('estoque_movimentacoes', 'id_usuario', "ALTER TABLE estoque_movimentacoes ADD COLUMN id_usuario INT UNSIGNED NULL AFTER observacao");
-        $this->ensureColumnExists('estoque_movimentacoes', 'created_at', "ALTER TABLE estoque_movimentacoes ADD COLUMN created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP AFTER id_usuario");
-    }
-
-    private function ensureColumnExists(string $table, string $column, string $alterSql): void
-    {
-        $stmt = $this->pdo->query(sprintf("SHOW COLUMNS FROM %s LIKE '%s'", $table, $column));
-        $exists = $stmt && $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$exists) {
-            $this->pdo->exec($alterSql);
-        }
-    }
 }

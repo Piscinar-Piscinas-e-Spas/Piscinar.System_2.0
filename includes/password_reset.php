@@ -13,29 +13,74 @@ function password_reset_env(string $key, string $default = ''): string
 
 function ensure_password_reset_table(PDO $pdo): void
 {
-    static $ensured = false;
+    // A estrutura deve existir via scripts SQL versionados.
+    // Mantemos a funcao para compatibilidade com chamadas existentes, sem DDL em runtime.
+}
 
-    if ($ensured) {
-        return;
+function password_reset_request_cooldown_seconds(): int
+{
+    return max(15, (int) password_reset_env('PASSWORD_RESET_REQUEST_COOLDOWN_SECONDS', '60'));
+}
+
+function password_reset_request_hourly_limit(): int
+{
+    return max(1, (int) password_reset_env('PASSWORD_RESET_REQUEST_HOURLY_LIMIT', '5'));
+}
+
+function password_reset_max_attempts(): int
+{
+    return max(1, (int) password_reset_env('PASSWORD_RESET_MAX_ATTEMPTS', '5'));
+}
+
+function password_reset_lock_minutes(): int
+{
+    return max(1, (int) password_reset_env('PASSWORD_RESET_LOCK_MINUTES', '15'));
+}
+
+function can_create_password_reset_token(PDO $pdo, int $userId, ?string &$message = null): bool
+{
+    ensure_password_reset_table($pdo);
+
+    $cooldownSeconds = password_reset_request_cooldown_seconds();
+    $hourlyLimit = password_reset_request_hourly_limit();
+
+    $stmtLatest = $pdo->prepare(
+        'SELECT created_at
+         FROM usuario_reset_senha_tokens
+         WHERE id_usuario = :id_usuario
+         ORDER BY id_token DESC
+         LIMIT 1'
+    );
+    $stmtLatest->execute([':id_usuario' => $userId]);
+    $latest = $stmtLatest->fetch(PDO::FETCH_ASSOC);
+
+    if (is_array($latest) && !empty($latest['created_at'])) {
+        $createdAt = strtotime((string) $latest['created_at']);
+        if ($createdAt !== false) {
+            $elapsed = time() - $createdAt;
+            if ($elapsed < $cooldownSeconds) {
+                $wait = max(1, $cooldownSeconds - $elapsed);
+                $message = 'Aguarde ' . $wait . ' segundos antes de solicitar outro token.';
+                return false;
+            }
+        }
     }
 
-    $pdo->exec(
-        'CREATE TABLE IF NOT EXISTS usuario_reset_senha_tokens (
-            id_token BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            id_usuario INT UNSIGNED NOT NULL,
-            token_hash VARCHAR(255) NOT NULL,
-            expires_at DATETIME NOT NULL,
-            used_at DATETIME DEFAULT NULL,
-            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id_token),
-            KEY idx_reset_usuario_status (id_usuario, used_at, expires_at),
-            CONSTRAINT fk_reset_usuario
-                FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
-                ON DELETE CASCADE
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4'
+    $stmtCount = $pdo->prepare(
+        'SELECT COUNT(*) AS total
+         FROM usuario_reset_senha_tokens
+         WHERE id_usuario = :id_usuario
+           AND created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR)'
     );
+    $stmtCount->execute([':id_usuario' => $userId]);
+    $row = $stmtCount->fetch(PDO::FETCH_ASSOC) ?: [];
 
-    $ensured = true;
+    if ((int) ($row['total'] ?? 0) >= $hourlyLimit) {
+        $message = 'Limite de tokens atingido. Aguarde antes de solicitar um novo token.';
+        return false;
+    }
+
+    return true;
 }
 
 function password_reset_mail_fallback_path(): string
@@ -416,7 +461,7 @@ function create_password_reset_token(PDO $pdo, int $userId): string
     $invalidate = $pdo->prepare('UPDATE usuario_reset_senha_tokens SET used_at = NOW() WHERE id_usuario = :id_usuario AND used_at IS NULL');
     $invalidate->execute([':id_usuario' => $userId]);
 
-    $insert = $pdo->prepare('INSERT INTO usuario_reset_senha_tokens (id_usuario, token_hash, expires_at) VALUES (:id_usuario, :token_hash, :expires_at)');
+    $insert = $pdo->prepare('INSERT INTO usuario_reset_senha_tokens (id_usuario, token_hash, expires_at, attempt_count) VALUES (:id_usuario, :token_hash, :expires_at, 0)');
     $insert->execute([
         ':id_usuario' => $userId,
         ':token_hash' => $tokenHash,
@@ -426,30 +471,98 @@ function create_password_reset_token(PDO $pdo, int $userId): string
     return $token;
 }
 
-function validate_password_reset_token(PDO $pdo, int $userId, string $token): bool
+function validate_password_reset_token(PDO $pdo, int $userId, string $token, ?string &$message = null): bool
 {
     ensure_password_reset_table($pdo);
 
-    $stmt = $pdo->prepare(
-        'SELECT id_token, token_hash
-         FROM usuario_reset_senha_tokens
-         WHERE id_usuario = :id_usuario
-           AND used_at IS NULL
-           AND expires_at >= NOW()
-         ORDER BY id_token DESC
-         LIMIT 5'
-    );
-    $stmt->execute([':id_usuario' => $userId]);
+    $startedTransaction = !$pdo->inTransaction();
 
-    $rows = $stmt->fetchAll();
+    try {
+        if ($startedTransaction) {
+            $pdo->beginTransaction();
+        }
 
-    foreach ($rows as $row) {
-        if (password_verify($token, (string) ($row['token_hash'] ?? ''))) {
-            $markUsed = $pdo->prepare('UPDATE usuario_reset_senha_tokens SET used_at = NOW() WHERE id_token = :id_token LIMIT 1');
+        $stmt = $pdo->prepare(
+            'SELECT id_token, token_hash, attempt_count, locked_until
+             FROM usuario_reset_senha_tokens
+             WHERE id_usuario = :id_usuario
+               AND used_at IS NULL
+               AND expires_at >= NOW()
+             ORDER BY id_token DESC
+             LIMIT 1
+             FOR UPDATE'
+        );
+        $stmt->execute([':id_usuario' => $userId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!is_array($row)) {
+            if ($startedTransaction) {
+                $pdo->commit();
+            }
+            $message = 'Token invalido ou expirado. Gere um novo token e tente novamente.';
+            return false;
+        }
+
+        $lockedUntil = trim((string) ($row['locked_until'] ?? ''));
+        if ($lockedUntil !== '' && strtotime($lockedUntil) !== false && strtotime($lockedUntil) > time()) {
+            if ($startedTransaction) {
+                $pdo->commit();
+            }
+            $message = 'Muitas tentativas invalidas. Aguarde alguns minutos e gere um novo token.';
+            return false;
+        }
+
+        if (preg_match('/^\d{6}$/', $token) === 1 && password_verify($token, (string) ($row['token_hash'] ?? ''))) {
+            $markUsed = $pdo->prepare(
+                'UPDATE usuario_reset_senha_tokens
+                 SET used_at = NOW(),
+                     last_attempt_at = NOW()
+                 WHERE id_token = :id_token
+                 LIMIT 1'
+            );
             $markUsed->execute([':id_token' => (int) $row['id_token']]);
+
+            if ($startedTransaction) {
+                $pdo->commit();
+            }
             return true;
         }
-    }
 
-    return false;
+        $attemptCount = (int) ($row['attempt_count'] ?? 0) + 1;
+        $maxAttempts = password_reset_max_attempts();
+        $lockedUntilValue = null;
+
+        if ($attemptCount >= $maxAttempts) {
+            $lockedUntilValue = (new DateTimeImmutable('+' . password_reset_lock_minutes() . ' minutes'))->format('Y-m-d H:i:s');
+            $message = 'Muitas tentativas invalidas. Gere um novo token e tente novamente em alguns minutos.';
+        } else {
+            $remaining = max(0, $maxAttempts - $attemptCount);
+            $message = 'Token invalido ou expirado. Tentativas restantes: ' . $remaining . '.';
+        }
+
+        $updateAttempt = $pdo->prepare(
+            'UPDATE usuario_reset_senha_tokens
+             SET attempt_count = :attempt_count,
+                 last_attempt_at = NOW(),
+                 locked_until = :locked_until
+             WHERE id_token = :id_token
+             LIMIT 1'
+        );
+        $updateAttempt->bindValue(':attempt_count', $attemptCount, PDO::PARAM_INT);
+        $updateAttempt->bindValue(':locked_until', $lockedUntilValue, $lockedUntilValue === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+        $updateAttempt->bindValue(':id_token', (int) $row['id_token'], PDO::PARAM_INT);
+        $updateAttempt->execute();
+
+        if ($startedTransaction) {
+            $pdo->commit();
+        }
+
+        return false;
+    } catch (Throwable $throwable) {
+        if ($startedTransaction && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        throw $throwable;
+    }
 }

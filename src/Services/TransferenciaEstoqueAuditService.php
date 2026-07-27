@@ -14,7 +14,6 @@ class TransferenciaEstoqueAuditService
     {
         $this->pdo = $pdo;
         $this->auditLogger = new AuditLogger($pdo);
-        $this->ensureSchema();
     }
 
     public function saveTransferencia(array $payload): int
@@ -92,36 +91,4 @@ class TransferenciaEstoqueAuditService
         return $transferenciaId;
     }
 
-    private function ensureSchema(): void
-    {
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS estoque_transferencias (
-                id_transferencia INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                origem_estoque VARCHAR(40) NOT NULL,
-                destino_estoque VARCHAR(40) NOT NULL,
-                usuario_id INT UNSIGNED NULL,
-                usuario_nome VARCHAR(160) NULL,
-                total_itens INT UNSIGNED NOT NULL DEFAULT 0,
-                total_quantidade DECIMAL(12,3) NOT NULL DEFAULT 0,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_transferencia_created_at (created_at)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS estoque_transferencia_itens (
-                id_transferencia_item INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                id_transferencia INT UNSIGNED NOT NULL,
-                id_produto INT UNSIGNED NOT NULL,
-                produto_nome VARCHAR(255) NOT NULL,
-                quantidade DECIMAL(12,3) NOT NULL DEFAULT 0,
-                saldo_origem_validado DECIMAL(12,3) NOT NULL DEFAULT 0,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                INDEX idx_transferencia_item_transferencia (id_transferencia),
-                CONSTRAINT fk_estoque_transferencia_item_transferencia
-                    FOREIGN KEY (id_transferencia) REFERENCES estoque_transferencias(id_transferencia)
-                    ON DELETE CASCADE
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-    }
 }

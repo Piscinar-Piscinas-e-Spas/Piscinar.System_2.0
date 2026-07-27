@@ -17,8 +17,6 @@ class VendaRepository
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        // Compat layer para bases mais antigas que ainda nao receberam colunas novas.
-        $this->ensureSchema();
         $this->auditLogger = new AuditLogger($pdo);
         $this->documentStockService = new DocumentStockService($pdo);
     }
@@ -529,50 +527,6 @@ class VendaRepository
             'total_vista' => $totalVista,
             'total_parcelado' => $totalParcelado,
         ];
-    }
-
-    private function ensureSchema(): void
-    {
-        // Ajuste automatico para base antiga nao quebrar o modulo ao subir codigo novo.
-        $stmt = $this->pdo->query("SHOW COLUMNS FROM vendas LIKE 'vendedor_id'");
-        $hasVendedorId = $stmt && $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$hasVendedorId) {
-            $this->pdo->exec(
-                "ALTER TABLE vendas
-                    ADD COLUMN vendedor_id INT UNSIGNED NULL AFTER id_cliente,
-                    ADD COLUMN vendedor_nome VARCHAR(120) NULL AFTER vendedor_id,
-                    ADD INDEX idx_vendas_vendedor_id (vendedor_id)"
-            );
-        }
-
-        $stmt = $this->pdo->query("SHOW COLUMNS FROM vendas LIKE 'vendedor_nome'");
-        $hasVendedorNome = $stmt && $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$hasVendedorNome) {
-            $this->pdo->exec(
-                "ALTER TABLE vendas
-                    ADD COLUMN vendedor_nome VARCHAR(120) NULL AFTER vendedor_id"
-            );
-        }
-
-        $stmt = $this->pdo->query("SHOW COLUMNS FROM vendas LIKE 'estoque_processado'");
-        $hasEstoqueProcessado = $stmt && $stmt->fetch(PDO::FETCH_ASSOC);
-        if (!$hasEstoqueProcessado) {
-            $this->pdo->exec(
-                "ALTER TABLE vendas
-                    ADD COLUMN estoque_processado TINYINT(1) NOT NULL DEFAULT 0 AFTER vendedor_nome"
-            );
-        }
-
-        $stmt = $this->pdo->query("SHOW COLUMNS FROM venda_itens LIKE 'origem_estoque'");
-        $hasOrigemEstoque = $stmt && $stmt->fetch(PDO::FETCH_ASSOC);
-        if (!$hasOrigemEstoque) {
-            $this->pdo->exec(
-                "ALTER TABLE venda_itens
-                    ADD COLUMN origem_estoque VARCHAR(40) NULL AFTER frete_valor"
-            );
-        }
     }
 
     private function buildFilterClause(array $filters): array

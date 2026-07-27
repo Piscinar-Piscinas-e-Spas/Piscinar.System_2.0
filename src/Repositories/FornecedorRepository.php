@@ -14,7 +14,6 @@ class FornecedorRepository
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        $this->ensureSchema();
         $this->auditLogger = new AuditLogger($pdo);
     }
 
@@ -224,46 +223,4 @@ class FornecedorRepository
         }
     }
 
-    private function ensureSchema(): void
-    {
-        $this->pdo->exec(
-            "CREATE TABLE IF NOT EXISTS fornecedores (
-                id_fornecedor INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                razao_social VARCHAR(160) NULL,
-                nome_fantasia VARCHAR(160) NULL,
-                nome_fornecedor VARCHAR(160) NOT NULL,
-                documento VARCHAR(20) NULL,
-                telefone VARCHAR(30) NULL,
-                email VARCHAR(160) NULL,
-                ativo TINYINT(1) NOT NULL DEFAULT 1,
-                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-                updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                INDEX idx_fornecedores_fantasia (nome_fantasia),
-                INDEX idx_fornecedores_razao (razao_social),
-                INDEX idx_fornecedores_nome (nome_fornecedor),
-                INDEX idx_fornecedores_documento (documento)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-        );
-
-        $hasRazaoSocial = $this->pdo->query("SHOW COLUMNS FROM fornecedores LIKE 'razao_social'")->fetch(PDO::FETCH_ASSOC);
-        if (!$hasRazaoSocial) {
-            $this->pdo->exec("ALTER TABLE fornecedores ADD COLUMN razao_social VARCHAR(160) NULL AFTER id_fornecedor");
-        }
-
-        $hasNomeFantasia = $this->pdo->query("SHOW COLUMNS FROM fornecedores LIKE 'nome_fantasia'")->fetch(PDO::FETCH_ASSOC);
-        if (!$hasNomeFantasia) {
-            $this->pdo->exec("ALTER TABLE fornecedores ADD COLUMN nome_fantasia VARCHAR(160) NULL AFTER razao_social");
-        }
-
-        $this->pdo->exec("
-            UPDATE fornecedores
-            SET
-                razao_social = COALESCE(NULLIF(TRIM(razao_social), ''), nome_fornecedor),
-                nome_fantasia = COALESCE(NULLIF(TRIM(nome_fantasia), ''), COALESCE(NULLIF(TRIM(razao_social), ''), nome_fornecedor))
-            WHERE razao_social IS NULL
-               OR TRIM(razao_social) = ''
-               OR nome_fantasia IS NULL
-               OR TRIM(nome_fantasia) = ''
-        ");
-    }
 }

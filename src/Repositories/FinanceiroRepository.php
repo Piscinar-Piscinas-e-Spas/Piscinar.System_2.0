@@ -58,7 +58,6 @@ class FinanceiroRepository
     {
         $this->pdo = $pdo;
         $this->auditLogger = new AuditLogger($pdo);
-        $this->ensurePaymentColumns();
     }
 
     public function getHistoricalSeriesBySource(): array
@@ -374,53 +373,6 @@ class FinanceiroRepository
         $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
         return (float) ($row['total'] ?? 0);
-    }
-
-    private function ensurePaymentColumns(): void
-    {
-        $definitions = [
-            'venda_parcelas' => 'ALTER TABLE venda_parcelas ADD COLUMN data_pagamento DATE NULL AFTER total_parcelas',
-            'servicos_parcelas' => 'ALTER TABLE servicos_parcelas ADD COLUMN data_pagamento DATE NULL AFTER total_parcelas',
-            'compra_parcelas' => 'ALTER TABLE compra_parcelas ADD COLUMN data_pagamento DATE NULL AFTER total_parcelas',
-        ];
-
-        foreach ($definitions as $table => $sql) {
-            if ($this->tableExists($table) && !$this->columnExists($table, 'data_pagamento')) {
-                $this->pdo->exec($sql);
-            }
-        }
-    }
-
-    private function tableExists(string $table): bool
-    {
-        $stmt = $this->pdo->prepare(
-            'SELECT COUNT(*) AS total
-             FROM information_schema.tables
-             WHERE table_schema = DATABASE()
-               AND table_name = :table_name'
-        );
-        $stmt->execute([':table_name' => $table]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
-
-        return (int) ($row['total'] ?? 0) > 0;
-    }
-
-    private function columnExists(string $table, string $column): bool
-    {
-        $stmt = $this->pdo->prepare(
-            'SELECT COUNT(*) AS total
-             FROM information_schema.columns
-             WHERE table_schema = DATABASE()
-               AND table_name = :table_name
-               AND column_name = :column_name'
-        );
-        $stmt->execute([
-            ':table_name' => $table,
-            ':column_name' => $column,
-        ]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
-
-        return (int) ($row['total'] ?? 0) > 0;
     }
 
     private function fetchParcelaSnapshot(string $sourceKey, int $parcelaId): ?array
