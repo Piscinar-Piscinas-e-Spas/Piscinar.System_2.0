@@ -1,0 +1,249 @@
+{
+    "identificador": "inventario_loja_20260731_132337_2f0a5c5b.json",
+    "usuario": {
+        "id": 9,
+        "nome": "Rodrigo Carioca"
+    },
+    "data_hora": "2026-07-31 13:23:37",
+    "local": "loja",
+    "coluna_afetada": "qtdLoja",
+    "filtros": {
+        "busca": "",
+        "grupo": "",
+        "pagina": 1,
+        "por_pagina": 25
+    },
+    "resumo": {
+        "total_itens": 25,
+        "itens_alterados": 1,
+        "soma_diferencas_positivas": 49,
+        "soma_diferencas_negativas": 0
+    },
+    "itens": [
+        {
+            "id_produto": 426,
+            "produto_nome": "ABRAÇADEIRA DE PLACA DE AQUEC. SOLAR - ACF",
+            "saldo_anterior": -2,
+            "saldo_informado": 47,
+            "diferenca": 49,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 1,
+            "produto_nome": "ACABAMENTO DRENO ANTIHAIR VINIL(RALO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 2,
+            "produto_nome": "ACABAMENTO FRONTAL SKIMMER 0,30 CM SIBRAPE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 3,
+            "produto_nome": "ADAPTADOR DE LED ROSCA P/ LISO 25MM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 374,
+            "produto_nome": "ADAPTADOR PARA LEDS ( GARRA ) INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 4,
+            "produto_nome": "ADAPTADOR ROSCA P/ MANGUEIRA",
+            "saldo_anterior": 5,
+            "saldo_informado": 5,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 5,
+            "produto_nome": "ALAVANCA P/ FILTRO DANCOR - DFR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 6,
+            "produto_nome": "ALAVANCA P/ FILTRO SIBRAPE/PENTAIR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 366,
+            "produto_nome": "ALGICIDA DE CHOQUE 1L - ULTRACLOR",
+            "saldo_anterior": 8,
+            "saldo_informado": 8,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 367,
+            "produto_nome": "ALGICIDA DE CHOQUE 1L GENCO",
+            "saldo_anterior": 18,
+            "saldo_informado": 18,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 8,
+            "produto_nome": "ALGICIDA DE MANUTENÇÃO 1L - GENCO",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 7,
+            "produto_nome": "ALGICIDA DE MANUTENÇÃO 1L - ULTRACLOR",
+            "saldo_anterior": 5,
+            "saldo_informado": 5,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 9,
+            "produto_nome": "ANALISE DE CLORO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 10,
+            "produto_nome": "ANALISE DUREZA CALCICA SOLUCAO 1",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 11,
+            "produto_nome": "ANALISE DUREZA CALCICA SOLUCAO 2",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 12,
+            "produto_nome": "ANALISE DUREZA CALCICA SOLUCAO 3",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 13,
+            "produto_nome": "ANALISE PH",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 391,
+            "produto_nome": "ANEL DE FIXAÇÃO DISPOSITIVO RETORNO/ASPIRAÇÃO/LADRAO - SIBRAPE",
+            "saldo_anterior": 36,
+            "saldo_informado": 36,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 409,
+            "produto_nome": "ANEL DE FIXAÇÃO DISPOSITIVO VINL - SODRAMAR",
+            "saldo_anterior": 19,
+            "saldo_informado": 19,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 392,
+            "produto_nome": "ANEL DE FIXAÇÃO DRENO 8 FUROS SIBRAPE NOVO",
+            "saldo_anterior": 17,
+            "saldo_informado": 17,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 14,
+            "produto_nome": "ANEL DRENO DE FUNDO NETUNO",
+            "saldo_anterior": 17,
+            "saldo_informado": 17,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 15,
+            "produto_nome": "ANEL FIXAÇÃO P/ REFLETOR (ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 16,
+            "produto_nome": "ANEL FIXAÇÃO P/ REFLETOR 6 FUROS SIBRAPE (ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 17,
+            "produto_nome": "ANEL P VEDACAO DE BOCAIS VINIL (FLANGE) NETUNO",
+            "saldo_anterior": 10,
+            "saldo_informado": 10,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 18,
+            "produto_nome": "AQUECEDOR ELÉTRICO - 13 KW LTE - 60 DE PASSAGEM - TRIF. 220V - 60 M³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        }
+    ]
+}

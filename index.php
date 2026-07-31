@@ -37,6 +37,7 @@ $menuSections = [
     ],
     'Estoque e Compras' => [
         ['href' => app_url('compras/entrada.php'), 'icon' => 'fas fa-truck-loading', 'label' => 'Entrada de Mercadoria', 'class' => 'btn-outline-success'],
+        ['href' => app_url('compras/listar.php'), 'icon' => 'fas fa-clipboard-list', 'label' => 'Gerenciamento de Compras', 'class' => 'btn-outline-primary'],
         ['href' => app_url('logistica/inventario.php'), 'icon' => 'fas fa-warehouse', 'label' => 'Gestao de Estoque', 'class' => 'btn-outline-secondary'],
         ['href' => app_url('logistica/transferencia.php'), 'icon' => 'fas fa-right-left', 'label' => 'Transferencias', 'class' => 'btn-outline-secondary'],
     ],
