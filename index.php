@@ -21,6 +21,54 @@ FROM produtos");
 
 $resumo = $resumoStmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
+$inventoryQuarterReminder = null;
+$todaySaoPaulo = new DateTimeImmutable('today', new DateTimeZone('America/Sao_Paulo'));
+$currentQuarter = (int) ceil(((int) $todaySaoPaulo->format('n')) / 3);
+$currentQuarterStartMonth = (($currentQuarter - 1) * 3) + 1;
+$currentQuarterStart = new DateTimeImmutable(
+    sprintf('%04d-%02d-01', (int) $todaySaoPaulo->format('Y'), $currentQuarterStartMonth),
+    new DateTimeZone('America/Sao_Paulo')
+);
+$currentQuarterEnd = $currentQuarterStart->modify('+3 months -1 day');
+$currentReminderStart = $currentQuarterEnd->modify('-6 days');
+
+if ($todaySaoPaulo >= $currentReminderStart) {
+    $reminderQuarterStart = $currentQuarterStart;
+    $reminderQuarterEnd = $currentQuarterEnd;
+    $reminderQuarter = $currentQuarter;
+} else {
+    $reminderQuarterStart = $currentQuarterStart->modify('-3 months');
+    $reminderQuarterEnd = $currentQuarterStart->modify('-1 day');
+    $reminderQuarter = (int) ceil(((int) $reminderQuarterStart->format('n')) / 3);
+}
+
+$reminderStart = $reminderQuarterEnd->modify('-6 days');
+$stmtInventarioRecente = $pdo->prepare(
+    'SELECT id_inventario_log
+     FROM inventario_logs
+     WHERE quantidade_itens_alterados > 0
+       AND created_at >= :reminder_start
+     ORDER BY created_at DESC
+     LIMIT 1'
+);
+$stmtInventarioRecente->execute([':reminder_start' => $reminderStart->format('Y-m-d 00:00:00')]);
+
+if (!$stmtInventarioRecente->fetchColumn()) {
+    $quarterNames = [
+        1 => 'Janeiro, Fevereiro e Marco',
+        2 => 'Abril, Maio e Junho',
+        3 => 'Julho, Agosto e Setembro',
+        4 => 'Outubro, Novembro e Dezembro',
+    ];
+
+    $inventoryQuarterReminder = [
+        'trimestre' => $reminderQuarter,
+        'periodo' => $quarterNames[$reminderQuarter],
+        'inicio_lembrete' => $reminderStart->format('d/m/Y'),
+        'fim' => $reminderQuarterEnd->format('d/m/Y'),
+    ];
+}
+
 // O menu lateral funciona como atalho por area do negocio.
 $menuSections = [
     'Operacao Comercial' => [
@@ -119,6 +167,21 @@ include 'includes/header.php';
                 <h3 class="card-title mb-0"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h3>
             </div>
             <div class="card-body">
+                <?php if ($inventoryQuarterReminder): ?>
+                    <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" role="alert">
+                        <div>
+                            <strong>Contagem de estoque pendente:</strong>
+                            desde <?= htmlspecialchars($inventoryQuarterReminder['inicio_lembrete'], ENT_QUOTES, 'UTF-8') ?>,
+                            o sistema aguarda um balanco com alteracao de produto referente ao
+                            <?= (int) $inventoryQuarterReminder['trimestre'] ?>º trimestre
+                            (<?= htmlspecialchars($inventoryQuarterReminder['periodo'], ENT_QUOTES, 'UTF-8') ?>).
+                        </div>
+                        <a href="<?= htmlspecialchars(app_url('logistica/inventario.php'), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-sm btn-warning">
+                            <i class="fas fa-warehouse me-1"></i>Abrir inventario
+                        </a>
+                    </div>
+                <?php endif; ?>
+
                 <!-- O payload JSON abastece o JS do resumo financeiro sem
                      precisar de uma segunda request so para montar os graficos -->
                 <section class="financial-summary-panel mb-4" id="financialSummaryApp" data-financial-payload='<?= htmlspecialchars(json_encode($financialPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8') ?>'>

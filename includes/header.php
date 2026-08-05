@@ -41,9 +41,9 @@
                 light: 'light',
                 dark: 'dark',
                 wellbeing: 'light',
-                'neo-neon': 'dark',
-                sunwash: 'light',
-                thermal: 'dark',
+                'night-city-corpo': 'dark',
+                'edgerunner-street': 'dark',
+                'futuristic-noir': 'dark',
                 walnut: 'light'
             };
 
@@ -73,16 +73,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap">
-    <link rel="stylesheet" class="<?php echo $styleActive; ?>" href="<?php echo app_url('assets/css/styles.css'); ?>">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Michroma&family=Noto+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap">
+    <link rel="stylesheet" class="<?php echo $styleActive; ?>" href="<?php echo app_asset_url('assets/css/styles.css'); ?>">
     <link rel="icon" type="image/x-icon" href="<?php echo app_url('assets/img/favicon.ico'); ?>">
     <?php if (!empty($extraHeadContent ?? '')): ?>
         <?= $extraHeadContent ?>
     <?php endif; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <script src="<?= htmlspecialchars(app_url('assets/js/theme_preference.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
-    <script src="<?= htmlspecialchars(app_url('assets/js/app_speech_feedback.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+    <script src="<?= htmlspecialchars(app_asset_url('assets/js/theme_preference.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+    <script src="<?= htmlspecialchars(app_asset_url('assets/js/app_speech_feedback.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 </head>
 <body>
     <?php
@@ -220,9 +220,9 @@
                             <option value="light">Claro</option>
                             <option value="dark">Escuro</option>
                             <option value="wellbeing">Bem-estar Digital</option>
-                            <option value="neo-neon">Neo-Neon / Cyber-Synth</option>
-                            <option value="sunwash">Sunwash</option>
-                            <option value="thermal">Termico / Iridescente</option>
+                            <option value="night-city-corpo">Night City Corpo</option>
+                            <option value="edgerunner-street">Edgerunner Street</option>
+                            <option value="futuristic-noir">Futuristic Noir</option>
                             <option value="walnut">Walnut Retro</option>
                         </select>
                     </div>
@@ -265,5 +265,5 @@
                 </section>
             </div>
         </div>
-        <script src="<?= htmlspecialchars(app_url('assets/js/user_settings_panel.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+        <script src="<?= htmlspecialchars(app_asset_url('assets/js/user_settings_panel.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
         <?php endif; ?>

@@ -16,6 +16,7 @@ $tituloLocal = $modo === 'barracao' ? 'Estoque Auxiliar' : 'Loja';
 $itens = $_POST['itens'] ?? [];
 $busca = trim((string) ($_POST['busca'] ?? ''));
 $grupo = trim((string) ($_POST['grupo'] ?? ''));
+$situacao = trim((string) ($_POST['situacao'] ?? ''));
 $pagina = max(1, (int) ($_POST['pagina'] ?? 1));
 $porPagina = max(1, (int) ($_POST['por_pagina'] ?? 50));
 
@@ -35,6 +36,7 @@ $redirectParams = [
     'local' => $modo,
     'busca' => $busca,
     'grupo' => $grupo,
+    'situacao' => $situacao,
     'pagina' => $pagina,
     'por_pagina' => $porPagina,
 ];

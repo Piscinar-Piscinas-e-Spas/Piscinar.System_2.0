@@ -154,3 +154,17 @@ function app_url(string $path = ''): string
 
     return ($base === '' ? '' : $base) . '/' . $path;
 }
+
+/**
+ * Monta URL de asset local com versao baseada no mtime do arquivo.
+ * Isso evita que navegadores mantenham JS/CSS antigo apos deploy.
+ */
+function app_asset_url(string $path): string
+{
+    $path = ltrim($path, '/');
+    $url = app_url($path);
+    $file = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $path);
+    $version = is_file($file) ? (string) filemtime($file) : (string) time();
+
+    return $url . (str_contains($url, '?') ? '&' : '?') . 'v=' . rawurlencode($version);
+}

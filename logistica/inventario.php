@@ -9,6 +9,20 @@ $tituloLocal = $modo === 'barracao' ? 'Estoque Auxiliar' : 'Loja';
 
 $busca = trim((string) ($_GET['busca'] ?? ''));
 $grupoFiltro = trim((string) ($_GET['grupo'] ?? ''));
+$situacaoFiltro = trim((string) ($_GET['situacao'] ?? ''));
+$situacoesPermitidas = [
+    '' => 'Todos os produtos',
+    'contagem_negativa' => 'Contagem negativa',
+    'ponto_compra' => 'Ponto de compra',
+    'estoque_minimo' => 'Estoque minimo',
+    'estoque_zero' => 'Estoque 0',
+    'movimentacao_ultimo_trimestre' => 'Movimentacoes no ultimo trimestre',
+    'movimentacao_trimestre_atual' => 'Movimentacoes no trimestre atual',
+];
+if (!array_key_exists($situacaoFiltro, $situacoesPermitidas)) {
+    $situacaoFiltro = '';
+}
+
 $pagina = max(1, (int) ($_GET['pagina'] ?? 1));
 $porPagina = (int) ($_GET['por_pagina'] ?? 25);
 $porPaginaPermitidos = [25, 50, 100, 200];
@@ -16,32 +30,126 @@ if (!in_array($porPagina, $porPaginaPermitidos, true)) {
     $porPagina = 25;
 }
 
+$hoje = new DateTimeImmutable('today', new DateTimeZone('America/Sao_Paulo'));
+$mesAtual = (int) $hoje->format('n');
+$anoAtual = (int) $hoje->format('Y');
+$trimestreAtual = (int) ceil($mesAtual / 3);
+$mesInicioTrimestre = (($trimestreAtual - 1) * 3) + 1;
+$inicioTrimestreAtual = new DateTimeImmutable(sprintf('%04d-%02d-01', $anoAtual, $mesInicioTrimestre), new DateTimeZone('America/Sao_Paulo'));
+$fimTrimestreAtual = $inicioTrimestreAtual->modify('+3 months -1 day');
+$inicioUltimoTrimestre = $inicioTrimestreAtual->modify('-3 months');
+$fimUltimoTrimestre = $inicioTrimestreAtual->modify('-1 day');
+
 $where = [];
 $params = [];
 
 if ($busca !== '') {
-    $where[] = '(nome LIKE :busca OR CAST(id AS CHAR) LIKE :busca)';
+    $where[] = '(p.nome LIKE :busca OR CAST(p.id AS CHAR) LIKE :busca)';
     $params[':busca'] = '%' . $busca . '%';
 }
 
 if ($grupoFiltro !== '') {
-    $where[] = 'grupo LIKE :grupo'; 
+    $where[] = 'p.grupo LIKE :grupo';
     $params[':grupo'] = '%' . $grupoFiltro . '%';
+}
+
+$movimentacaoExistsSql = '(
+    EXISTS (
+        SELECT 1
+        FROM compra_entrada_itens cei
+        INNER JOIN compra_entradas ce ON ce.id_compra_entrada = cei.id_compra_entrada
+        WHERE cei.id_produto = p.id
+          AND ce.data_entrada BETWEEN :movimentacao_inicio_compras AND :movimentacao_fim_compras
+    )
+    OR EXISTS (
+        SELECT 1
+        FROM venda_itens vi
+        INNER JOIN vendas v ON v.id_venda = vi.id_venda
+        WHERE vi.id_produto = p.id
+          AND v.data_venda BETWEEN :movimentacao_inicio_vendas AND :movimentacao_fim_vendas
+    )
+    OR EXISTS (
+        SELECT 1
+        FROM servicos_itens si
+        INNER JOIN servicos_pedidos sp ON sp.id_servico = si.servico_id
+        WHERE si.tipo_item = "produto"
+          AND si.produto_id = p.id
+          AND sp.data_servico BETWEEN :movimentacao_inicio_servicos AND :movimentacao_fim_servicos
+    )
+    OR EXISTS (
+        SELECT 1
+        FROM estoque_transferencia_itens eti
+        INNER JOIN estoque_transferencias et ON et.id_transferencia = eti.id_transferencia
+        WHERE eti.id_produto = p.id
+          AND DATE(et.created_at) BETWEEN :movimentacao_inicio_transferencias AND :movimentacao_fim_transferencias
+    )
+    OR EXISTS (
+        SELECT 1
+        FROM estoque_movimentacoes em
+        WHERE em.id_produto = p.id
+          AND DATE(em.created_at) BETWEEN :movimentacao_inicio_estoque AND :movimentacao_fim_estoque
+    )
+)';
+
+if ($situacaoFiltro === 'contagem_negativa') {
+    $where[] = 'COALESCE(p.' . $colunaSistema . ', 0) < 0';
+} elseif ($situacaoFiltro === 'ponto_compra') {
+    $where[] = 'p.ponto_compra IS NOT NULL
+        AND p.ponto_compra > 0
+        AND (COALESCE(p.qtdLoja, 0) + COALESCE(p.qtdEstoque, 0)) <= p.ponto_compra';
+} elseif ($situacaoFiltro === 'estoque_minimo') {
+    $where[] = 'p.estoque_minimo IS NOT NULL
+        AND p.estoque_minimo > 0
+        AND (COALESCE(p.qtdLoja, 0) + COALESCE(p.qtdEstoque, 0)) <= p.estoque_minimo';
+} elseif ($situacaoFiltro === 'estoque_zero') {
+    $where[] = 'COALESCE(p.' . $colunaSistema . ', 0) = 0';
+} elseif ($situacaoFiltro === 'movimentacao_ultimo_trimestre') {
+    $where[] = $movimentacaoExistsSql;
+    $params[':movimentacao_inicio_compras'] = $inicioUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_fim_compras'] = $fimUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_inicio_vendas'] = $inicioUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_fim_vendas'] = $fimUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_inicio_servicos'] = $inicioUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_fim_servicos'] = $fimUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_inicio_transferencias'] = $inicioUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_fim_transferencias'] = $fimUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_inicio_estoque'] = $inicioUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_fim_estoque'] = $fimUltimoTrimestre->format('Y-m-d');
+} elseif ($situacaoFiltro === 'movimentacao_trimestre_atual') {
+    $where[] = $movimentacaoExistsSql;
+    $params[':movimentacao_inicio_compras'] = $inicioTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_fim_compras'] = $fimTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_inicio_vendas'] = $inicioTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_fim_vendas'] = $fimTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_inicio_servicos'] = $inicioTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_fim_servicos'] = $fimTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_inicio_transferencias'] = $inicioTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_fim_transferencias'] = $fimTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_inicio_estoque'] = $inicioTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_fim_estoque'] = $fimTrimestreAtual->format('Y-m-d');
 }
 
 $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 
-$stmtTotal = $pdo->prepare("SELECT COUNT(*) FROM produtos {$whereSql}");
+$stmtTotal = $pdo->prepare("SELECT COUNT(*) FROM produtos p {$whereSql}");
 $stmtTotal->execute($params);
 $totalItens = (int) $stmtTotal->fetchColumn();
 $totalPaginas = max(1, (int) ceil($totalItens / $porPagina));
 $pagina = min($pagina, $totalPaginas);
 $offset = ($pagina - 1) * $porPagina;
 
-$sqlProdutos = "SELECT id, nome, grupo, qtdLoja, qtdEstoque, estoque_minimo
-                FROM produtos
+$sqlProdutos = "SELECT
+                    p.id,
+                    p.nome,
+                    p.grupo,
+                    p.qtdLoja,
+                    p.qtdEstoque,
+                    p.estoque_minimo,
+                    p.ponto_compra,
+                    (COALESCE(p.qtdLoja, 0) + COALESCE(p.qtdEstoque, 0)) AS estoque_total
+                FROM produtos p
                 {$whereSql}
-                ORDER BY nome ASC
+                ORDER BY p.nome ASC
                 LIMIT {$porPagina} OFFSET {$offset}";
 $stmtProdutos = $pdo->prepare($sqlProdutos);
 $stmtProdutos->execute($params);
@@ -79,11 +187,11 @@ include '../includes/header.php';
                 <i class="bi bi-arrow-left-right me-1"></i>Ir para Transferencias
             </a>
             <div class="btn-group inventory-toggle" role="group" aria-label="Alternar local da contagem">
-                <a href="<?= htmlspecialchars(app_url('logistica/inventario.php?' . http_build_query(['local' => 'loja', 'busca' => $busca, 'grupo' => $grupoFiltro, 'por_pagina' => $porPagina])), ENT_QUOTES, 'UTF-8') ?>"
+                <a href="<?= htmlspecialchars(app_url('logistica/inventario.php?' . http_build_query(['local' => 'loja', 'busca' => $busca, 'grupo' => $grupoFiltro, 'situacao' => $situacaoFiltro, 'por_pagina' => $porPagina])), ENT_QUOTES, 'UTF-8') ?>"
                     class="btn <?= $modo === 'loja' ? 'btn-primary' : 'btn-outline-primary' ?>">
                     <i class="bi bi-shop me-1"></i>Contar Loja
                 </a>
-                <a href="<?= htmlspecialchars(app_url('logistica/inventario.php?' . http_build_query(['local' => 'barracao', 'busca' => $busca, 'grupo' => $grupoFiltro, 'por_pagina' => $porPagina])), ENT_QUOTES, 'UTF-8') ?>"
+                <a href="<?= htmlspecialchars(app_url('logistica/inventario.php?' . http_build_query(['local' => 'barracao', 'busca' => $busca, 'grupo' => $grupoFiltro, 'situacao' => $situacaoFiltro, 'por_pagina' => $porPagina])), ENT_QUOTES, 'UTF-8') ?>"
                     class="btn <?= $modo === 'barracao' ? 'btn-primary' : 'btn-outline-primary' ?>">
                     <i class="bi bi-box-seam me-1"></i>Contar Estoque Auxiliar
                 </a>
@@ -95,12 +203,12 @@ include '../includes/header.php';
         <div class="card-body">
             <form method="get" class="row g-3 align-items-end mb-4">
                 <input type="hidden" name="local" value="<?= htmlspecialchars($modo, ENT_QUOTES, 'UTF-8') ?>">
-                <div class="col-lg-5">
+                <div class="col-lg-3">
                     <label class="form-label" for="inventario-filtro-busca">Buscar produto</label>
                     <input type="text" id="inventario-filtro-busca" name="busca" class="form-control" placeholder="Nome ou ID"
                         value="<?= htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-2">
                     <label class="form-label" for="inventario-filtro-grupo">Grupo</label>
                     <input type="text" id="inventario-filtro-grupo" name="grupo" class="form-control" list="gruposLogistica"
                         value="<?= htmlspecialchars($grupoFiltro, ENT_QUOTES, 'UTF-8') ?>" placeholder="Todos os grupos">
@@ -109,6 +217,16 @@ include '../includes/header.php';
                             <option value="<?= htmlspecialchars((string) $grupo, ENT_QUOTES, 'UTF-8') ?>">
                         <?php endforeach; ?>
                     </datalist>
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label" for="inventario-filtro-situacao">Situacao</label>
+                    <select id="inventario-filtro-situacao" name="situacao" class="form-select">
+                        <?php foreach ($situacoesPermitidas as $valor => $rotulo): ?>
+                            <option value="<?= htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') ?>" <?= $situacaoFiltro === $valor ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($rotulo, ENT_QUOTES, 'UTF-8') ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
                 <div class="col-lg-2">
                     <label class="form-label" for="inventario-filtro-por-pagina">Itens por pagina</label>
@@ -127,6 +245,9 @@ include '../includes/header.php';
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div class="text-muted">
                     Exibindo <?= count($produtos) ?> de <?= $totalItens ?> produtos para contagem em <strong><?= htmlspecialchars($tituloLocal, ENT_QUOTES, 'UTF-8') ?></strong>.
+                    <?php if ($situacaoFiltro !== ''): ?>
+                        Filtro: <strong><?= htmlspecialchars($situacoesPermitidas[$situacaoFiltro], ENT_QUOTES, 'UTF-8') ?></strong>.
+                    <?php endif; ?>
                 </div>
                 <div class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
                     Pagina <?= $pagina ?> de <?= $totalPaginas ?>
@@ -138,6 +259,7 @@ include '../includes/header.php';
                 <input type="hidden" name="local" value="<?= htmlspecialchars($modo, ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="busca" value="<?= htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="grupo" value="<?= htmlspecialchars($grupoFiltro, ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="situacao" value="<?= htmlspecialchars($situacaoFiltro, ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="por_pagina" value="<?= $porPagina ?>">
                 <input type="hidden" name="pagina" value="<?= $pagina ?>">
 
@@ -166,7 +288,11 @@ include '../includes/header.php';
                                     <td class="fw-semibold">#<?= (int) $produto['id'] ?></td>
                                     <td>
                                         <div class="fw-semibold"><?= htmlspecialchars((string) $produto['nome'], ENT_QUOTES, 'UTF-8') ?></div>
-                                        <small class="text-muted">Minimo: <?= (int) ($produto['estoque_minimo'] ?? 0) ?></small>
+                                        <small class="text-muted">
+                                            Total: <?= (int) ($produto['estoque_total'] ?? 0) ?> |
+                                            Minimo: <?= (int) ($produto['estoque_minimo'] ?? 0) ?> |
+                                            Ponto compra: <?= (int) ($produto['ponto_compra'] ?? 0) ?>
+                                        </small>
                                     </td>
                                     <td><?= htmlspecialchars((string) ($produto['grupo'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
                                     <td class="text-center">
@@ -204,7 +330,7 @@ include '../includes/header.php';
                 <nav aria-label="Paginacao do inventario" class="mt-4">
                     <ul class="pagination flex-wrap mb-0">
                         <?php
-                        $baseParams = ['local' => $modo, 'busca' => $busca, 'grupo' => $grupoFiltro, 'por_pagina' => $porPagina];
+                        $baseParams = ['local' => $modo, 'busca' => $busca, 'grupo' => $grupoFiltro, 'situacao' => $situacaoFiltro, 'por_pagina' => $porPagina];
                         $anterior = max(1, $pagina - 1);
                         $proxima = min($totalPaginas, $pagina + 1);
                         ?>

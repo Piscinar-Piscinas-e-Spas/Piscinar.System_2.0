@@ -1,0 +1,33 @@
+{
+    "identificador": "inventario_loja_20260805_181640_6f2cc669.json",
+    "usuario": {
+        "id": 9,
+        "nome": "Rodrigo Carioca"
+    },
+    "data_hora": "2026-08-05 18:16:40",
+    "local": "loja",
+    "coluna_afetada": "qtdLoja",
+    "filtros": {
+        "busca": "",
+        "grupo": "",
+        "pagina": 1,
+        "por_pagina": 200
+    },
+    "resumo": {
+        "total_itens": 1,
+        "itens_alterados": 1,
+        "soma_diferencas_positivas": 3,
+        "soma_diferencas_negativas": 0
+    },
+    "itens": [
+        {
+            "id_produto": 103,
+            "produto_nome": "CLORADOR PARA PASTILHA CLORO (MARGARIDA OU FLUTUADOR)",
+            "saldo_anterior": 3,
+            "saldo_informado": 6,
+            "diferenca": 3,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        }
+    ]
+}

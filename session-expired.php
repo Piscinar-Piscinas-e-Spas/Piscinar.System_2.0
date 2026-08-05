@@ -14,9 +14,9 @@ require_once __DIR__ . '/includes/auth.php';
             light: 'light',
             dark: 'dark',
             wellbeing: 'light',
-            'neo-neon': 'dark',
-            sunwash: 'light',
-            thermal: 'dark',
+            'night-city-corpo': 'dark',
+            'edgerunner-street': 'dark',
+            'futuristic-noir': 'dark',
             walnut: 'light'
         };
 
@@ -44,8 +44,8 @@ require_once __DIR__ . '/includes/auth.php';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap">
-    <script src="<?= htmlspecialchars(app_url('assets/js/theme_preference.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Michroma&family=Noto+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap">
+    <script src="<?= htmlspecialchars(app_asset_url('assets/js/theme_preference.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
     <style>
       :root {
         --session-expired-font-body: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -53,7 +53,7 @@ require_once __DIR__ . '/includes/auth.php';
         --session-expired-bg:
           radial-gradient(circle at top, rgba(13, 110, 253, 0.12), transparent 34%),
           linear-gradient(180deg, #f5f8ff 0%, #eef3fb 100%);
-        --session-expired-overlay: rgba(0, 0, 0, 0.35);
+        --session-expired-overlay: oklch(0% 0 0 / 0.35);
         --session-expired-modal-bg: rgba(255, 255, 255, 0.96);
         --session-expired-modal-border: rgba(13, 110, 253, 0.12);
         --session-expired-modal-shadow: 0 20px 48px rgba(18, 37, 68, 0.18);
@@ -65,8 +65,8 @@ require_once __DIR__ . '/includes/auth.php';
         --session-expired-btn-bg: linear-gradient(135deg, #2e7df6, #1f68d8);
         --session-expired-btn-hover-bg: linear-gradient(135deg, #276fdf, #1a5fc8);
         --session-expired-btn-border: #2e7df6;
-        --session-expired-btn-color: #ffffff;
-        --session-expired-btn-hover-color: #ffffff;
+        --session-expired-btn-color: oklch(100% 0 0);
+        --session-expired-btn-hover-color: oklch(100% 0 0);
         --session-expired-btn-shadow: none;
         --session-expired-btn-hover-shadow: none;
         --session-expired-title-shadow: none;
@@ -132,7 +132,7 @@ require_once __DIR__ . '/includes/auth.php';
         --session-expired-overlay: rgba(0, 0, 0, 0.58);
         --session-expired-modal-bg: rgba(11, 22, 39, 0.96);
         --session-expired-modal-border: rgba(137, 168, 216, 0.18);
-        --session-expired-modal-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+        --session-expired-modal-shadow: 0 22px 48px oklch(0% 0 0 / 0.42);
         --session-expired-heading-color: #eef4ff;
         --session-expired-text-color: #a6b9d7;
         --session-expired-header-bg: linear-gradient(135deg, rgba(84, 166, 255, 0.08), rgba(18, 151, 244, 0.08));
@@ -158,30 +158,73 @@ require_once __DIR__ . '/includes/auth.php';
         --session-expired-btn-color: oklch(98.80% 0.003 84.56);
       }
 
-      [data-app-theme="sunwash"] {
-        --session-expired-font-body: "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-        --session-expired-font-heading: "Fraunces", "Lora", Georgia, "Times New Roman", serif;
-        --session-expired-bg:
-          radial-gradient(circle at 18% 22%, oklch(63.52% 0.029 114.16 / 0.10) 0 1px, transparent 1.5px),
-          radial-gradient(circle at 68% 36%, oklch(76.20% 0.015 180.57 / 0.12) 0 1.2px, transparent 1.8px),
-          radial-gradient(circle at 42% 78%, oklch(70.22% 0.101 39.64 / 0.10) 0 1px, transparent 1.6px),
-          linear-gradient(180deg, oklch(97.26% 0.009 67.73) 0%, oklch(95.20% 0.015 58.00) 100%);
-        --session-expired-modal-bg: oklch(98.50% 0.008 67.73 / 0.96);
-        --session-expired-modal-border: oklch(84.20% 0.020 56.00);
-        --session-expired-modal-shadow: 4px 4px 0 oklch(63.52% 0.029 114.16 / 0.56);
-        --session-expired-modal-radius: 14px 10px 12px 8px;
-        --session-expired-heading-color: oklch(43.55% 0.016 23.47);
-        --session-expired-text-color: oklch(55.20% 0.013 32.00);
-        --session-expired-header-bg: linear-gradient(135deg, oklch(95.00% 0.015 180.57), oklch(92.80% 0.028 48.00));
-        --session-expired-btn-bg: linear-gradient(135deg, oklch(70.22% 0.101 39.64), oklch(76.20% 0.015 180.57));
-        --session-expired-btn-hover-bg: linear-gradient(135deg, oklch(66.80% 0.090 39.64), oklch(72.50% 0.018 180.57));
-        --session-expired-btn-border: oklch(63.52% 0.029 114.16);
-        --session-expired-btn-color: oklch(98.00% 0.010 67.73);
-        --session-expired-btn-hover-color: oklch(98.00% 0.010 67.73);
-        --session-expired-btn-shadow: 4px 4px 0 oklch(63.52% 0.029 114.16);
-        --session-expired-btn-hover-shadow: 2px 2px 0 oklch(63.52% 0.029 114.16 / 0.82);
+      [data-app-theme="night-city-corpo"],
+      [data-app-theme="edgerunner-street"],
+      [data-app-theme="futuristic-noir"] {
+        --session-expired-overlay: oklch(0% 0 0 / 0.52);
       }
 
+      [data-app-theme="night-city-corpo"] {
+        --session-expired-font-body: "Rajdhani", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+        --session-expired-font-heading: "Rajdhani", "JetBrains Mono", "Courier New", monospace;
+        --session-expired-bg: linear-gradient(180deg, oklch(15.21% 0.011 285.06) 0%, oklch(19.51% 0.016 284.82) 100%);
+        --session-expired-modal-bg: oklch(23.11% 0.019 284.80 / 0.96);
+        --session-expired-modal-border: oklch(84.42% 0.146 209.29 / 0.18);
+        --session-expired-modal-shadow: 0 0 0 1px oklch(93.05% 0.197 105.26 / 0.16), 0 18px 42px oklch(0% 0 0 / 0.42);
+        --session-expired-modal-radius: 2px;
+        --session-expired-heading-color: oklch(93.05% 0.197 105.26);
+        --session-expired-text-color: oklch(64.39% 0.031 285.49);
+        --session-expired-header-bg: repeating-linear-gradient(135deg, oklch(93.05% 0.197 105.26 / 0.22) 0 8px, oklch(84.42% 0.146 209.29 / 0.10) 8px 16px), linear-gradient(135deg, oklch(23.11% 0.019 284.80) 0%, oklch(20.01% 0.018 284.67) 100%);
+        --session-expired-btn-bg: oklch(93.05% 0.197 105.26);
+        --session-expired-btn-hover-bg: oklch(84.42% 0.146 209.29);
+        --session-expired-btn-border: oklch(93.05% 0.197 105.26);
+        --session-expired-btn-color: oklch(15.21% 0.011 285.06);
+        --session-expired-btn-hover-color: oklch(15.21% 0.011 285.06);
+        --session-expired-btn-shadow: 0 0 0 1px oklch(93.05% 0.197 105.26 / 0.10);
+        --session-expired-btn-hover-shadow: 0 0 0 1px oklch(84.42% 0.146 209.29 / 0.20);
+      }
+
+      [data-app-theme="edgerunner-street"] {
+        --session-expired-font-body: "Noto Sans", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+        --session-expired-font-heading: "Bebas Neue", "Anton", "Arial Black", sans-serif;
+        --session-expired-bg: linear-gradient(180deg, oklch(13.17% 0.066 312.07) 0%, oklch(18.69% 0.093 313.56) 100%);
+        --session-expired-modal-bg: oklch(19.65% 0.098 313.47 / 0.96);
+        --session-expired-modal-border: oklch(65.11% 0.249 5.70 / 0.24);
+        --session-expired-modal-shadow: 0 16px 0 oklch(65.11% 0.249 5.70 / 0.16), 0 22px 48px oklch(0% 0 0 / 0.38);
+        --session-expired-modal-radius: 0 18px 0 18px;
+        --session-expired-heading-color: oklch(65.11% 0.249 5.70);
+        --session-expired-text-color: oklch(71.39% 0.081 309.71);
+        --session-expired-header-bg: linear-gradient(135deg, oklch(65.11% 0.249 5.70) 0%, oklch(24.11% 0.120 312.28) 52%, oklch(84.42% 0.146 209.29) 100%);
+        --session-expired-btn-bg: oklch(65.11% 0.249 5.70);
+        --session-expired-btn-hover-bg: oklch(84.42% 0.146 209.29);
+        --session-expired-btn-border: oklch(65.11% 0.249 5.70);
+        --session-expired-btn-color: oklch(13.17% 0.066 312.07);
+        --session-expired-btn-hover-color: oklch(13.17% 0.066 312.07);
+        --session-expired-btn-shadow: 0 12px 0 oklch(65.11% 0.249 5.70 / 0.12);
+        --session-expired-btn-hover-shadow: 0 12px 0 oklch(84.42% 0.146 209.29 / 0.12);
+      }
+
+      [data-app-theme="futuristic-noir"] {
+        --session-expired-font-body: "IBM Plex Sans", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+        --session-expired-font-heading: "Michroma", "Space Grotesk", "Inter", sans-serif;
+        --session-expired-bg:
+          repeating-linear-gradient(180deg, oklch(81.24% 0.170 76.39 / 0.035) 0 1px, oklch(0% 0 0 / 0) 1px 5px),
+          linear-gradient(180deg, oklch(15.71% 0.008 248.36) 0%, oklch(22.07% 0.012 225.75) 100%);
+        --session-expired-modal-bg: oklch(23.36% 0.012 225.69 / 0.97);
+        --session-expired-modal-border: oklch(81.24% 0.170 76.39 / 0.18);
+        --session-expired-modal-shadow: 0 0 0 1px oklch(81.24% 0.170 76.39 / 0.16), 0 18px 42px oklch(0% 0 0 / 0.36);
+        --session-expired-modal-radius: 0;
+        --session-expired-heading-color: oklch(81.24% 0.170 76.39);
+        --session-expired-text-color: oklch(55.35% 0.012 229.03);
+        --session-expired-header-bg: linear-gradient(135deg, oklch(27.40% 0.015 226.63) 0%, oklch(23.36% 0.012 225.69) 100%);
+        --session-expired-btn-bg: oklch(81.24% 0.170 76.39);
+        --session-expired-btn-hover-bg: oklch(66.78% 0.103 194.97);
+        --session-expired-btn-border: oklch(81.24% 0.170 76.39);
+        --session-expired-btn-color: oklch(15.71% 0.008 248.36);
+        --session-expired-btn-hover-color: oklch(15.71% 0.008 248.36);
+        --session-expired-btn-shadow: 0 0 0 1px oklch(81.24% 0.170 76.39 / 0.10);
+        --session-expired-btn-hover-shadow: 0 0 0 1px oklch(66.78% 0.103 194.97 / 0.20);
+      }
       [data-app-theme="walnut"] {
         --session-expired-font-body: "Space Grotesk", "Nunito", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
         --session-expired-font-heading: "Playfair Display", "Fraunces", "Lora", Georgia, "Times New Roman", serif;
@@ -206,53 +249,6 @@ require_once __DIR__ . '/includes/auth.php';
         --session-expired-btn-hover-shadow: 0 16px 30px oklch(20.00% 0.028 60.00 / 0.18);
       }
 
-      [data-app-theme="neo-neon"] {
-        --session-expired-font-body: "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-        --session-expired-font-heading: "JetBrains Mono", "Fira Code", "Courier New", monospace;
-        --session-expired-bg:
-          radial-gradient(circle at top, oklch(90.80% 0.128 188.42 / 0.14), transparent 34%),
-          linear-gradient(180deg, oklch(15.51% 0.009 274.28) 0%, oklch(18.20% 0.010 271.00) 100%);
-        --session-expired-overlay: oklch(6% 0.004 270 / 0.56);
-        --session-expired-modal-bg: oklch(17.80% 0.010 270.00 / 0.96);
-        --session-expired-modal-border: oklch(90.80% 0.128 188.42 / 0.18);
-        --session-expired-modal-shadow: 0 0 0 1px oklch(87.18% 0.255 147.64 / 0.10), 0 22px 48px oklch(6% 0.004 270 / 0.64);
-        --session-expired-modal-radius: 4px;
-        --session-expired-heading-color: oklch(90.80% 0.128 188.42);
-        --session-expired-text-color: oklch(82.61% 0.002 247.84);
-        --session-expired-header-bg: linear-gradient(135deg, oklch(18.60% 0.012 270.00), oklch(21.20% 0.018 258.00));
-        --session-expired-btn-bg: transparent;
-        --session-expired-btn-hover-bg: oklch(90.80% 0.128 188.42);
-        --session-expired-btn-border: oklch(87.18% 0.255 147.64 / 0.48);
-        --session-expired-btn-color: oklch(90.80% 0.128 188.42);
-        --session-expired-btn-hover-color: oklch(15.51% 0.009 274.28);
-        --session-expired-btn-shadow: inset 0 0 0 1px oklch(87.18% 0.255 147.64 / 0.12), 0 0 12px oklch(87.18% 0.255 147.64 / 0.10);
-        --session-expired-btn-hover-shadow: 0 0 14px oklch(87.18% 0.255 147.64 / 0.22), 0 0 28px oklch(70.17% 0.322 328.36 / 0.18);
-        --session-expired-title-shadow: 0 0 10px oklch(87.18% 0.255 147.64 / 0.72), 0 0 20px oklch(87.18% 0.255 147.64 / 0.48);
-      }
-
-      [data-app-theme="thermal"] {
-        --session-expired-font-body: "Syne", "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-        --session-expired-font-heading: "Anton", "Syne", "Impact", "Arial Black", sans-serif;
-        --session-expired-bg:
-          radial-gradient(circle at 18% 22%, oklch(68.60% 0.210 41.14 / 0.42) 0, transparent 24%),
-          radial-gradient(circle at 82% 16%, oklch(58.04% 0.232 8.66 / 0.46) 0, transparent 30%),
-          linear-gradient(140deg, oklch(14.74% 0.077 303.51) 0%, oklch(20.60% 0.112 318.00) 46%, oklch(28.40% 0.166 18.00) 100%);
-        --session-expired-overlay: oklch(4% 0.010 300 / 0.36);
-        --session-expired-modal-bg: oklch(100% 0 180 / 0.10);
-        --session-expired-modal-border: oklch(100% 0 0 / 0.16);
-        --session-expired-modal-shadow: 0 18px 36px oklch(4% 0.010 300 / 0.28);
-        --session-expired-modal-filter: blur(8px);
-        --session-expired-heading-color: oklch(100% 0 0);
-        --session-expired-text-color: oklch(96% 0.010 0 / 0.82);
-        --session-expired-header-bg: linear-gradient(135deg, oklch(58.04% 0.232 8.66 / 0.30), oklch(68.60% 0.210 41.14 / 0.32));
-        --session-expired-btn-bg: linear-gradient(135deg, oklch(68.60% 0.210 41.14 / 0.84), oklch(58.04% 0.232 8.66 / 0.86));
-        --session-expired-btn-hover-bg: linear-gradient(135deg, oklch(70.20% 0.214 41.14 / 0.90), oklch(60.20% 0.236 8.66 / 0.92));
-        --session-expired-btn-border: oklch(100% 0 0 / 0.18);
-        --session-expired-btn-color: oklch(100% 0 0);
-        --session-expired-btn-hover-color: oklch(100% 0 0);
-        --session-expired-btn-shadow: 0 12px 26px oklch(58.04% 0.232 8.66 / 0.14);
-        --session-expired-btn-hover-shadow: 0 16px 30px oklch(58.04% 0.232 8.66 / 0.16);
-      }
     </style>
 </head>
 <body class="session-expired-page d-flex align-items-center justify-content-center">

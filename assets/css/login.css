@@ -5,7 +5,7 @@
     --text-900: #1f2f4b;
     --text-600: #5f6f88;
     --card-border: #e8effa;
-    --login-surface: #ffffff;
+    --login-surface: oklch(100% 0 0);
     --login-shadow: 0 16px 38px rgba(23, 50, 89, 0.08);
     --login-font-body: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     --login-font-heading: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -209,18 +209,6 @@
     }
 }
 
-@keyframes thermal-pan {
-    0% {
-        background-position: 0% 0%, 100% 0%, 50% 100%, 50% 50%;
-    }
-    50% {
-        background-position: 16% 14%, 84% 18%, 42% 76%, 46% 54%;
-    }
-    100% {
-        background-position: 4% 18%, 88% 4%, 56% 84%, 54% 48%;
-    }
-}
-
 @media (max-width: 576px) {
     .login-wrap {
         width: 100%;
@@ -265,7 +253,7 @@
 [data-bs-theme="dark"] .login-card {
     background: rgba(11, 22, 39, 0.94);
     border-color: rgba(137, 168, 216, 0.2);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+    box-shadow: 0 22px 48px oklch(0% 0 0 / 0.36);
 }
 
 [data-bs-theme="dark"] .login-brand h1 {
@@ -401,128 +389,232 @@
     color: oklch(43.50% 0.020 145.18);
 }
 
-[data-app-theme="sunwash"] .login-page {
-    --brand-500: oklch(70.22% 0.101 39.64);
-    --brand-600: oklch(66.80% 0.090 39.64);
-    --brand-100: oklch(76.20% 0.015 180.57);
-    --text-900: oklch(43.55% 0.016 23.47);
-    --text-600: oklch(55.20% 0.013 32.00);
-    --card-border: oklch(84.20% 0.020 56.00);
-    --login-surface: oklch(98.50% 0.008 67.73);
-    --login-shadow: 4px 4px 0 oklch(63.52% 0.029 114.16 / 0.56);
-    --login-font-body: "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    --login-font-heading: "Fraunces", "Lora", Georgia, "Times New Roman", serif;
-    background-color: oklch(97.26% 0.009 67.73);
-    background-image:
-      radial-gradient(circle at 18% 22%, oklch(63.52% 0.029 114.16 / 0.12) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 68% 36%, oklch(76.20% 0.015 180.57 / 0.12) 0 1.2px, transparent 1.8px),
-      radial-gradient(circle at 42% 78%, oklch(70.22% 0.101 39.64 / 0.10) 0 1px, transparent 1.6px),
-      linear-gradient(180deg, oklch(98.20% 0.008 67.73) 0%, oklch(95.20% 0.015 58.00) 100%);
-    background-size: 180px 180px, 200px 200px, 160px 160px, auto;
+[data-app-theme="night-city-corpo"] .login-page {
+    --app-font-body: "Rajdhani", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+    --app-font-heading: "Rajdhani", "JetBrains Mono", "Courier New", monospace;
+    --app-body-bg: oklch(15.21% 0.011 285.06);
+    --app-surface-1: oklch(23.11% 0.019 284.80);
+    --app-border-color: oklch(93.05% 0.197 105.26 / 0.24);
+    --app-panel-card-bg: oklch(23.11% 0.019 284.80 / 0.96);
+    --app-panel-card-border: oklch(84.42% 0.146 209.29 / 0.18);
+    --app-card-shadow: 0 0 0 1px oklch(93.05% 0.197 105.26 / 0.10);
+    --app-card-shadow-strong: 0 0 0 1px oklch(93.05% 0.197 105.26 / 0.16), 0 18px 42px oklch(0% 0 0 / 0.42);
+    --app-cyber-primary: oklch(93.05% 0.197 105.26);
+    --app-cyber-secondary: oklch(84.42% 0.146 209.29);
+    --app-cyber-contrast: oklch(15.21% 0.011 285.06);
+    --app-cyber-bg: linear-gradient(180deg, oklch(15.21% 0.011 285.06) 0%, oklch(19.51% 0.016 284.82) 100%);
+    --app-theme-radius: 2px;
+    --app-theme-button-radius: 2px;
+    --bs-body-color: oklch(95.50% 0.007 268.55);
+    --bs-secondary-color: oklch(64.39% 0.031 285.49);
+    --bs-emphasis-color: oklch(100% 0 0);
+    --brand-500: var(--app-cyber-primary);
+    --brand-600: var(--app-cyber-secondary);
+    --brand-100: color-mix(in oklch, var(--app-cyber-primary) 18%, oklch(0% 0 0 / 0));
+    --text-900: var(--bs-emphasis-color);
+    --text-600: var(--bs-secondary-color);
+    --card-border: var(--app-panel-card-border);
+    --login-surface: var(--app-panel-card-bg);
+    --login-shadow: var(--app-card-shadow-strong);
+    --login-font-body: var(--app-font-body);
+    --login-font-heading: var(--app-font-heading);
+    background-color: var(--app-body-bg);
+    background-image: var(--app-cyber-bg);
 }
 
-[data-app-theme="sunwash"] .login-card {
-    background: oklch(98.50% 0.008 67.73 / 0.96);
-    border: 2px solid oklch(84.20% 0.020 56.00);
-    border-radius: 14px 10px 12px 8px;
-    box-shadow: 4px 4px 0 oklch(63.52% 0.029 114.16 / 0.56);
+[data-app-theme="edgerunner-street"] .login-page {
+    --app-font-body: "Noto Sans", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+    --app-font-heading: "Bebas Neue", "Anton", "Arial Black", sans-serif;
+    --app-body-bg: oklch(13.17% 0.066 312.07);
+    --app-surface-1: oklch(19.65% 0.098 313.47);
+    --app-border-color: oklch(65.11% 0.249 5.70 / 0.26);
+    --app-panel-card-bg: oklch(19.65% 0.098 313.47 / 0.96);
+    --app-panel-card-border: oklch(65.11% 0.249 5.70 / 0.24);
+    --app-card-shadow: 0 12px 0 oklch(65.11% 0.249 5.70 / 0.12);
+    --app-card-shadow-strong: 0 16px 0 oklch(65.11% 0.249 5.70 / 0.16), 0 22px 48px oklch(0% 0 0 / 0.38);
+    --app-cyber-primary: oklch(65.11% 0.249 5.70);
+    --app-cyber-secondary: oklch(84.42% 0.146 209.29);
+    --app-cyber-contrast: oklch(13.17% 0.066 312.07);
+    --app-cyber-bg: linear-gradient(180deg, oklch(13.17% 0.066 312.07) 0%, oklch(18.69% 0.093 313.56) 100%);
+    --app-theme-radius: 0 18px 0 18px;
+    --app-theme-button-radius: 0 16px 0 16px;
+    --bs-body-color: oklch(95.64% 0.027 309.22);
+    --bs-secondary-color: oklch(71.39% 0.081 309.71);
+    --bs-emphasis-color: oklch(100% 0 0);
+    --brand-500: var(--app-cyber-primary);
+    --brand-600: var(--app-cyber-secondary);
+    --brand-100: color-mix(in oklch, var(--app-cyber-primary) 18%, oklch(0% 0 0 / 0));
+    --text-900: var(--bs-emphasis-color);
+    --text-600: var(--bs-secondary-color);
+    --card-border: var(--app-panel-card-border);
+    --login-surface: var(--app-panel-card-bg);
+    --login-shadow: var(--app-card-shadow-strong);
+    --login-font-body: var(--app-font-body);
+    --login-font-heading: var(--app-font-heading);
+    background-color: var(--app-body-bg);
+    background-image: var(--app-cyber-bg);
 }
 
-[data-app-theme="sunwash"] .login-brand h1,
-[data-app-theme="sunwash"] .login-brand span {
-    color: oklch(43.55% 0.016 23.47);
+[data-app-theme="futuristic-noir"] .login-page {
+    --app-font-body: "IBM Plex Sans", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+    --app-font-heading: "Michroma", "Space Grotesk", "Inter", sans-serif;
+    --app-body-bg: oklch(15.71% 0.008 248.36);
+    --app-surface-1: oklch(23.36% 0.012 225.69);
+    --app-border-color: oklch(81.24% 0.170 76.39 / 0.22);
+    --app-panel-card-bg: oklch(23.36% 0.012 225.69 / 0.97);
+    --app-panel-card-border: oklch(81.24% 0.170 76.39 / 0.18);
+    --app-card-shadow: 0 0 0 1px oklch(81.24% 0.170 76.39 / 0.10);
+    --app-card-shadow-strong: 0 0 0 1px oklch(81.24% 0.170 76.39 / 0.16), 0 18px 42px oklch(0% 0 0 / 0.36);
+    --app-cyber-primary: oklch(81.24% 0.170 76.39);
+    --app-cyber-secondary: oklch(66.78% 0.103 194.97);
+    --app-cyber-contrast: oklch(15.71% 0.008 248.36);
+    --app-cyber-bg: linear-gradient(180deg, oklch(15.71% 0.008 248.36) 0%, oklch(22.07% 0.012 225.75) 100%);
+    --app-theme-radius: 0;
+    --app-theme-button-radius: 0;
+    --bs-body-color: oklch(86.67% 0.021 91.60);
+    --bs-secondary-color: oklch(55.35% 0.012 229.03);
+    --bs-emphasis-color: oklch(94.97% 0.021 88.72);
+    --brand-500: var(--app-cyber-primary);
+    --brand-600: var(--app-cyber-secondary);
+    --brand-100: color-mix(in oklch, var(--app-cyber-primary) 18%, oklch(0% 0 0 / 0));
+    --text-900: var(--bs-emphasis-color);
+    --text-600: var(--bs-secondary-color);
+    --card-border: var(--app-panel-card-border);
+    --login-surface: var(--app-panel-card-bg);
+    --login-shadow: var(--app-card-shadow-strong);
+    --login-font-body: var(--app-font-body);
+    --login-font-heading: var(--app-font-heading);
+    background-color: var(--app-body-bg);
+    background-image: repeating-linear-gradient(180deg, oklch(81.24% 0.170 76.39 / 0.035) 0 1px, oklch(0% 0 0 / 0) 1px 5px), var(--app-cyber-bg);
 }
 
-[data-app-theme="sunwash"] .login-brand p,
-[data-app-theme="sunwash"] .form-label {
-    color: oklch(55.20% 0.013 32.00);
+[data-app-theme="night-city-corpo"] .login-card,
+[data-app-theme="edgerunner-street"] .login-card,
+[data-app-theme="futuristic-noir"] .login-card {
+    background: var(--login-surface);
+    border-color: var(--card-border);
+    border-radius: var(--app-theme-radius);
+    box-shadow: var(--login-shadow);
 }
 
-[data-app-theme="sunwash"] .field-wrap .form-control,
-[data-app-theme="sunwash"] .field-wrap .input-group .btn {
-    border: 2px solid oklch(84.20% 0.020 56.00);
-    background-color: oklch(98.60% 0.008 67.73);
-    color: oklch(43.55% 0.016 23.47);
-    border-radius: 12px 8px 12px 6px;
+[data-app-theme="night-city-corpo"] .login-brand h1,
+[data-app-theme="night-city-corpo"] .login-brand span,
+[data-app-theme="night-city-corpo"] .forgot-password-link,
+[data-app-theme="edgerunner-street"] .login-brand h1,
+[data-app-theme="edgerunner-street"] .login-brand span,
+[data-app-theme="edgerunner-street"] .forgot-password-link,
+[data-app-theme="futuristic-noir"] .login-brand h1,
+[data-app-theme="futuristic-noir"] .login-brand span,
+[data-app-theme="futuristic-noir"] .forgot-password-link {
+    color: var(--app-cyber-primary);
+    font-family: var(--app-font-heading);
+    letter-spacing: 0;
+    text-transform: uppercase;
 }
 
-[data-app-theme="sunwash"] .field-wrap .form-control::placeholder {
-    color: oklch(55.20% 0.013 32.00);
+[data-app-theme="night-city-corpo"] .login-brand p,
+[data-app-theme="night-city-corpo"] .form-label,
+[data-app-theme="edgerunner-street"] .login-brand p,
+[data-app-theme="edgerunner-street"] .form-label,
+[data-app-theme="futuristic-noir"] .login-brand p,
+[data-app-theme="futuristic-noir"] .form-label {
+    color: var(--bs-secondary-color);
+    font-family: var(--app-font-body);
 }
 
-[data-app-theme="sunwash"] .field-wrap .form-control:focus {
-    border-color: oklch(70.22% 0.101 39.64);
-    box-shadow: 4px 4px 0 oklch(76.20% 0.015 180.57 / 0.52);
+[data-app-theme="night-city-corpo"] .lp-logo-ring,
+[data-app-theme="edgerunner-street"] .lp-logo-ring,
+[data-app-theme="futuristic-noir"] .lp-logo-ring {
+    background: var(--app-surface-1);
+    border-color: var(--app-panel-card-border);
+    border-radius: var(--app-theme-radius);
+    box-shadow: var(--app-card-shadow);
 }
 
-[data-app-theme="sunwash"] .lp-logo-ring {
-    border-color: oklch(76.20% 0.015 180.57 / 0.36);
-    background: oklch(98.50% 0.008 67.73 / 0.86);
-    box-shadow:
-      4px 4px 0 oklch(63.52% 0.029 114.16 / 0.42),
-      0 0 0 6px oklch(76.20% 0.015 180.57 / 0.10);
+[data-app-theme="night-city-corpo"] .lp-orbit,
+[data-app-theme="edgerunner-street"] .lp-orbit,
+[data-app-theme="futuristic-noir"] .lp-orbit {
+    border-color: color-mix(in oklch, var(--app-cyber-secondary) 24%, oklch(0% 0 0 / 0));
 }
 
-[data-app-theme="sunwash"] .lp-orbit {
-    border-color: oklch(70.22% 0.101 39.64 / 0.18);
+[data-app-theme="night-city-corpo"] .field-wrap .form-control,
+[data-app-theme="night-city-corpo"] .field-wrap .input-group .btn,
+[data-app-theme="edgerunner-street"] .field-wrap .form-control,
+[data-app-theme="edgerunner-street"] .field-wrap .input-group .btn,
+[data-app-theme="futuristic-noir"] .field-wrap .form-control,
+[data-app-theme="futuristic-noir"] .field-wrap .input-group .btn {
+    background-color: var(--app-surface-1);
+    border-color: var(--app-border-color);
+    border-radius: var(--app-theme-button-radius);
+    color: var(--bs-body-color);
 }
 
-[data-app-theme="sunwash"] .login-page .btn-primary,
-[data-app-theme="sunwash"] #btnEntrar {
-    background: linear-gradient(135deg, oklch(70.22% 0.101 39.64), oklch(76.20% 0.015 180.57));
-    border: 2px solid oklch(63.52% 0.029 114.16);
-    box-shadow: 4px 4px 0 oklch(63.52% 0.029 114.16);
-    border-radius: 12px 8px 12px 6px;
+[data-app-theme="night-city-corpo"] .field-wrap .form-control::placeholder,
+[data-app-theme="edgerunner-street"] .field-wrap .form-control::placeholder,
+[data-app-theme="futuristic-noir"] .field-wrap .form-control::placeholder {
+    color: var(--bs-secondary-color);
 }
 
-[data-app-theme="sunwash"] .login-page .btn-primary:hover,
-[data-app-theme="sunwash"] .login-page .btn-primary:focus,
-[data-app-theme="sunwash"] #btnEntrar:hover,
-[data-app-theme="sunwash"] #btnEntrar:focus {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 oklch(63.52% 0.029 114.16 / 0.82);
+[data-app-theme="night-city-corpo"] .field-wrap .form-control:focus,
+[data-app-theme="edgerunner-street"] .field-wrap .form-control:focus,
+[data-app-theme="futuristic-noir"] .field-wrap .form-control:focus {
+    border-color: var(--app-cyber-secondary);
+    box-shadow: 0 0 0 0.18rem color-mix(in oklch, var(--app-cyber-secondary) 18%, oklch(0% 0 0 / 0));
+}
+
+[data-app-theme="night-city-corpo"] .login-page .btn-primary,
+[data-app-theme="night-city-corpo"] #btnEntrar,
+[data-app-theme="edgerunner-street"] .login-page .btn-primary,
+[data-app-theme="edgerunner-street"] #btnEntrar,
+[data-app-theme="futuristic-noir"] .login-page .btn-primary,
+[data-app-theme="futuristic-noir"] #btnEntrar {
+    background: var(--app-cyber-primary);
+    border-color: var(--app-cyber-primary);
+    border-radius: var(--app-theme-button-radius);
+    box-shadow: var(--app-card-shadow);
+    color: var(--app-cyber-contrast);
+    font-family: var(--app-font-heading);
+    text-transform: uppercase;
+}
+
+[data-app-theme="night-city-corpo"] .login-page .btn-primary:hover,
+[data-app-theme="night-city-corpo"] .login-page .btn-primary:focus,
+[data-app-theme="night-city-corpo"] #btnEntrar:hover,
+[data-app-theme="night-city-corpo"] #btnEntrar:focus,
+[data-app-theme="edgerunner-street"] .login-page .btn-primary:hover,
+[data-app-theme="edgerunner-street"] .login-page .btn-primary:focus,
+[data-app-theme="edgerunner-street"] #btnEntrar:hover,
+[data-app-theme="edgerunner-street"] #btnEntrar:focus,
+[data-app-theme="futuristic-noir"] .login-page .btn-primary:hover,
+[data-app-theme="futuristic-noir"] .login-page .btn-primary:focus,
+[data-app-theme="futuristic-noir"] #btnEntrar:hover,
+[data-app-theme="futuristic-noir"] #btnEntrar:focus {
+    background: var(--app-cyber-secondary);
+    border-color: var(--app-cyber-secondary);
+    color: var(--app-cyber-contrast);
     filter: none;
 }
 
-[data-app-theme="sunwash"] .login-page .btn-outline-secondary,
-[data-app-theme="sunwash"] .login-page .btn-outline-success {
-    background: oklch(98.60% 0.008 67.73);
-    border: 2px solid oklch(63.52% 0.029 114.16);
-    border-radius: 12px 8px 12px 6px;
-    box-shadow: 4px 4px 0 oklch(63.52% 0.029 114.16 / 0.72);
+[data-app-theme="night-city-corpo"] .login-page .btn-outline-secondary,
+[data-app-theme="night-city-corpo"] .login-page .btn-outline-success,
+[data-app-theme="edgerunner-street"] .login-page .btn-outline-secondary,
+[data-app-theme="edgerunner-street"] .login-page .btn-outline-success,
+[data-app-theme="futuristic-noir"] .login-page .btn-outline-secondary,
+[data-app-theme="futuristic-noir"] .login-page .btn-outline-success {
+    background: oklch(0% 0 0 / 0);
+    border-color: var(--app-cyber-secondary);
+    border-radius: var(--app-theme-button-radius);
+    color: var(--app-cyber-secondary);
 }
 
-[data-app-theme="sunwash"] .login-page .btn-outline-secondary {
-    color: oklch(43.55% 0.016 23.47);
+[data-app-theme="night-city-corpo"] .alert,
+[data-app-theme="edgerunner-street"] .alert,
+[data-app-theme="futuristic-noir"] .alert {
+    background: var(--app-surface-1);
+    border-color: var(--app-border-color);
+    border-radius: var(--app-theme-radius);
+    color: var(--bs-body-color);
 }
-
-[data-app-theme="sunwash"] .login-page .btn-outline-success {
-    color: oklch(63.52% 0.029 114.16);
-}
-
-[data-app-theme="sunwash"] .login-page .btn-outline-secondary:hover,
-[data-app-theme="sunwash"] .login-page .btn-outline-secondary:focus,
-[data-app-theme="sunwash"] .login-page .btn-outline-success:hover,
-[data-app-theme="sunwash"] .login-page .btn-outline-success:focus {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 oklch(63.52% 0.029 114.16 / 0.82);
-}
-
-[data-app-theme="sunwash"] .forgot-password-link {
-    color: oklch(63.52% 0.029 114.16);
-}
-
-[data-app-theme="sunwash"] .alert {
-    border-radius: 12px 8px 12px 6px;
-    border: 2px solid oklch(84.20% 0.020 56.00);
-}
-
-[data-app-theme="sunwash"] .alert-info,
-[data-app-theme="sunwash"] .alert-success {
-    background-color: oklch(95.00% 0.015 180.57);
-    color: oklch(43.55% 0.016 23.47);
-}
-
 [data-app-theme="walnut"] .login-page {
     --brand-500: oklch(65.32% 0.120 57.87);
     --brand-600: oklch(29.54% 0.039 60.56);
@@ -664,228 +756,4 @@
 [data-app-theme="walnut"] .alert-success {
     background-color: oklch(94.40% 0.018 69.00);
     color: oklch(29.54% 0.039 60.56);
-}
-
-[data-app-theme="neo-neon"] .login-page {
-    --brand-500: oklch(90.80% 0.128 188.42);
-    --brand-600: oklch(87.18% 0.255 147.64);
-    --brand-100: oklch(87.18% 0.255 147.64 / 0.18);
-    --text-900: oklch(82.61% 0.002 247.84);
-    --text-600: oklch(70.00% 0.010 247.84);
-    --card-border: oklch(90.80% 0.128 188.42 / 0.18);
-    --login-surface: oklch(17.80% 0.010 270.00 / 0.96);
-    --login-shadow: 0 0 0 1px oklch(87.18% 0.255 147.64 / 0.10), 0 22px 48px oklch(6% 0.004 270 / 0.64);
-    --login-font-body: "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    --login-font-heading: "JetBrains Mono", "Fira Code", "Courier New", monospace;
-    background-color: oklch(15.51% 0.009 274.28);
-    background-image:
-      linear-gradient(oklch(87.18% 0.255 147.64 / 0.10) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(70.17% 0.322 328.36 / 0.10) 1px, transparent 1px);
-}
-
-[data-app-theme="neo-neon"] .login-card {
-    border-color: oklch(90.80% 0.128 188.42 / 0.18);
-    border-radius: 4px;
-    box-shadow:
-      0 0 0 1px oklch(87.18% 0.255 147.64 / 0.10),
-      0 22px 48px oklch(6% 0.004 270 / 0.64),
-      0 0 24px oklch(87.18% 0.255 147.64 / 0.08);
-}
-
-[data-app-theme="neo-neon"] .login-brand h1,
-[data-app-theme="neo-neon"] .login-brand span,
-[data-app-theme="neo-neon"] .forgot-password-link {
-    color: oklch(90.80% 0.128 188.42);
-    text-shadow: 0 0 10px oklch(87.18% 0.255 147.64 / 0.72), 0 0 20px oklch(87.18% 0.255 147.64 / 0.48);
-}
-
-[data-app-theme="neo-neon"] .login-brand p,
-[data-app-theme="neo-neon"] .form-label {
-    color: oklch(70.00% 0.010 247.84);
-}
-
-[data-app-theme="neo-neon"] .lp-logo-ring {
-    border-color: oklch(90.80% 0.128 188.42 / 0.30);
-    background: oklch(18.20% 0.010 271.00 / 0.86);
-    box-shadow:
-      0 10px 36px oklch(6% 0.004 270 / 0.54),
-      0 0 0 6px oklch(90.80% 0.128 188.42 / 0.06),
-      0 0 22px oklch(87.18% 0.255 147.64 / 0.12);
-}
-
-[data-app-theme="neo-neon"] .lp-orbit {
-    border-color: oklch(90.80% 0.128 188.42 / 0.18);
-}
-
-[data-app-theme="neo-neon"] .field-wrap .form-control,
-[data-app-theme="neo-neon"] .field-wrap .input-group .btn {
-    border-color: oklch(90.80% 0.128 188.42 / 0.18);
-    background-color: oklch(18.20% 0.010 271.00);
-    color: oklch(82.61% 0.002 247.84);
-    border-radius: 4px;
-}
-
-[data-app-theme="neo-neon"] .field-wrap .form-control::placeholder {
-    color: oklch(66.00% 0.010 247.84);
-}
-
-[data-app-theme="neo-neon"] .field-wrap .form-control:focus {
-    border-color: oklch(87.18% 0.255 147.64 / 0.48);
-    box-shadow: 0 0 0 0.18rem oklch(87.18% 0.255 147.64 / 0.14), 0 0 18px oklch(90.80% 0.128 188.42 / 0.08);
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-primary,
-[data-app-theme="neo-neon"] #btnEntrar {
-    background: transparent;
-    border: 1px solid oklch(87.18% 0.255 147.64 / 0.48);
-    box-shadow:
-      inset 0 0 0 1px oklch(87.18% 0.255 147.64 / 0.12),
-      0 0 12px oklch(87.18% 0.255 147.64 / 0.10);
-    color: oklch(90.80% 0.128 188.42);
-    border-radius: 4px;
-    text-shadow: 0 0 10px oklch(87.18% 0.255 147.64 / 0.34);
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-primary:hover,
-[data-app-theme="neo-neon"] .login-page .btn-primary:focus,
-[data-app-theme="neo-neon"] #btnEntrar:hover,
-[data-app-theme="neo-neon"] #btnEntrar:focus {
-    background: oklch(90.80% 0.128 188.42);
-    border-color: oklch(90.80% 0.128 188.42);
-    box-shadow:
-      0 0 14px oklch(87.18% 0.255 147.64 / 0.22),
-      0 0 28px oklch(70.17% 0.322 328.36 / 0.18);
-    color: oklch(15.51% 0.009 274.28);
-    text-shadow: none;
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-outline-secondary,
-[data-app-theme="neo-neon"] .login-page .btn-outline-success {
-    background: transparent;
-    border-radius: 4px;
-    box-shadow: inset 0 0 0 1px oklch(90.80% 0.128 188.42 / 0.10), 0 0 10px oklch(90.80% 0.128 188.42 / 0.06);
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-outline-secondary {
-    color: oklch(82.61% 0.002 247.84);
-    border-color: oklch(90.80% 0.128 188.42 / 0.20);
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-outline-secondary:hover,
-[data-app-theme="neo-neon"] .login-page .btn-outline-secondary:focus {
-    background: oklch(90.80% 0.128 188.42 / 0.12);
-    border-color: oklch(90.80% 0.128 188.42 / 0.34);
-    color: oklch(90.80% 0.128 188.42);
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-outline-success {
-    color: oklch(87.18% 0.255 147.64);
-    border-color: oklch(87.18% 0.255 147.64 / 0.28);
-}
-
-[data-app-theme="neo-neon"] .login-page .btn-outline-success:hover,
-[data-app-theme="neo-neon"] .login-page .btn-outline-success:focus {
-    background: oklch(87.18% 0.255 147.64 / 0.14);
-    border-color: oklch(87.18% 0.255 147.64 / 0.40);
-    color: oklch(90.80% 0.128 188.42);
-}
-
-[data-app-theme="thermal"] .login-page {
-    --brand-500: oklch(68.60% 0.210 41.14);
-    --brand-600: oklch(58.04% 0.232 8.66);
-    --brand-100: oklch(100% 0 0 / 0.16);
-    --text-900: oklch(100% 0 0);
-    --text-600: oklch(96% 0.010 0 / 0.82);
-    --card-border: oklch(100% 0 0 / 0.16);
-    --login-surface: oklch(100% 0 180 / 0.10);
-    --login-shadow: 0 24px 48px oklch(4% 0.010 300 / 0.36);
-    --login-font-body: "Syne", "Space Grotesk", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    --login-font-heading: "Anton", "Syne", "Impact", "Arial Black", sans-serif;
-    background-color: oklch(14.74% 0.077 303.51);
-    background-image:
-      radial-gradient(circle at 18% 22%, oklch(68.60% 0.210 41.14 / 0.42) 0, transparent 24%),
-      radial-gradient(circle at 82% 16%, oklch(58.04% 0.232 8.66 / 0.46) 0, transparent 30%),
-      linear-gradient(140deg, oklch(14.74% 0.077 303.51) 0%, oklch(20.60% 0.112 318.00) 46%, oklch(28.40% 0.166 18.00) 100%);
-    background-size: auto, auto, 100% 100%;
-    animation: none;
-}
-
-[data-app-theme="thermal"] .login-card {
-    background: oklch(100% 0 180 / 0.10);
-    border-color: oklch(100% 0 0 / 0.16);
-    box-shadow: 0 18px 36px oklch(4% 0.010 300 / 0.28);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-
-[data-app-theme="thermal"] .login-brand h1,
-[data-app-theme="thermal"] .login-brand span,
-[data-app-theme="thermal"] .forgot-password-link {
-    color: oklch(100% 0 0);
-}
-
-[data-app-theme="thermal"] .login-brand p,
-[data-app-theme="thermal"] .form-label {
-    color: oklch(96% 0.010 0 / 0.82);
-}
-
-[data-app-theme="thermal"] .lp-logo-ring {
-    border-color: oklch(100% 0 0 / 0.16);
-    background: oklch(100% 0 180 / 0.10);
-    box-shadow:
-      0 12px 36px oklch(4% 0.010 300 / 0.34),
-      0 0 0 6px oklch(100% 0 0 / 0.06);
-}
-
-[data-app-theme="thermal"] .lp-orbit {
-    border-color: oklch(100% 0 0 / 0.14);
-}
-
-[data-app-theme="thermal"] .field-wrap .form-control,
-[data-app-theme="thermal"] .field-wrap .input-group .btn {
-    border-color: oklch(100% 0 0 / 0.16);
-    background: oklch(100% 0 180 / 0.08);
-    color: oklch(100% 0 0);
-}
-
-[data-app-theme="thermal"] .field-wrap .form-control::placeholder {
-    color: oklch(96% 0.010 0 / 0.78);
-}
-
-[data-app-theme="thermal"] .field-wrap .form-control:focus {
-    border-color: oklch(100% 0 0 / 0.22);
-    box-shadow: 0 0 0 0.18rem oklch(100% 0 0 / 0.10);
-}
-
-[data-app-theme="thermal"] .login-page .btn-primary,
-[data-app-theme="thermal"] #btnEntrar {
-    background: linear-gradient(135deg, oklch(68.60% 0.210 41.14 / 0.84), oklch(58.04% 0.232 8.66 / 0.86));
-    border: 1px solid oklch(100% 0 0 / 0.18);
-    box-shadow: 0 12px 26px oklch(58.04% 0.232 8.66 / 0.14);
-    color: oklch(100% 0 0);
-}
-
-[data-app-theme="thermal"] .login-page .btn-primary:hover,
-[data-app-theme="thermal"] .login-page .btn-primary:focus,
-[data-app-theme="thermal"] #btnEntrar:hover,
-[data-app-theme="thermal"] #btnEntrar:focus {
-    box-shadow: 0 16px 30px oklch(58.04% 0.232 8.66 / 0.16);
-    filter: brightness(1.03);
-}
-
-[data-app-theme="thermal"] .login-page .btn-outline-secondary,
-[data-app-theme="thermal"] .login-page .btn-outline-success {
-    background: oklch(100% 0 180 / 0.08);
-    border-color: oklch(100% 0 0 / 0.18);
-    color: oklch(100% 0 0);
-    box-shadow: 0 12px 24px oklch(4% 0.010 300 / 0.12);
-}
-
-[data-app-theme="thermal"] .login-page .btn-outline-secondary:hover,
-[data-app-theme="thermal"] .login-page .btn-outline-secondary:focus,
-[data-app-theme="thermal"] .login-page .btn-outline-success:hover,
-[data-app-theme="thermal"] .login-page .btn-outline-success:focus {
-    border-color: oklch(100% 0 0 / 0.24);
-    background: oklch(100% 0 180 / 0.12);
-    color: oklch(100% 0 0);
 }

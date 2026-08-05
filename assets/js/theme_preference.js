@@ -24,16 +24,16 @@
       label: 'Bem-estar Digital',
       bootstrapTheme: 'light'
     },
-    'neo-neon': {
-      label: 'Neo-Neon / Cyber-Synth',
+    'night-city-corpo': {
+      label: 'Night City Corpo',
       bootstrapTheme: 'dark'
     },
-    sunwash: {
-      label: 'Sunwash',
-      bootstrapTheme: 'light'
+    'edgerunner-street': {
+      label: 'Edgerunner Street',
+      bootstrapTheme: 'dark'
     },
-    thermal: {
-      label: 'Termico / Iridescente',
+    'futuristic-noir': {
+      label: 'Futuristic Noir',
       bootstrapTheme: 'dark'
     },
     walnut: {
