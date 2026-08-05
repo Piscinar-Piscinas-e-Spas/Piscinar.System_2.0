@@ -35,10 +35,31 @@ class ProdutoController
         ];
     }
 
-    public function create(array $post, $method)
+    public function create(array $post, $method, $duplicateId = null)
     {
         if ($method === 'POST' && isset($post['nome'])) {
             return $this->service->create($post);
+        }
+
+        if ((int) $duplicateId > 0) {
+            $produto = $this->repository->findById((int) $duplicateId);
+
+            if ($produto) {
+                $produto['produto_origem_id'] = (int) $duplicateId;
+                $produto['confirmar_produto_similar'] = '';
+
+                return [
+                    'ok' => false,
+                    'alert' => AlertRenderer::make('info', 'Cadastro duplicado a partir de "' . (string) $produto['nome'] . '". Altere o nome antes de salvar.'),
+                    'data' => $produto,
+                ];
+            }
+
+            return [
+                'ok' => false,
+                'alert' => AlertRenderer::make('warning', 'Produto de origem nao encontrado para duplicacao.'),
+                'data' => $this->service->defaultData(),
+            ];
         }
 
         return [

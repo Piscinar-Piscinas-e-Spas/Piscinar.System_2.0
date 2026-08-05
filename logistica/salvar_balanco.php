@@ -72,6 +72,9 @@ try {
 
         $saldoAnterior = (int) ($produto['saldo_anterior'] ?? 0);
         $diferenca = $quantidadeInformada - $saldoAnterior;
+        if ($diferenca === 0) {
+            continue;
+        }
 
         $stmtAtual->execute([
             ':quantidade' => $quantidadeInformada,
@@ -87,6 +90,12 @@ try {
             'coluna_afetada' => $coluna,
             'local_inventario' => $tituloLocal,
         ];
+    }
+
+    if ($itensRelatorio === []) {
+        $pdo->rollBack();
+        header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanco_vazio'])));
+        exit;
     }
 
     $logResult = $inventarioLogService->recordBalanceEvent([

@@ -31,6 +31,8 @@ class ProdutoService
             'subgrupo' => '',
             'marca' => '',
             'observacoes' => '',
+            'produto_origem_id' => '',
+            'confirmar_produto_similar' => '',
         ];
     }
 
@@ -50,6 +52,8 @@ class ProdutoService
             'subgrupo' => $this->requiredTrim($input['subgrupo'] ?? ''),
             'marca' => $this->requiredTrim($input['marca'] ?? ''),
             'observacoes' => $this->requiredTrim($input['observacoes'] ?? ''),
+            'produto_origem_id' => $this->nullableInt($input['produto_origem_id'] ?? ''),
+            'confirmar_produto_similar' => !empty($input['confirmar_produto_similar']) ? 1 : 0,
         ];
 
         if ($data['controle_estoque'] === 0) {
@@ -87,10 +91,16 @@ class ProdutoService
         }
 
         try {
+            $alert = $this->validateDuplicateName($produto);
+            if ($alert) {
+                return ['ok' => false, 'alert' => $alert, 'data' => $produto];
+            }
+
+            unset($produto['produto_origem_id'], $produto['confirmar_produto_similar']);
             $this->repository->create($produto);
             return [
                 'ok' => true,
-                'alert' => AlertRenderer::make('success', 'Produto cadastrado com sucesso!'),
+                'alert' => $this->makeProductAlert('success', 'Produto cadastrado com sucesso!', 'products.create_success'),
                 'data' => $this->defaultData(),
             ];
         } catch (Throwable $e) {
@@ -114,6 +124,7 @@ class ProdutoService
         }
 
         try {
+            unset($produto['produto_origem_id'], $produto['confirmar_produto_similar']);
             $this->repository->update($id, $produto);
             return ['ok' => true, 'alert' => null, 'data' => $produto];
         } catch (Throwable $e) {
@@ -156,5 +167,108 @@ class ProdutoService
     private function requiredTrim($value)
     {
         return trim((string) $value);
+    }
+
+    private function validateDuplicateName(array $produto)
+    {
+        $nomeNovo = (string) ($produto['nome'] ?? '');
+        $nomeNovoComparavel = $this->normalizeProductNameForComparison($nomeNovo);
+
+        if ($nomeNovoComparavel === '') {
+            return null;
+        }
+
+        $confirmado = !empty($produto['confirmar_produto_similar']);
+
+        foreach ($this->repository->listNameCandidates() as $existente) {
+            $nomeExistente = (string) ($existente['nome'] ?? '');
+            $nomeExistenteComparavel = $this->normalizeProductNameForComparison($nomeExistente);
+
+            if ($nomeExistenteComparavel === '') {
+                continue;
+            }
+
+            if ($nomeNovoComparavel === $nomeExistenteComparavel) {
+                return $this->makeProductAlert(
+                    'danger',
+                    'Altere o nome do produto. Diferencas apenas de espaco, acento ou pontuacao nao sao suficientes para duplicar um cadastro.',
+                    'products.duplicate_blocked',
+                    [
+                        'duplicate_match_id' => (int) ($existente['id'] ?? 0),
+                        'duplicate_match_name' => $nomeExistente,
+                    ]
+                );
+            }
+
+            if ($this->isSimilarProductName($nomeNovo, $nomeExistente)) {
+                if (!$confirmado) {
+                    return $this->makeProductAlert(
+                        'warning',
+                        'Este produto parece muito parecido com "' . $nomeExistente . '". Confirme se deseja cadastrar mesmo assim.',
+                        'products.similar_confirmation_required',
+                        [
+                            'requires_confirmation' => true,
+                            'duplicate_match_id' => (int) ($existente['id'] ?? 0),
+                            'duplicate_match_name' => $nomeExistente,
+                            'numeric_difference' => $this->hasNumericDifference($nomeNovo, $nomeExistente),
+                        ]
+                    );
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private function normalizeProductNameForComparison(string $nome): string
+    {
+        $nome = trim($nome);
+
+        if (function_exists('iconv')) {
+            $transliterated = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $nome);
+            if ($transliterated !== false) {
+                $nome = $transliterated;
+            }
+        }
+
+        $nome = strtolower($nome);
+        $nome = preg_replace('/[[:punct:]]+/', '', $nome);
+        $nome = preg_replace('/\s+/', ' ', (string) $nome);
+
+        return trim((string) $nome);
+    }
+
+    private function isSimilarProductName(string $novo, string $existente): bool
+    {
+        $novoComparavel = $this->normalizeProductNameForComparison($novo);
+        $existenteComparavel = $this->normalizeProductNameForComparison($existente);
+
+        if ($novoComparavel === '' || $existenteComparavel === '') {
+            return false;
+        }
+
+        similar_text($novoComparavel, $existenteComparavel, $percentual);
+
+        return $percentual >= 86;
+    }
+
+    private function hasNumericDifference(string $novo, string $existente): bool
+    {
+        preg_match_all('/\d+(?:[.,\/]\d+)?/', $novo, $numerosNovo);
+        preg_match_all('/\d+(?:[.,\/]\d+)?/', $existente, $numerosExistente);
+
+        return ($numerosNovo[0] ?? []) !== ($numerosExistente[0] ?? []);
+    }
+
+    private function makeProductAlert(string $type, string $message, string $voiceCode, array $extra = []): array
+    {
+        return array_merge(AlertRenderer::make($type, $message), [
+            'voice' => [
+                'screen' => 'products',
+                'type' => $type,
+                'text' => $message,
+                'code' => $voiceCode,
+            ],
+        ], $extra);
     }
 }

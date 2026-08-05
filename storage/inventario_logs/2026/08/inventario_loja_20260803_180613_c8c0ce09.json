@@ -1,0 +1,1824 @@
+{
+    "identificador": "inventario_loja_20260803_180613_c8c0ce09.json",
+    "usuario": {
+        "id": 9,
+        "nome": "Rodrigo Carioca"
+    },
+    "data_hora": "2026-08-03 18:06:13",
+    "local": "loja",
+    "coluna_afetada": "qtdLoja",
+    "filtros": {
+        "busca": "",
+        "grupo": "",
+        "pagina": 2,
+        "por_pagina": 200
+    },
+    "resumo": {
+        "total_itens": 200,
+        "itens_alterados": 21,
+        "soma_diferencas_positivas": 25,
+        "soma_diferencas_negativas": -105
+    },
+    "itens": [
+        {
+            "id_produto": 149,
+            "produto_nome": "ESCADA 4 DEGRAUS INOX",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 150,
+            "produto_nome": "ESCADA 5 DEGRAUS INOX",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 151,
+            "produto_nome": "ESCADA 6 DEGRAUS INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 419,
+            "produto_nome": "ESCOVA DE NYLON RETA TRANSPARENTE (P)",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 153,
+            "produto_nome": "ESCOVAO DE NYLON CURVO",
+            "saldo_anterior": -4,
+            "saldo_informado": 4,
+            "diferenca": 8,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 154,
+            "produto_nome": "ESPAGUETE (FLUTUADOR)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 407,
+            "produto_nome": "ESSENCIA DE SAUNA BIOCITRON 1L",
+            "saldo_anterior": 2,
+            "saldo_informado": 0,
+            "diferenca": -2,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 155,
+            "produto_nome": "ESSENCIA DE SAUNA FLEX 500ML",
+            "saldo_anterior": 2,
+            "saldo_informado": 0,
+            "diferenca": -2,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 156,
+            "produto_nome": "ESTOJO DE TESTE ALCALINIDADE",
+            "saldo_anterior": 2,
+            "saldo_informado": 0,
+            "diferenca": -2,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 157,
+            "produto_nome": "ESTOJO DE TESTE PH / MT PLUS",
+            "saldo_anterior": 5,
+            "saldo_informado": 4,
+            "diferenca": -1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 158,
+            "produto_nome": "ESTOJO DE TESTE PH/CL",
+            "saldo_anterior": 1,
+            "saldo_informado": 6,
+            "diferenca": 5,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 159,
+            "produto_nome": "FILTRO AQ-11 (USAR COM BOMBA 1/4 )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 161,
+            "produto_nome": "FILTRO AQ-12 (USAR COM BOMBA 1/3)",
+            "saldo_anterior": 1,
+            "saldo_informado": 0,
+            "diferenca": -1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 356,
+            "produto_nome": "FILTRO AQ-15 (USAR COM BOMBA 1/2)",
+            "saldo_anterior": 1,
+            "saldo_informado": 0,
+            "diferenca": -1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 358,
+            "produto_nome": "FILTRO AQ-19 (USAR COM BOMBA 3/4)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 360,
+            "produto_nome": "FILTRO AQ-24  (USAR COM BOMBA 1,00 cv)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 160,
+            "produto_nome": "FILTRO BR-30 (PARA 1/3)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 162,
+            "produto_nome": "FILTRO BR-40",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 163,
+            "produto_nome": "FILTRO DANCOR DRF-11 S/ AREIA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 164,
+            "produto_nome": "FILTRO E BOMBA SYL-300 1/3",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 373,
+            "produto_nome": "FILTRO E BOMBA SYL-400 1/2",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 377,
+            "produto_nome": "FILTRO E BOMBA SYL-600 1,00 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 165,
+            "produto_nome": "FILTRO E BOMBA SYL-750 1,5 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 166,
+            "produto_nome": "FILTRO E BOMBA V-20 1/4",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 167,
+            "produto_nome": "FILTRO E BOMBA V-30 1/3",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 168,
+            "produto_nome": "FILTRO E BOMBA V-40 1/2",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 169,
+            "produto_nome": "FILTRO E BOMBA V-50 3/4",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 170,
+            "produto_nome": "FILTRO E BOMBA V-60 1CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 171,
+            "produto_nome": "FILTRO E BOMBA V-70 1,5 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 172,
+            "produto_nome": "FILTRO E BOMBA V-80 1,5 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 173,
+            "produto_nome": "FILTRO PISCINA AQUEX AQ-19 (3/4)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 174,
+            "produto_nome": "FILTRO V-20",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 175,
+            "produto_nome": "FILTRO V-30",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 176,
+            "produto_nome": "FILTRO V-40",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 177,
+            "produto_nome": "FILTRO V-50",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 178,
+            "produto_nome": "FILTRO V-80",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 179,
+            "produto_nome": "FITA TESTE 6 EM 1",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 422,
+            "produto_nome": "FITA TESTE PARA PISCINAS 5 X 1 GENCO",
+            "saldo_anterior": 15,
+            "saldo_informado": 7,
+            "diferenca": -8,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 180,
+            "produto_nome": "FLANGE DE TRAVA DISP. VINIL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 181,
+            "produto_nome": "FLOC PLUS 1 LITRO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 378,
+            "produto_nome": "FONTE 6A - MONOCROMATICA 72W BIVOLT - PLUG",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 182,
+            "produto_nome": "FONTE P/LED 10 AMPER - 10A",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 183,
+            "produto_nome": "FONTE P/LED 20 AMPER",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 401,
+            "produto_nome": "FONTE SPAMAX 5 - SINAPSE P/ PAINEL SENSELIGTH (SAIDA DIVERSAS)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 184,
+            "produto_nome": "FUNDO CRISTALIZANTE 09KG A10",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 185,
+            "produto_nome": "FUNDO CRISTALIZANTE 3,6KG",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 186,
+            "produto_nome": "GEL CLARIFICANTE P/ PRE FILTRO",
+            "saldo_anterior": -1,
+            "saldo_informado": 0,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 342,
+            "produto_nome": "GERADOR DE CLORO CLARIPUR SG 35",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 187,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 10 ATÉ 10m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 188,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 100 ATÉ 100m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 189,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 125 ATÉ 125m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 190,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 15 ATÉ 15m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 191,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 150 ATÉ 150m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 192,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 175 ATÉ 175m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 193,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 200 ATÉ 200m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 194,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 25 ATÉ 25m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 195,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 35 ATÉ 35m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 196,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 45 ATÉ 45m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 197,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 5 ATÉ 5m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 198,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 55 ATÉ 55m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 199,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 70 ATÉ 70m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 200,
+            "produto_nome": "GERADOR DE OZONIO Q1 HOME 85 ATÉ 85m³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 350,
+            "produto_nome": "Gerador Ozonio Blue star 1000 (ate 25 mil Litros )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 351,
+            "produto_nome": "Gerador Ozonio Blue star 2000 (ate 50 miil litros)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 352,
+            "produto_nome": "Gerador Ozonio Blue star 3000 (ate 100 mil litros)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 353,
+            "produto_nome": "Gerador Ozonio Blue star 4000 ( ate 150 mil litros )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 354,
+            "produto_nome": "Gerador Ozonio Blue star 5000 (ate 200 mil litros )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 201,
+            "produto_nome": "GRADE DE DRENO NETUNO",
+            "saldo_anterior": 12,
+            "saldo_informado": 12,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 368,
+            "produto_nome": "GRADE DE FUNDO 15 X 15 SODRAMAR",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 418,
+            "produto_nome": "IMPERVIA 1001",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 202,
+            "produto_nome": "ISOMANTA AMORTECEDORA 4MM MT",
+            "saldo_anterior": 74,
+            "saldo_informado": 45,
+            "diferenca": -29,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 203,
+            "produto_nome": "JOELHO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 460,
+            "produto_nome": "JUNTA PARA ABRAÇADEIRA DE PLACA DE AQUEC. SOLAR - ACF",
+            "saldo_anterior": 9,
+            "saldo_informado": 9,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 417,
+            "produto_nome": "KIT ( CONJUNTO NETUNO ) BOCAIS PISCINA DE VINIL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 204,
+            "produto_nome": "KIT (CONJUNTO) BOCAIS PISCINA DE VINIL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 205,
+            "produto_nome": "KIT COLA VINIL 30x30",
+            "saldo_anterior": -1,
+            "saldo_informado": 0,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 206,
+            "produto_nome": "KIT CONEXÃO TERMINAL DE PLACAS ROSCA(CENTER SOL)",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 207,
+            "produto_nome": "KIT DISPOSITVO DE FUNDO INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 208,
+            "produto_nome": "KIT FECHAMENTO DE AQUECIMENTO AQUEX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 209,
+            "produto_nome": "KIT REPARO OZONIO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 344,
+            "produto_nome": "KIT REPARO OZONIO (COMPLETO) MANGUEIRA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 346,
+            "produto_nome": "LED - LUXPOOL - 9W - AZUL / BRANCO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 348,
+            "produto_nome": "LED - LUXPOOL - 9W - RGB",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 210,
+            "produto_nome": "LED ABS 13W ( MODELO ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 211,
+            "produto_nome": "LED CRISTAL 13W",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 212,
+            "produto_nome": "LED CRISTAL 9W - P/ DISPOSITVIO AZUL  ( MASTER LED - ROSCA )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 213,
+            "produto_nome": "LED CRISTAL 9W - P/ DISPOSITVIO BRANCO FRIO",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 214,
+            "produto_nome": "LED CRISTAL 9W - P/ DISPOSITVIO RGB ( MASTER LED - ROSCA )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 379,
+            "produto_nome": "LEDS 9W ABS - MASTER LEDS - AZUL NEON",
+            "saldo_anterior": 11,
+            "saldo_informado": 11,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 387,
+            "produto_nome": "LEDS 9W ABS - MASTER LEDS - AZUL NEON (TAMANHO GRANDE) 13 cm diametro",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 380,
+            "produto_nome": "LEDS 9W ABS - MASTER LEDS - BRANCO FRIO",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 381,
+            "produto_nome": "LEDS 9W ABS - MASTER LEDS - RGB",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 388,
+            "produto_nome": "LEDS 9W ABS - MASTER LEDS - RGB (TAMANHO GRANDE) 13 cm diametro",
+            "saldo_anterior": 3,
+            "saldo_informado": 3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 216,
+            "produto_nome": "LIMPA BORDAS 1L - GENCO",
+            "saldo_anterior": 9,
+            "saldo_informado": 9,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 446,
+            "produto_nome": "LIMPA BORDAS 1L - ULTRACLOR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 217,
+            "produto_nome": "MANGUEIRA PARA ASPIRAR PISCINA (AZUL NORMAL)",
+            "saldo_anterior": 21,
+            "saldo_informado": 21,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 218,
+            "produto_nome": "MANGUEIRA SILICONADA PARA ASPIRAR PISCINA (SILICONE)",
+            "saldo_anterior": 37,
+            "saldo_informado": 37,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 219,
+            "produto_nome": "MESA DE INOX (A PRAZO)CHUMBADOR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 220,
+            "produto_nome": "MESA DE INOX (A VISTA) CHUMBADOR",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 455,
+            "produto_nome": "Modulo de Aquecimento Solar A Vacuo Mod. 20 Tubos - 316",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 456,
+            "produto_nome": "Modulo de Aquecimento Solar A Vacuo Mod. 30 Tubos - 316",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 221,
+            "produto_nome": "MODULO WIFI PARA BOMBA DE CALOR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 222,
+            "produto_nome": "MOTOBOMBA AQQUANT 1,5CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 132,
+            "produto_nome": "NICHO LED P/FIBRA E VINIL ( MASTER LED )",
+            "saldo_anterior": 24,
+            "saldo_informado": 24,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 382,
+            "produto_nome": "NICHO PARA VINIL LED'S ( SIBRAPE )",
+            "saldo_anterior": 36,
+            "saldo_informado": 36,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 223,
+            "produto_nome": "OMBRELONE 2,40M C/BABADO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 224,
+            "produto_nome": "OMBRELONE 2M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 225,
+            "produto_nome": "OMBRELONE 4M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 226,
+            "produto_nome": "OMBRELONE REDONDO 2,40 SEM ABA AZUL ROYAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 227,
+            "produto_nome": "OMBRELONE REDONDO 2,40 SEM ABA BEGE CLARO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 228,
+            "produto_nome": "OMBRELONE REDONDO 2,40 SEM ABA BRANCO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 229,
+            "produto_nome": "OMBRELONE REDONDO 3,00 SEM ABA BRANCO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 230,
+            "produto_nome": "OXIMAIS (MT PLUS ECO - SULFATO DE COBRE)",
+            "saldo_anterior": 8,
+            "saldo_informado": 8,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 402,
+            "produto_nome": "PAINEL AVANTIME SERIAL C/ AQUECEDOR 5000W E SENSOR NIVEL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 231,
+            "produto_nome": "PAINEL DE COMANDO SOLAR ECOMASOL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 232,
+            "produto_nome": "PAINEL DE COMANDO SOLAR MINI-THOLZ (LUXPOOL) BIVOLT",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 233,
+            "produto_nome": "PAINEL DE COMANDO SOLAR THOLZ (TOUSCREEN ) 127 OU 220 V (OLHAR QUAL )",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 234,
+            "produto_nome": "PAINEL DE SAUNA VAPOR FRENTE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 349,
+            "produto_nome": "PAINEL MM03 TIMER + 3 AUXILIAR (10 AMPERES)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 347,
+            "produto_nome": "PAINEL MM03 TIMER + 3 AUXILIAR (5 AMPERES)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 385,
+            "produto_nome": "PAINEL MM08 (TIMER + 2 AUX 2CV + 2 AUX 1CV + SOLAR | 6 AMPERES)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 235,
+            "produto_nome": "PAINEL MM12 2 AUXILIAR 10 AMPER",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 236,
+            "produto_nome": "PAINEL MM12 2 AUXILIAR 5 AMPER",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 237,
+            "produto_nome": "PAINEL MM12 2 AUXILIAR 50 AMPER",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 370,
+            "produto_nome": "PAINEL REFLEX-MOON - ACIONAMENTO LEDS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 238,
+            "produto_nome": "PAINEL RGB MASTER POOL LED MM14 - Acionamento Leds",
+            "saldo_anterior": 1,
+            "saldo_informado": 2,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 383,
+            "produto_nome": "PAINEL RGB MM18 - 02 AUX (SEM FONTE)",
+            "saldo_anterior": 2,
+            "saldo_informado": 0,
+            "diferenca": -2,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 403,
+            "produto_nome": "PAINEL SENSELIGHT 7 - SPA - SINAPSE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 404,
+            "produto_nome": "PAINEL SINAPSE TEMPERATURA SPA  - FINGER 2",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 239,
+            "produto_nome": "PAINEL THOLZ - TLZ - 1 SENSOR (SAUNA OU RESISTENCIA )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 240,
+            "produto_nome": "PARAFUSO DRENO E DISP 5,5X25 INOX A2",
+            "saldo_anterior": 25,
+            "saldo_informado": 25,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 241,
+            "produto_nome": "PASTILHA DE CLORO - 200G",
+            "saldo_anterior": 72,
+            "saldo_informado": 21,
+            "diferenca": -51,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 242,
+            "produto_nome": "PASTILHA GEL CLARIFICANTE - MT PLUS",
+            "saldo_anterior": 9,
+            "saldo_informado": 11,
+            "diferenca": 2,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 243,
+            "produto_nome": "PENEIRA DE ARMAÇÃO METALICA",
+            "saldo_anterior": 7,
+            "saldo_informado": 10,
+            "diferenca": 3,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 244,
+            "produto_nome": "PENEIRA DE ARMAÇÃO PLASTICA",
+            "saldo_anterior": 5,
+            "saldo_informado": 8,
+            "diferenca": 3,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 245,
+            "produto_nome": "PERFIL DE FIXAÇÃO RÍGIDO AZUL (O Metro)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 246,
+            "produto_nome": "PINCA / TRAVA DO CABO (P/ ASPIRADOR)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 247,
+            "produto_nome": "PINÇA TRAVA CABO",
+            "saldo_anterior": 4,
+            "saldo_informado": 3,
+            "diferenca": -1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 248,
+            "produto_nome": "PISCINA INFLAVEL 2 MIL LTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 249,
+            "produto_nome": "PISCINA INFLAVEL 800 LTS",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 250,
+            "produto_nome": "PISCINA INFLAVEL AZUL CRISTAL 156L1.14MX25CM",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 251,
+            "produto_nome": "PITÃO CAPA TERMICA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 252,
+            "produto_nome": "PLACA SOLAR ESTEIRA 2,00M X 0,50M ( AQUEX )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 253,
+            "produto_nome": "PLACA SOLAR ESTEIRA 2,00M X 0,50M (CENTER SOL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 254,
+            "produto_nome": "PLACA SOLAR ESTEIRA 3,00M X 0,50M (CENTER SOL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 255,
+            "produto_nome": "PLACA SOLAR ESTEIRA 4,00M X 0,50M (CENTER SOL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 256,
+            "produto_nome": "PLACA SOLAR MTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 257,
+            "produto_nome": "PONTEIRA DA MANGUEIRA",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 258,
+            "produto_nome": "PORTA DE SAUNA INOX PADRÃO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 259,
+            "produto_nome": "PORTA PRATIC AÇO INOX (0,59 x 1,90 MTS)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 260,
+            "produto_nome": "PORTA PRATIC BRANCA (0,59 x 1,90 MTS)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 261,
+            "produto_nome": "PRENSA CABO DE 20MM",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 262,
+            "produto_nome": "RALO ANTITURBILÃO INOX",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 371,
+            "produto_nome": "REDUTOR DE PH - GENCO",
+            "saldo_anterior": 5,
+            "saldo_informado": 0,
+            "diferenca": -5,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 263,
+            "produto_nome": "REDUTOR DE PH LIQUÍDO",
+            "saldo_anterior": 0,
+            "saldo_informado": 1,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 423,
+            "produto_nome": "REFLETOR 9W MASTER LED INOX MONO AZUL - ACO 304",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 424,
+            "produto_nome": "REFLETOR 9W MASTER LED INOX MONO BRANCO - ACO 304",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 215,
+            "produto_nome": "REFLETOR 9W MASTER LED INOX RGB - SLIM - ACO 316",
+            "saldo_anterior": 35,
+            "saldo_informado": 35,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 264,
+            "produto_nome": "REFLETOR AZUL 4.5 W P/ NICHO CONVENCIONAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 265,
+            "produto_nome": "REFLETOR MINI AZUL LEDS 9W",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 266,
+            "produto_nome": "REFLETOR MINI RGB LEDS 9W",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 267,
+            "produto_nome": "REFLETOR SLIM AZUL (MODELO ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 268,
+            "produto_nome": "REFLETOR SLIM RGB (MODELO ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 269,
+            "produto_nome": "REGISTRO DUAS UNIÕES CEPEX",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 270,
+            "produto_nome": "REVEST 10 L A30",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 328,
+            "produto_nome": "REVEST 3,6 L A30",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 271,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 338,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO AQUEX  - 0,7",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 340,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO AQUEX  - 0,8",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 336,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO AQUEX - 0,6",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 272,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO COLA P/REPARO 30 X 30",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 273,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO PARA PISCINAS ATOXICO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 330,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO SIBRAPE PREMIUM - 0,6",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 332,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO SIBRAPE PREMIUM - 0,7",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 334,
+            "produto_nome": "REVESTIMENTO LAMINADO VINILICO SIBRAPE PREMIUM - 0,8",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 447,
+            "produto_nome": "ROBÔ LIMPA PISCINA ZODIAC CNX 3060 IQ – WR000472",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 453,
+            "produto_nome": "ROBO LIMPA PISCINA ZODIAC PIXEL OP-32 - SEM FIO",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 274,
+            "produto_nome": "SACO DE AREIA FILTRANTE ARP - 0,6 a 1,2 MM 25KG",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 275,
+            "produto_nome": "SAL SEM IODO (P/ CLORADOR) - SIBRAPE",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 276,
+            "produto_nome": "SAUNA MASTER 15 kW DIGITAL 2~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 277,
+            "produto_nome": "SAUNA MASTER 15 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 278,
+            "produto_nome": "SAUNA MASTER 15 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 279,
+            "produto_nome": "SAUNA MASTER 18 kW DIGITAL 2~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 280,
+            "produto_nome": "SAUNA MASTER 18 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 281,
+            "produto_nome": "SAUNA MASTER 18 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 282,
+            "produto_nome": "SAUNA MASTER PREM. 36 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 283,
+            "produto_nome": "SAUNA MASTER PREM. 36 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 284,
+            "produto_nome": "SAUNA MASTER PROF. 21 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 285,
+            "produto_nome": "SAUNA MASTER PROF. 21 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 286,
+            "produto_nome": "SAUNA MASTER PROF. 24 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 287,
+            "produto_nome": "SAUNA MASTER PROF. 24 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 288,
+            "produto_nome": "SAUNA MASTER PROF. 27 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 289,
+            "produto_nome": "SAUNA MASTER PROF. 27 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 290,
+            "produto_nome": "SAUNA SODRAMAR COMPACT LINE INOX 2~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 362,
+            "produto_nome": "SAUNA SODRAMAR STEAM INOX 12KW (SEM PAINEL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 363,
+            "produto_nome": "SAUNA SODRAMAR STEAM INOX 6KW (SEM PAINEL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 364,
+            "produto_nome": "SAUNA SODRAMAR STEAM INOX 9KW (SEM PAINEL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 291,
+            "produto_nome": "SAUNA TOP TURBO 12 kW DIGITAL 2~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 292,
+            "produto_nome": "SAUNA TOP TURBO 12 kW DIGITAL 3~ 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 293,
+            "produto_nome": "SAUNA TOP TURBO 12 kW DIGITAL 3~ 380V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        }
+    ]
+}

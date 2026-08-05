@@ -29,11 +29,13 @@ class InventarioLogService
         $quantidadeAlterados = 0;
         $somaDiferencasPositivas = 0.0;
         $somaDiferencasNegativas = 0.0;
+        $itensAlterados = [];
 
         foreach ($itens as $item) {
             $diferenca = (float) ($item['diferenca'] ?? 0);
             if (abs($diferenca) > 0.0001) {
                 $quantidadeAlterados++;
+                $itensAlterados[] = $item;
             }
 
             if ($diferenca > 0) {
@@ -71,7 +73,7 @@ class InventarioLogService
                 'soma_diferencas_positivas' => round($somaDiferencasPositivas, 3),
                 'soma_diferencas_negativas' => round($somaDiferencasNegativas, 3),
             ],
-            'itens' => array_values($itens),
+            'itens' => array_values($itensAlterados),
         ];
 
         $absolutePath = $targetDir . DIRECTORY_SEPARATOR . $fileName;
@@ -123,6 +125,9 @@ class InventarioLogService
         }
 
         $decoded = json_decode((string) file_get_contents($path), true);
+        if (is_array($decoded)) {
+            $decoded = $this->filterReportChangedItems($decoded);
+        }
 
         return [
             'meta' => $registro,
@@ -144,5 +149,20 @@ class InventarioLogService
         }
 
         return dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'inventario_logs';
+    }
+
+    private function filterReportChangedItems(array $report): array
+    {
+        $itens = $report['itens'] ?? [];
+        if (!is_array($itens)) {
+            $report['itens'] = [];
+            return $report;
+        }
+
+        $report['itens'] = array_values(array_filter($itens, static function (array $item): bool {
+            return abs((float) ($item['diferenca'] ?? 0)) > 0.0001;
+        }));
+
+        return $report;
     }
 }

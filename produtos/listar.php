@@ -14,9 +14,14 @@ include '../includes/header.php';
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h4><i class="fas fa-boxes me-2"></i>Lista de Produtos</h4>
-            <a href="<?php echo app_url('produtos/cadastrar.php'); ?>" class="btn btn-success btn-sm">
-                <i class="fas fa-plus me-1"></i> Novo
-            </a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="<?php echo app_url('relatorios/produtos_vendidos.php'); ?>" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-chart-column me-1"></i> Produtos vendidos
+                </a>
+                <a href="<?php echo app_url('produtos/cadastrar.php'); ?>" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus me-1"></i> Novo
+                </a>
+            </div>
         </div>
 
         <div class="card-body">
@@ -126,6 +131,9 @@ include '../includes/header.php';
                                 <td>
                                     <a href="<?= app_url('produtos/editar.php'); ?>?id=<?= $produto['id'] ?>" class="btn btn-sm btn-primary">
                                         <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="<?= app_url('produtos/cadastrar.php'); ?>?duplicar_id=<?= (int) $produto['id'] ?>" class="btn btn-sm btn-outline-secondary" title="Duplicar produto">
+                                        <i class="fas fa-copy"></i>
                                     </a>
                                     <form method="POST" action="<?= app_url('produtos/excluir.php'); ?>" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
                                         <?= csrf_input() ?>

@@ -95,6 +95,12 @@ class ProdutoRepository
         return (bool) $stmt->fetchColumn();
     }
 
+    public function listNameCandidates()
+    {
+        $stmt = $this->pdo->query('SELECT id, nome, marca FROM produtos ORDER BY nome');
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function create(array $produto)
     {
         $startedTransaction = !$this->pdo->inTransaction();

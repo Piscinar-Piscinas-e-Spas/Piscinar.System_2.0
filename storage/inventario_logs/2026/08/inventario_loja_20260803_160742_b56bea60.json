@@ -1,0 +1,1824 @@
+{
+    "identificador": "inventario_loja_20260803_160742_b56bea60.json",
+    "usuario": {
+        "id": 9,
+        "nome": "Rodrigo Carioca"
+    },
+    "data_hora": "2026-08-03 16:07:42",
+    "local": "loja",
+    "coluna_afetada": "qtdLoja",
+    "filtros": {
+        "busca": "",
+        "grupo": "",
+        "pagina": 1,
+        "por_pagina": 200
+    },
+    "resumo": {
+        "total_itens": 200,
+        "itens_alterados": 1,
+        "soma_diferencas_positivas": 1,
+        "soma_diferencas_negativas": 0
+    },
+    "itens": [
+        {
+            "id_produto": 426,
+            "produto_nome": "ABRAÇADEIRA DE PLACA DE AQUEC. SOLAR - ACF",
+            "saldo_anterior": 49,
+            "saldo_informado": 49,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 1,
+            "produto_nome": "ACABAMENTO DRENO ANTIHAIR VINIL(RALO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 2,
+            "produto_nome": "ACABAMENTO FRONTAL SKIMMER 0,30 CM SIBRAPE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 3,
+            "produto_nome": "ADAPTADOR DE LED ROSCA P/ LISO 25MM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 374,
+            "produto_nome": "ADAPTADOR PARA LEDS ( GARRA ) INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 4,
+            "produto_nome": "ADAPTADOR ROSCA P/ MANGUEIRA",
+            "saldo_anterior": 5,
+            "saldo_informado": 5,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 5,
+            "produto_nome": "ALAVANCA P/ FILTRO DANCOR - DFR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 6,
+            "produto_nome": "ALAVANCA P/ FILTRO SIBRAPE/PENTAIR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 366,
+            "produto_nome": "ALGICIDA DE CHOQUE 1L - ULTRACLOR",
+            "saldo_anterior": 8,
+            "saldo_informado": 8,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 367,
+            "produto_nome": "ALGICIDA DE CHOQUE 1L GENCO",
+            "saldo_anterior": 18,
+            "saldo_informado": 18,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 8,
+            "produto_nome": "ALGICIDA DE MANUTENÇÃO 1L - GENCO",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 7,
+            "produto_nome": "ALGICIDA DE MANUTENÇÃO 1L - ULTRACLOR",
+            "saldo_anterior": 5,
+            "saldo_informado": 5,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 9,
+            "produto_nome": "ANALISE DE CLORO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 10,
+            "produto_nome": "ANALISE DUREZA CALCICA SOLUCAO 1",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 11,
+            "produto_nome": "ANALISE DUREZA CALCICA SOLUCAO 2",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 12,
+            "produto_nome": "ANALISE DUREZA CALCICA SOLUCAO 3",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 13,
+            "produto_nome": "ANALISE PH",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 391,
+            "produto_nome": "ANEL DE FIXAÇÃO DISPOSITIVO RETORNO/ASPIRAÇÃO/LADRAO - SIBRAPE",
+            "saldo_anterior": 36,
+            "saldo_informado": 36,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 409,
+            "produto_nome": "ANEL DE FIXAÇÃO DISPOSITIVO VINL - SODRAMAR",
+            "saldo_anterior": 19,
+            "saldo_informado": 19,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 392,
+            "produto_nome": "ANEL DE FIXAÇÃO DRENO 8 FUROS SIBRAPE NOVO",
+            "saldo_anterior": 17,
+            "saldo_informado": 17,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 14,
+            "produto_nome": "ANEL DRENO DE FUNDO NETUNO",
+            "saldo_anterior": 17,
+            "saldo_informado": 17,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 15,
+            "produto_nome": "ANEL FIXAÇÃO P/ REFLETOR (ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 16,
+            "produto_nome": "ANEL FIXAÇÃO P/ REFLETOR 6 FUROS SIBRAPE (ANTIGO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 17,
+            "produto_nome": "ANEL P VEDACAO DE BOCAIS VINIL (FLANGE) NETUNO",
+            "saldo_anterior": 10,
+            "saldo_informado": 10,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 18,
+            "produto_nome": "AQUECEDOR ELÉTRICO - 13 KW LTE - 60 DE PASSAGEM - TRIF. 220V - 60 M³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 19,
+            "produto_nome": "AQUECEDOR ELÉTRICO - 16 KW LTE - 80 DE PASSAGEM - TRIF. 220V - 80 M³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 20,
+            "produto_nome": "AQUECEDOR ELÉTRICO - 5 KW LTE - 20 DE PASSAGEM - MONO 220V - 20 M³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 21,
+            "produto_nome": "AQUECEDOR ELÉTRICO - 9 KW LTE - 40 DE PASSAGEM - MONO 220V - 40 M³",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 22,
+            "produto_nome": "AQUECEDOR ELETRICO 6KW 220W",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 427,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 12 TUBOS ( 180 LITROS) SOLAR GLOBAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 428,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 15 TUBOS ( 180 LITROS) SOLAR GLOBAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 429,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 16 TUBOS ( 240 LITROS ) SOLAR GLOBAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 430,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 20 TUBOS ( 240 LITROS) SOLAR GLOBAL",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 431,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 24 TUBOS ( 270 LITROS) SOLAR GLOBAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 432,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 24 TUBOS PLUS  ( 350 LITROS) SOLAR GLOBAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 433,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 30 TUBOS ( 350 LITROS ) SOLAR GLOBAL",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 434,
+            "produto_nome": "AQUECEDOR SOLAR A VACUO 36 TUBOS ( 400 LITROS ) SOLAR GLOBAL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 23,
+            "produto_nome": "ARANHA DE FIXACÃO PARA REFLETOR (GARRINHA)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 152,
+            "produto_nome": "ASPIRADOR CURVO COM ESCOVA 34CM",
+            "saldo_anterior": 11,
+            "saldo_informado": 11,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 24,
+            "produto_nome": "ASPIRADOR DE 8 RODAS (CERAMICA E FIBRA)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 25,
+            "produto_nome": "ASPIRADOR SODRAMAR ESFERA",
+            "saldo_anterior": 3,
+            "saldo_informado": 3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 26,
+            "produto_nome": "ASPIRADOR VENTURI PEQUENO",
+            "saldo_anterior": 5,
+            "saldo_informado": 5,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 27,
+            "produto_nome": "BANCO DE INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 28,
+            "produto_nome": "BASE FIBRA P/ OMBRELONE 40X40",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 29,
+            "produto_nome": "BASE FIBRA P/ OMBRELONE 45X45",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 30,
+            "produto_nome": "BASE FIBRA P/ OMBRELONE 55X55",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 31,
+            "produto_nome": "BOCAL DE FUNDO (ANTITURBILHÃO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 435,
+            "produto_nome": "BOILER 1.050 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 436,
+            "produto_nome": "BOILER 200 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 437,
+            "produto_nome": "BOILER 300 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 438,
+            "produto_nome": "BOILER 400 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 439,
+            "produto_nome": "BOILER 500 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 440,
+            "produto_nome": "BOILER 600 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 441,
+            "produto_nome": "BOILER 800 LTS ( SOLAR GLOBAL)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 32,
+            "produto_nome": "BOLINHA DO RETORNO",
+            "saldo_anterior": 10,
+            "saldo_informado": 10,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 33,
+            "produto_nome": "BOMBA AQUEX AQPF 1,0 CV 50/60HZ",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 35,
+            "produto_nome": "BOMBA AQUEX AQPF 1/2 CV 50/60hz 110-127/220-254",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 36,
+            "produto_nome": "BOMBA AQUEX AQPF 1/3 CV 50/60hz 110-127/220-254",
+            "saldo_anterior": 0,
+            "saldo_informado": 1,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 37,
+            "produto_nome": "BOMBA AQUEX AQPF 3/4 50/06HZ 110-127/220-254",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 38,
+            "produto_nome": "BOMBA DANCOR 1/2CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 39,
+            "produto_nome": "BOMBA DANCOR 2CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 40,
+            "produto_nome": "BOMBA DE CALOR FT6O MONOFASICA 220V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 34,
+            "produto_nome": "BOMBA EAGLE 150 SIBRAPE AQPF 1,5 CV 50/60HZ",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 41,
+            "produto_nome": "BOMBA FLUIDA 1/2 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 42,
+            "produto_nome": "BOMBA FLUIDA 1/3 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 43,
+            "produto_nome": "BOMBA FLUIDA 2 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 44,
+            "produto_nome": "BOMBA FLUIDRA 1 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 45,
+            "produto_nome": "BOMBA FLUIDRA 1.1/2 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 46,
+            "produto_nome": "BOMBA FLUIDRA 1.5 CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 47,
+            "produto_nome": "BOMBA FLUIDRA 3/4",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 48,
+            "produto_nome": "BOMBA LEPONO 1 CV MONO 220 254V",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 49,
+            "produto_nome": "BOMBA LEPONO 1/4",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 410,
+            "produto_nome": "BOMBA SYLLENT 1 CV - SILENCIOSA/BLINDADA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 52,
+            "produto_nome": "BOMBA SYLLENT 1,5  CV - SILENCIOSA/BLINDADA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 54,
+            "produto_nome": "BOMBA SYLLENT 1/2 CV - SILENCIOSA/BLINDADA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 56,
+            "produto_nome": "BOMBA SYLLENT 1/3 CV - SILENCIOSA/BLINDADA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 58,
+            "produto_nome": "BOMBA SYLLENT 1/4 CV - SILENCIOSA/BLINDADA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 51,
+            "produto_nome": "BOMBA ULTRAFLOW SYLLENT 2CV",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 53,
+            "produto_nome": "BORDA ATERMICA 1,00 X 0,15 X 2,5CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 55,
+            "produto_nome": "BORDA ATÉRMICA 1,00 X 15 X 2,5CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 57,
+            "produto_nome": "BORDA ATÉRMICA 1,00 X 20 X 2,5CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 59,
+            "produto_nome": "BORDA ATÉRMICA 1,00 X 30 X 2,5CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 60,
+            "produto_nome": "BORDA CANTO RETO /CURVA 15 CM (CHANFRO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 61,
+            "produto_nome": "BORDA CANTO RETO /CURVA 20 CM (CHANFRO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 62,
+            "produto_nome": "BORDA CANTO RETO /CURVA 25 CM (CHANFRO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 63,
+            "produto_nome": "BORDA CANTO RETO /CURVA 30 CM (CHANFRO)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 64,
+            "produto_nome": "BORDA POOL CAIXA C/10",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 65,
+            "produto_nome": "BORRACHA DE VEDACAO P DISP VINIL",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 66,
+            "produto_nome": "BORRACHA DE VEDACAO P DRENO VINIL",
+            "saldo_anterior": 29,
+            "saldo_informado": 29,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 67,
+            "produto_nome": "BORRACHA DO DISPOSITIVO DE VINIL",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 68,
+            "produto_nome": "BORRACHA DO DRENO DE FUNDO",
+            "saldo_anterior": 12,
+            "saldo_informado": 12,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 69,
+            "produto_nome": "BORRACHAS DA ESCADA (PONTEIRA)",
+            "saldo_anterior": 13,
+            "saldo_informado": 13,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 70,
+            "produto_nome": "BUCHA COGUMELO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 71,
+            "produto_nome": "BUCHA PARA FIXAÇÃO CAPA PROTEÇÃO",
+            "saldo_anterior": 28,
+            "saldo_informado": 28,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 72,
+            "produto_nome": "CABEÇOTE DE FILTRO DANCOR- DFR - FILTRO MODELO 11 A 22",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 375,
+            "produto_nome": "CABEÇOTE DE FILTRO SIBRAPE ( C/ ABRAÇADEIRA)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 376,
+            "produto_nome": "CABEÇOTE DE FILTRO SIBRAPE ( C/ PARAFUSOS)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 359,
+            "produto_nome": "CABO TELESCOPIO 1,5X3",
+            "saldo_anterior": 3,
+            "saldo_informado": 3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 73,
+            "produto_nome": "CABO TELESCOPIO 1X2",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 74,
+            "produto_nome": "CABO TELESCOPIO 2,5 X 5",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 75,
+            "produto_nome": "CABO TELESCÓPIO 2X4",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 76,
+            "produto_nome": "CABO TELESCOPIO 3 X 6",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 77,
+            "produto_nome": "CAIXA DE PASSAGEM P/LEDS TAMPA INOX",
+            "saldo_anterior": 37,
+            "saldo_informado": 37,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 411,
+            "produto_nome": "CANHÃO DE HIDROMASSAGEM (ANTIGO-COMPLETO) SODRAMAR",
+            "saldo_anterior": 14,
+            "saldo_informado": 14,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 393,
+            "produto_nome": "CANHÃO DE HIDROMASSAGEM COM SUSPIRO - MASTERLED",
+            "saldo_anterior": 16,
+            "saldo_informado": 16,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 78,
+            "produto_nome": "CANHÃO HIDROMASSAGEM - SODRAMAR  (NOVO)",
+            "saldo_anterior": 12,
+            "saldo_informado": 12,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 454,
+            "produto_nome": "CANHÃO HIDROMASSAGEM PARA VINIL - SIBRAPE",
+            "saldo_anterior": 18,
+            "saldo_informado": 18,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 79,
+            "produto_nome": "CANOPLAS CHUMBADOR PARA ESCADA",
+            "saldo_anterior": 11,
+            "saldo_informado": 11,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 412,
+            "produto_nome": "CANOPLAS CHUMBADOR PARA ESCADA (INAQUA)",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 80,
+            "produto_nome": "CAPA DE PROTEÇÃO XP 500 MTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 394,
+            "produto_nome": "CAPA DE PROTEÇÃO XP100 MTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 81,
+            "produto_nome": "CAPA TERMICA 300 MICRAS MTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 82,
+            "produto_nome": "CAPA TERMICA 500 MICRAS MTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 83,
+            "produto_nome": "CARBONATO DE SODIO (ELEVADOR DE PH) 2 KG",
+            "saldo_anterior": 25,
+            "saldo_informado": 25,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 84,
+            "produto_nome": "CARBONATO DE SODIO (ELEVADOR DE PH) 4 KG",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 395,
+            "produto_nome": "CARRINHO PORTATIL FILTRANTE (FILTRO E BOMBA 1/4 CV) -NAUTILUS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 357,
+            "produto_nome": "CASCATA DE EMBUTIR COMPACTA COM LED - LAMINAR INOX 100CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 85,
+            "produto_nome": "CASCATA DE EMBUTIR SLIM BICO LONGO - LAMINAR INOX 100CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 86,
+            "produto_nome": "CASCATA FIBRA BICO DE PATO",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 90,
+            "produto_nome": "CASCATA HIGH TECH GRANDE COM ENGATE",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 87,
+            "produto_nome": "CASCATA HIGH TECH INOX 316 GRANDE COM ENGATE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 88,
+            "produto_nome": "CASCATA HIGH TECH INOX 316 MEDIA COM ENGATE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 89,
+            "produto_nome": "CASCATA HIGH TECH INOX 316 PEQUENA COM ENGATE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 91,
+            "produto_nome": "CASCATA HIGH TECH MEDIA COM ENGATE",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 92,
+            "produto_nome": "CASCATA HIGH TECH PEQUENA COM ENGATE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 93,
+            "produto_nome": "CASCATA LAMINAR PRFV C/ ACAB. INOX 80CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 94,
+            "produto_nome": "CASCATA SLIM 70 CM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 95,
+            "produto_nome": "CASCATA TUBULAR",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 96,
+            "produto_nome": "CASCATA WAVE (H 60CM) MEDIA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 97,
+            "produto_nome": "CASCATA WAVE (H 80CM) GRANDE",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 361,
+            "produto_nome": "CASCATA WAVE MEDIA(60CM H) COM ENGATE",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 98,
+            "produto_nome": "CB ALUM TELESCOPIO 1,5X3 P/ ASPIRADOR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 416,
+            "produto_nome": "CELULA - GERADOR DE CLORO CLARIPUR MINI",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 457,
+            "produto_nome": "Cesto Coletor De Folhas Para Limpeza De Piscinas Nautilus",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 450,
+            "produto_nome": "CESTO PRÉ-FILTRO SIBRAPE ANTIGO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 99,
+            "produto_nome": "CHUMBADOR DE INOX",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 413,
+            "produto_nome": "CHUMBADOR DE INOX INCOMPLETO",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 100,
+            "produto_nome": "CLARIFICANTE GENCO (DECANTADOR FLOCULANTE)",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 101,
+            "produto_nome": "CLARIFICANTE HIDROALL (DECANTADOR FLOCULANTE)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 102,
+            "produto_nome": "CLARIFICANTE ULTRA CLOR (DECANTADOR FLOCULANTE)",
+            "saldo_anterior": 19,
+            "saldo_informado": 19,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 103,
+            "produto_nome": "CLORADOR PARA PASTILHA CLORO (MARGARIDA OU FLUTUADOR)",
+            "saldo_anterior": 3,
+            "saldo_informado": 3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 104,
+            "produto_nome": "CLORO FACIL 3 EM 1 - 1 KG",
+            "saldo_anterior": 17,
+            "saldo_informado": 17,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 105,
+            "produto_nome": "CLORO FACIL 3 EM 1 - 10KG",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 106,
+            "produto_nome": "CLORO FORT 1 KG 3EM 1",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 425,
+            "produto_nome": "CLORO FORT 10 KG PREMIUM",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 110,
+            "produto_nome": "CLORO GENCLOR PREMIUM - 10KG",
+            "saldo_anterior": 3,
+            "saldo_informado": 3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 111,
+            "produto_nome": "CLORO GENCO 3 EM 1 - 10KG",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 442,
+            "produto_nome": "CLORO GENCO 3 EM 1 - 2,5 KG",
+            "saldo_anterior": 7,
+            "saldo_informado": 7,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 112,
+            "produto_nome": "CLORO MULTIACÃO CLORO FORT 2,5",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 113,
+            "produto_nome": "CLORO ULTRACLOR 6 EM 1 - 10kg",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 114,
+            "produto_nome": "COLA VINIL",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 365,
+            "produto_nome": "COMANDO DIGITAL (B) P/ UNIVERSAL - STEAM INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 449,
+            "produto_nome": "CONJUNTO PREFILTRO CMB CORPO RECALQUE C/ ADES",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 115,
+            "produto_nome": "CONTROLADOR SOLAR ECOMASOL PISCINA BIVOLT V2",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 116,
+            "produto_nome": "CONTROLE REMOTO PARA PAINEL - 02 AUX - RGB (MASTERLED)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 117,
+            "produto_nome": "CORRIMÃO ILHA BELA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 458,
+            "produto_nome": "CUNHA PARA ABRAÇADEIRA DE PLACA DE AQUEC. SOLAR - ACF",
+            "saldo_anterior": 39,
+            "saldo_informado": 39,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 118,
+            "produto_nome": "DEGRAU ESCADA ABS",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 119,
+            "produto_nome": "DEGRAU INOX ESCADA",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 415,
+            "produto_nome": "DEGRAU INOX ESCADA ( INAQUA )",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 120,
+            "produto_nome": "DESINFETANTE (SANITIZANTE / OXIDANTE) MT PLUS",
+            "saldo_anterior": 3,
+            "saldo_informado": 3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 121,
+            "produto_nome": "DISPOSITIVO ADAPTADOR P LED (THOLZ)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 122,
+            "produto_nome": "DISPOSITIVO ANTIGO PARA DICROICA",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 123,
+            "produto_nome": "DISPOSITIVO ASPIRAÇÃO ABS",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 124,
+            "produto_nome": "DISPOSITIVO DE ASPIRAÇÃO INOX - PRATIC",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 396,
+            "produto_nome": "DISPOSITIVO DE ASPIRAÇÃO INOX 316 - PREMIUM - MASTERLED",
+            "saldo_anterior": 5,
+            "saldo_informado": 5,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 125,
+            "produto_nome": "DISPOSITIVO DE DRENO ANTI-APRISIONAMENTO ( VINIL RALO )",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 126,
+            "produto_nome": "DISPOSITIVO DE DRENO ANTITURBILHÃO 316 INAQUA ( RALO )",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 397,
+            "produto_nome": "DISPOSITIVO DE DRENO INOX  316 - PREMIUM - MASTERLED ( RALO ) PP",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 127,
+            "produto_nome": "DISPOSITIVO DE HIDRO PRATIC ABS/INOX(SODRAMAR)",
+            "saldo_anterior": 12,
+            "saldo_informado": 12,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 398,
+            "produto_nome": "DISPOSITIVO DE NIVEL INOX 316 - PREMIUM - MASTERLED",
+            "saldo_anterior": 6,
+            "saldo_informado": 6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 399,
+            "produto_nome": "DISPOSITIVO DE RETORNO ESFERA 316 INOX - PREMIUM - MASTERLED",
+            "saldo_anterior": 15,
+            "saldo_informado": 15,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 129,
+            "produto_nome": "DISPOSITIVO EXTERNO NETUNO PARA VINIL",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 130,
+            "produto_nome": "DISPOSITIVO HIDROMASSAGEM",
+            "saldo_anterior": -11,
+            "saldo_informado": -11,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 131,
+            "produto_nome": "DISPOSITIVO HIDROMASSAGEM BICO INOX",
+            "saldo_anterior": -6,
+            "saldo_informado": -6,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 133,
+            "produto_nome": "DISPOSITIVO NIVEL ABS",
+            "saldo_anterior": -1,
+            "saldo_informado": -1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 134,
+            "produto_nome": "DISPOSITIVO NIVEL INOX - PRATIC ( SODRAMAR - 304)",
+            "saldo_anterior": 4,
+            "saldo_informado": 4,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 135,
+            "produto_nome": "DISPOSITIVO RETORNO - VINIL",
+            "saldo_anterior": -3,
+            "saldo_informado": -3,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 136,
+            "produto_nome": "DISPOSITIVO RETORNO INOX - PRATIC 304",
+            "saldo_anterior": 24,
+            "saldo_informado": 24,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 414,
+            "produto_nome": "DISPOSITIVO RETORNO INOX - PRATIC 316",
+            "saldo_anterior": 10,
+            "saldo_informado": 10,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 421,
+            "produto_nome": "DISTRIBUIDOR + CREPINA BR50 (OU EXTENSOR DRENANTE)",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 400,
+            "produto_nome": "ELEVADOR DE ALCALINIDADE ( BI-CARBONATO ) 25KG - ULTRACLOR",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 137,
+            "produto_nome": "ELEVADOR DE ALCALINIDADE ( BI-CARBONATO ) 2KG - ULTRACLOR",
+            "saldo_anterior": 12,
+            "saldo_informado": 12,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 138,
+            "produto_nome": "ELEVADOR DE ALCALINIDADE ESTAVEL SIBRAPE 2KG ( BI-CARBONATO )",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 372,
+            "produto_nome": "ELEVADOR DE PH + LIQUIDO - GENCO 1 LTS",
+            "saldo_anterior": 9,
+            "saldo_informado": 9,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 139,
+            "produto_nome": "ELEVADOR DE PH LIQUIDO",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 443,
+            "produto_nome": "ELIMINADOR DE METAIS - GENCO 1 LTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 140,
+            "produto_nome": "ELIMINADOR DE METAIS - SIBRAPE 1 LTS",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 141,
+            "produto_nome": "ENROLADOR CAPA TERMICA 3,50M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 142,
+            "produto_nome": "ENROLADOR CAPA TERMICA 3M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 143,
+            "produto_nome": "ENROLADOR CAPA TERMICA 4,00M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 144,
+            "produto_nome": "ENROLADOR CAPA TERMICA 4,50M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 145,
+            "produto_nome": "ENROLADOR CAPA TERMICA 5,00M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 146,
+            "produto_nome": "ENROLADOR CAPA TERMICA 5,30 M",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 147,
+            "produto_nome": "ESCADA 2 DEGRAUS INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 148,
+            "produto_nome": "ESCADA 3 DEGRAUS INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 149,
+            "produto_nome": "ESCADA 4 DEGRAUS INOX",
+            "saldo_anterior": 2,
+            "saldo_informado": 2,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 150,
+            "produto_nome": "ESCADA 5 DEGRAUS INOX",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 151,
+            "produto_nome": "ESCADA 6 DEGRAUS INOX",
+            "saldo_anterior": 0,
+            "saldo_informado": 0,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 419,
+            "produto_nome": "ESCOVA DE NYLON RETA TRANSPARENTE (P)",
+            "saldo_anterior": 1,
+            "saldo_informado": 1,
+            "diferenca": 0,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        }
+    ]
+}

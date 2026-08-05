@@ -7,13 +7,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $controller = new \App\Controllers\ProdutoController($pdo);
-$result = $controller->create($_POST, $_SERVER['REQUEST_METHOD']);
+$result = $controller->create($_POST, $_SERVER['REQUEST_METHOD'], $_GET['duplicar_id'] ?? null);
 $produto = $result['data'];
 $produtoNomeFalado = '';
+$produtoFeedbackFalado = null;
 
 if (($result['alert']['type'] ?? '') === 'success') {
     $partesProdutoNome = preg_split('/\s+/u', trim((string) ($_POST['nome'] ?? ''))) ?: [];
     $produtoNomeFalado = $partesProdutoNome[0] ?? '';
+    $produtoFeedbackFalado = [
+        'text' => "Produto {$produtoNomeFalado} Salvo.",
+        'type' => 'success',
+        'code' => 'products.create_success',
+    ];
+} elseif (!empty($result['alert']['voice']) && is_array($result['alert']['voice'])) {
+    $produtoFeedbackFalado = [
+        'text' => (string) ($result['alert']['voice']['text'] ?? $result['alert']['message'] ?? ''),
+        'type' => (string) ($result['alert']['voice']['type'] ?? $result['alert']['type'] ?? 'info'),
+        'code' => (string) ($result['alert']['voice']['code'] ?? 'products.feedback'),
+    ];
+} elseif (!empty($result['alert']['message']) && in_array(($result['alert']['type'] ?? ''), ['danger', 'warning'], true)) {
+    $produtoFeedbackFalado = [
+        'text' => (string) $result['alert']['message'],
+        'type' => (string) ($result['alert']['type'] ?? 'warning'),
+        'code' => 'products.feedback',
+    ];
 }
 
 include '../includes/header.php';
@@ -28,6 +46,17 @@ include '../includes/header.php';
 
         <form method="POST">
             <?= csrf_input() ?>
+            <input type="hidden" name="produto_origem_id" value="<?= htmlspecialchars((string) ($produto['produto_origem_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            <?php if (!empty($result['alert']['requires_confirmation'])): ?>
+                <div class="alert alert-warning">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="confirmar_produto_similar" name="confirmar_produto_similar" value="1" required>
+                        <label class="form-check-label" for="confirmar_produto_similar">
+                            Confirmar cadastro similar
+                        </label>
+                    </div>
+                </div>
+            <?php endif; ?>
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -153,16 +182,32 @@ include '../includes/header.php';
     });
 </script>
 
-<?php if ($produtoNomeFalado !== ''): ?>
+<?php if (!empty($produtoFeedbackFalado['text'])): ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     if (!window.AppSpeechFeedback) {
         return;
     }
 
-    window.AppSpeechFeedback.speakText('<?= htmlspecialchars("Produto {$produtoNomeFalado} Salvo.", ENT_QUOTES, 'UTF-8') ?>', {
-        screen: 'products',
-        type: 'success'
+    const produtoFeedback = <?= json_encode([
+        'screen' => 'products',
+        'type' => (string) $produtoFeedbackFalado['type'],
+        'text' => (string) $produtoFeedbackFalado['text'],
+        'code' => (string) $produtoFeedbackFalado['code'],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+
+    if (produtoFeedback.type === 'success') {
+        window.AppSpeechFeedback.speakText(produtoFeedback.text, {
+            screen: produtoFeedback.screen,
+            type: produtoFeedback.type
+        });
+        return;
+    }
+
+    window.AppSpeechFeedback.speakFeedback({
+        screen: produtoFeedback.screen,
+        type: produtoFeedback.type,
+        text: produtoFeedback.text
     });
 });
 </script>
