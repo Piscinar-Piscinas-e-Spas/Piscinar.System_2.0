@@ -244,11 +244,25 @@ include 'includes/header.php';
                                             <thead><tr><th>Meses</th><?php foreach ($defaultAnalysis['years'] as $year): ?><th><?= (int) $year ?></th><?php endforeach; ?><th>Media Mes/Ano</th></tr></thead>
                                             <tbody>
                                                 <?php foreach ($defaultAnalysis['rows'] as $row): ?>
+
                                                     <tr>
-                                                        <th><?= htmlspecialchars((string) $row['month_label'], ENT_QUOTES, 'UTF-8') ?></th>
-                                                        <?php foreach ($row['values'] as $cell): ?><td><?= $cell['value'] === null ? '&nbsp;' : htmlspecialchars(\App\Services\FinancialDashboardService::formatMoney((float) $cell['value']), ENT_QUOTES, 'UTF-8') ?></td><?php endforeach; ?>
-                                                        <td class="financial-average-cell"><?= htmlspecialchars(\App\Services\FinancialDashboardService::formatMoney((float) $row['month_average']), ENT_QUOTES, 'UTF-8') ?></td>
+
+                                                        <th>
+                                                            <?= htmlspecialchars((string) $row['month_label'], ENT_QUOTES, 'UTF-8') ?>
+                                                        </th>
+
+                                                        <?php foreach ($row['values'] as $cell): ?>
+                                                            <td>
+                                                                <?= $cell['value'] === null ? '&nbsp;' : htmlspecialchars(\App\Services\FinancialDashboardService::formatMoney((float) $cell['value']), ENT_QUOTES, 'UTF-8') ?>
+                                                            </td>
+                                                        <?php endforeach; ?>
+
+                                                        <td class="financial-average-cell">
+                                                            <?= htmlspecialchars(\App\Services\FinancialDashboardService::formatMoney((float) $row['month_average']), ENT_QUOTES, 'UTF-8') ?>
+                                                        </td>
+
                                                     </tr>
+
                                                 <?php endforeach; ?>
                                             </tbody>
                                             <tfoot><tr><th>Total Ano</th><?php foreach ($defaultAnalysis['year_totals'] as $yearTotal): ?><td><?= htmlspecialchars(\App\Services\FinancialDashboardService::formatMoney((float) $yearTotal), ENT_QUOTES, 'UTF-8') ?></td><?php endforeach; ?><td>&nbsp;</td></tr></tfoot>

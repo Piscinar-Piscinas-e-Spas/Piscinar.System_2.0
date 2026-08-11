@@ -1,0 +1,51 @@
+{
+    "identificador": "inventario_loja_20260806_173812_83e991b2.json",
+    "usuario": {
+        "id": 9,
+        "nome": "Rodrigo Carioca"
+    },
+    "data_hora": "2026-08-06 17:38:12",
+    "local": "loja",
+    "coluna_afetada": "qtdLoja",
+    "filtros": {
+        "busca": "",
+        "grupo": "",
+        "pagina": 1,
+        "por_pagina": 25
+    },
+    "resumo": {
+        "total_itens": 3,
+        "itens_alterados": 3,
+        "soma_diferencas_positivas": 7,
+        "soma_diferencas_negativas": 0
+    },
+    "itens": [
+        {
+            "id_produto": 100,
+            "produto_nome": "CLARIFICANTE GENCO (DECANTADOR FLOCULANTE)",
+            "saldo_anterior": -1,
+            "saldo_informado": 4,
+            "diferenca": 5,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 168,
+            "produto_nome": "FILTRO E BOMBA V-40 1/2",
+            "saldo_anterior": -1,
+            "saldo_informado": 0,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        },
+        {
+            "id_produto": 233,
+            "produto_nome": "PAINEL DE COMANDO SOLAR THOLZ (TOUSCREEN ) 127 OU 220 V (OLHAR QUAL )",
+            "saldo_anterior": -1,
+            "saldo_informado": 0,
+            "diferenca": 1,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        }
+    ]
+}

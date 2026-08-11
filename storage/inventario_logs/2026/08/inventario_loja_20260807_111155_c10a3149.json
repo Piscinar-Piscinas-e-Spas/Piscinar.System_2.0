@@ -1,0 +1,33 @@
+{
+    "identificador": "inventario_loja_20260807_111155_c10a3149.json",
+    "usuario": {
+        "id": 1,
+        "nome": "Administrador"
+    },
+    "data_hora": "2026-08-07 11:11:55",
+    "local": "loja",
+    "coluna_afetada": "qtdLoja",
+    "filtros": {
+        "busca": "Conector",
+        "grupo": "",
+        "pagina": 1,
+        "por_pagina": 25
+    },
+    "resumo": {
+        "total_itens": 1,
+        "itens_alterados": 1,
+        "soma_diferencas_positivas": 10,
+        "soma_diferencas_negativas": 0
+    },
+    "itens": [
+        {
+            "id_produto": 469,
+            "produto_nome": "Conector Terminal Adaptador para coletor solar TS Solar/Ecomasol – 40 mm – sistema de engate",
+            "saldo_anterior": 11,
+            "saldo_informado": 21,
+            "diferenca": 10,
+            "coluna_afetada": "qtdLoja",
+            "local_inventario": "Loja"
+        }
+    ]
+}

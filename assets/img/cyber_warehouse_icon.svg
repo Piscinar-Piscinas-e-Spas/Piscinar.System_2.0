@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="neonStroke" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22F0FF"/>
+      <stop offset="55%" stop-color="#7A5CFF"/>
+      <stop offset="100%" stop-color="#FF3FD8"/>
+    </linearGradient>
+    <linearGradient id="neonFill" x1="12" y1="8" x2="12" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22F0FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FF3FD8" stop-opacity="0.07"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="0.35" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#glow)">
+    <!-- warehouse shell -->
+    <path d="M3.8 9.1L12 3.9L20.2 9.1V18.2C20.2 18.92 19.62 19.5 18.9 19.5H5.1C4.38 19.5 3.8 18.92 3.8 18.2V9.1Z"
+          fill="url(#neonFill)" stroke="url(#neonStroke)" stroke-width="1.55" stroke-linejoin="round"/>
+
+    <!-- roof plates -->
+    <path d="M8.7 6.05L10.45 4.95" stroke="url(#neonStroke)" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M13.55 4.95L15.3 6.05" stroke="url(#neonStroke)" stroke-width="1.2" stroke-linecap="round"/>
+
+    <!-- top digital status bar -->
+    <rect x="10.15" y="7.25" width="3.7" height="1.25" rx="0.55" fill="#0B1020" stroke="url(#neonStroke)" stroke-width="0.85"/>
+    <path d="M10.95 7.88H11.85" stroke="#22F0FF" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M12.4 7.88H13.05" stroke="#FF3FD8" stroke-width="0.75" stroke-linecap="round"/>
+
+    <!-- luminous facade line -->
+    <path d="M6.4 10.95H17.6" stroke="url(#neonStroke)" stroke-width="1.1" stroke-linecap="round" opacity="0.95"/>
+
+    <!-- central portal door -->
+    <rect x="8.85" y="12.1" width="6.3" height="7.4" rx="1.05" fill="#0B1020" stroke="url(#neonStroke)" stroke-width="1.35"/>
+    <path d="M12 12.1V19.5" stroke="url(#neonStroke)" stroke-width="1.1"/>
+    <path d="M10.1 14.2H11.15" stroke="#22F0FF" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M12.85 14.2H13.9" stroke="#FF3FD8" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M10.1 16.15H11.15" stroke="#22F0FF" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M12.85 16.15H13.9" stroke="#FF3FD8" stroke-width="0.95" stroke-linecap="round"/>
+
+    <!-- side circuit accents -->
+    <path d="M5.35 13.2H4.35V14.7H5.5" stroke="url(#neonStroke)" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="5.95" cy="14.7" r="0.55" fill="#22F0FF"/>
+    <path d="M18.65 13.2H19.65V14.7H18.5" stroke="url(#neonStroke)" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="18.05" cy="14.7" r="0.55" fill="#FF3FD8"/>
+
+    <!-- lower panel cuts -->
+    <path d="M6.65 19.5V17.8" stroke="url(#neonStroke)" stroke-width="1.0" stroke-linecap="round" opacity="0.8"/>
+    <path d="M17.35 19.5V17.8" stroke="url(#neonStroke)" stroke-width="1.0" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

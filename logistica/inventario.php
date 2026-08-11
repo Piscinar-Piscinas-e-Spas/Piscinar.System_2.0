@@ -284,9 +284,9 @@ include '../includes/header.php';
 
                             <?php foreach ($produtos as $produto): ?>
                                 <?php $sistema = (int) ($produto[$colunaSistema] ?? 0); ?>
-                                <tr>
-                                    <td class="fw-semibold">#<?= (int) $produto['id'] ?></td>
-                                    <td>
+                                <tr class="inventory-item-row">
+                                    <td class="fw-semibold inventory-id-cell" data-label="ID">#<?= (int) $produto['id'] ?></td>
+                                    <td class="inventory-product-cell" data-label="Produto">
                                         <div class="fw-semibold"><?= htmlspecialchars((string) $produto['nome'], ENT_QUOTES, 'UTF-8') ?></div>
                                         <small class="text-muted">
                                             Total: <?= (int) ($produto['estoque_total'] ?? 0) ?> |
@@ -294,11 +294,11 @@ include '../includes/header.php';
                                             Ponto compra: <?= (int) ($produto['ponto_compra'] ?? 0) ?>
                                         </small>
                                     </td>
-                                    <td><?= htmlspecialchars((string) ($produto['grupo'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
-                                    <td class="text-center">
+                                    <td class="inventory-meta-cell" data-label="Grupo"><?= htmlspecialchars((string) ($produto['grupo'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
+                                    <td class="text-center inventory-meta-cell" data-label="Sistema">
                                         <span class="badge text-bg-secondary inventory-system-value"><?= $sistema ?></span>
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center inventory-meta-cell inventory-physical-cell" data-label="Fisico">
                                         <input
                                             type="number"
                                             step="1"
@@ -307,7 +307,7 @@ include '../includes/header.php';
                                             value="<?= $sistema ?>"
                                             data-system="<?= $sistema ?>">
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center inventory-meta-cell" data-label="Diferenca">
                                         <span class="fw-semibold inventory-diff">0</span>
                                     </td>
                                 </tr>

@@ -181,11 +181,73 @@
     return sortedValues[lowerIndex] + ((sortedValues[upperIndex] - sortedValues[lowerIndex]) * weight);
   };
 
-  const heatColor = (value, min, max, scaleValues = []) => {
+  const getActiveAppTheme = () => document.documentElement.getAttribute('data-app-theme') || 'light';
+
+  const interpolateOklch = (from, to, ratio) => {
+    const hueDelta = ((to.h - from.h + 540) % 360) - 180;
+
+    return {
+      l: from.l + ((to.l - from.l) * ratio),
+      c: from.c + ((to.c - from.c) * ratio),
+      h: (from.h + (hueDelta * ratio) + 360) % 360
+    };
+  };
+
+  const formatOklch = (color) => `oklch(${color.l.toFixed(6)} ${color.c.toFixed(6)} ${color.h.toFixed(4)})`;
+
+  const heatColorFromStops = (ratio, stops) => {
+    if (stops.length === 1) {
+      return formatOklch(stops[0]);
+    }
+
+    const clampedRatio = Math.max(0, Math.min(1, ratio));
+    const scaledPosition = clampedRatio * (stops.length - 1);
+    const startIndex = Math.min(stops.length - 2, Math.floor(scaledPosition));
+    const endIndex = startIndex + 1;
+    const localRatio = scaledPosition - startIndex;
+
+    return formatOklch(interpolateOklch(stops[startIndex], stops[endIndex], localRatio));
+  };
+
+  const heatColorFromScale = (ratio, scale) => {
+    if (Array.isArray(scale.stops)) {
+      return heatColorFromStops(ratio, scale.stops);
+    }
+
+    return heatColorFromStops(ratio, [scale.min, scale.mid, scale.max]);
+  };
+
+  const getHeatScale = () => {
+    if (getActiveAppTheme() === 'edgerunner-street') {
+      return {
+        min: { l: 0.68, c: 0.14, h: 230 },
+        mid: { l: 0.72, c: 0.19, h: 335 },
+        max: { l: 0.90, c: 0.18, h: 100 }
+      };
+    }
+
+    return {
+      min: { l: 0.66357, c: 0.22314, h: 25.7269 },
+      mid: { l: 0.792688, c: 0.171026, h: 70.6699 },
+      max: { l: 0.700369, c: 0.191106, h: 143.1959 }
+    };
+  };
+
+  const getHeatTextScale = () => {
+    if (getActiveAppTheme() !== 'edgerunner-street') {
+      return null;
+    }
+
+    return {
+      fixed: { l: 0.1317, c: 0.0659, h: 312.07 }
+    };
+  };
+
+  const heatStyle = (value, min, max, scaleValues = []) => {
     // A cor do heatmap vai de vermelho ate verde conforme o valor relativo
     // daquele mes dentro da serie carregada.
     if (value === null || value === undefined) {
-      return '';
+      return { backgroundColor: '', color: '' };
     }
 
     let localMin = min;
@@ -201,33 +263,21 @@
       localMax = max;
     }
 
+    const heatScale = getHeatScale();
+    const textScale = getHeatTextScale();
+
     if (localMax <= localMin) {
-      return 'rgba(68, 187, 68, 0.22)';
+      return {
+        backgroundColor: heatColorFromScale(0.5, heatScale),
+        color: textScale ? formatOklch(textScale.fixed) : ''
+      };
     }
 
     const ratio = Math.max(0, Math.min(1, (value - localMin) / (localMax - localMin)));
-    const start = { r: 255, g: 68, b: 68 };
-    const mid = { r: 255, g: 165, b: 0 };
-    const end = { r: 68, g: 187, b: 68 };
-    let color;
-
-    if (ratio < 0.5) {
-      const local = ratio / 0.5;
-      color = {
-        r: Math.round(start.r + ((mid.r - start.r) * local)),
-        g: Math.round(start.g + ((mid.g - start.g) * local)),
-        b: Math.round(start.b + ((mid.b - start.b) * local))
-      };
-    } else {
-      const local = (ratio - 0.5) / 0.5;
-      color = {
-        r: Math.round(mid.r + ((end.r - mid.r) * local)),
-        g: Math.round(mid.g + ((end.g - mid.g) * local)),
-        b: Math.round(mid.b + ((end.b - mid.b) * local))
-      };
-    }
-
-    return `rgba(${color.r}, ${color.g}, ${color.b}, 0.22)`;
+    return {
+      backgroundColor: heatColorFromScale(ratio, heatScale),
+      color: textScale ? formatOklch(textScale.fixed) : ''
+    };
   };
 
   const renderPromotions = (container, months, className) => {
@@ -279,7 +329,9 @@
           td.innerHTML = '&nbsp;';
         } else {
           td.textContent = formatCurrency(cell.value);
-          td.style.backgroundColor = heatColor(cell.value, analysis.heatMin, analysis.heatMax, analysis.heatScaleValues);
+          const cellStyle = heatStyle(cell.value, analysis.heatMin, analysis.heatMax, analysis.heatScaleValues);
+          td.style.backgroundColor = cellStyle.backgroundColor;
+          td.style.color = cellStyle.color;
         }
         tr.appendChild(td);
       });
@@ -380,6 +432,8 @@
   sourceInputs.forEach((input) => {
     input.addEventListener('change', renderAnalysis);
   });
+
+  window.addEventListener('app-theme-change', renderAnalysis);
 
   if (easterTargets.every(Boolean)) {
     // Shortcut escondido para liberar a versao detalhada do painel financeiro.

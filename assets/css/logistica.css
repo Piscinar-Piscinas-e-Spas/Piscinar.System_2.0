@@ -20,6 +20,100 @@
   min-width: 64px;
 }
 
+@media (max-width: 575.98px) {
+  .logistics-card .card-body {
+    padding: 1rem;
+  }
+
+  #inventarioForm .table-responsive {
+    overflow-x: visible;
+  }
+
+  .inventory-table {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .inventory-table thead {
+    display: none;
+  }
+
+  .inventory-table tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .inventory-table tbody tr.inventory-item-row {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 0.65rem 0.85rem;
+    padding: 0.9rem;
+    border: 1px solid var(--app-border-color);
+    border-radius: 0.5rem;
+    background: var(--app-surface-1);
+  }
+
+  .inventory-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .inventory-table .inventory-id-cell {
+    align-self: start;
+    padding-top: 0.1rem;
+  }
+
+  .inventory-table .inventory-product-cell {
+    min-width: 0;
+  }
+
+  .inventory-table .inventory-product-cell .fw-semibold {
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
+  .inventory-table .inventory-product-cell small {
+    display: block;
+    margin-top: 0.3rem;
+    line-height: 1.35;
+  }
+
+  .inventory-table .inventory-meta-cell {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 38%) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left !important;
+  }
+
+  .inventory-table .inventory-meta-cell::before {
+    content: attr(data-label);
+    color: var(--app-muted-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .inventory-table .inventory-system-value {
+    justify-self: start;
+  }
+
+  .inventory-table .inventory-physical-input {
+    width: 100%;
+    min-height: 2.5rem;
+  }
+
+  #inventarioForm > .d-flex {
+    align-items: stretch !important;
+  }
+
+  #inventarioForm > .d-flex .btn {
+    width: 100%;
+  }
+}
+
 .transfer-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -101,6 +195,13 @@
 
 [data-bs-theme="dark"] .inventory-table tbody tr {
   border-color: rgba(137, 168, 216, 0.12);
+}
+
+@media (max-width: 575.98px) {
+  [data-bs-theme="dark"] .inventory-table tbody tr.inventory-item-row {
+    border-color: rgba(137, 168, 216, 0.16);
+    background: rgba(8, 14, 25, 0.88);
+  }
 }
 
 [data-bs-theme="dark"] .transfer-side {

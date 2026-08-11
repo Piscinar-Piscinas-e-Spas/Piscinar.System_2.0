@@ -1348,6 +1348,7 @@ tr.estoque-critico > td {
 [data-app-theme="edgerunner-street"] {
   --app-font-body: "Noto Sans", "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
   --app-font-heading: "Bebas Neue", "Anton", "Arial Black", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Courier New", monospace;
   --app-body-bg: oklch(13.17% 0.066 312.07);
   --app-surface-1: oklch(19.65% 0.098 313.47);
   --app-surface-2: oklch(16.25% 0.081 312.07);
@@ -1923,6 +1924,20 @@ tr.estoque-critico > td {
 [data-app-theme="edgerunner-street"] .text-bg-primary:not(.btn) > *,
 [data-app-theme="edgerunner-street"] .badge.text-bg-primary > * {
   color: oklch(94.7% 0.203 106.7) !important;
+}
+
+[data-app-theme="edgerunner-street"] .financial-heatmap-table tbody td,
+[data-app-theme="edgerunner-street"] .financial-heatmap-table tfoot td {
+  font-family: var(--font-mono);
+}
+
+[data-app-theme="edgerunner-street"] .financial-legend-bar {
+  background: linear-gradient(
+    90deg,
+    oklch(0.68 0.14 230) 0%,
+    oklch(0.72 0.19 335) 50%,
+    oklch(0.90 0.18 100) 100%
+  );
 }
 
 [data-app-theme="night-city-corpo"] .btn-primary,
