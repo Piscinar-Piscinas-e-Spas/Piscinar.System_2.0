@@ -87,6 +87,7 @@ if ($servicoIdEdicao > 0) {
         'cliente_id' => (int) ($servico['cliente_id'] ?? 0),
         'vendedor_id' => (int) ($servico['vendedor_id'] ?? $vendedorLogadoId),
         'vendedor_nome' => (string) ($servico['vendedor_nome'] ?? $vendedorLogadoNome),
+        'estoque_processado' => (int) ($servico['estoque_processado'] ?? 0),
         'data_servico' => (string) ($servico['data_servico'] ?? $hojeSaoPaulo),
         'cliente' => [
             'nome_cliente' => (string) ($servico['nome_cliente'] ?? ''),
@@ -359,6 +360,16 @@ include '../includes/header.php';
                                 <input type="date" id="dataRetroativaServico" class="form-control" value="<?= htmlspecialchars($hojeSaoPaulo, ENT_QUOTES, 'UTF-8') ?>" max="<?= htmlspecialchars($hojeSaoPaulo, ENT_QUOTES, 'UTF-8') ?>" disabled>
                             </div>
                         </div>
+                        <div class="row g-2 mb-3 d-none" id="semAlterarEstoqueRetroativoBox">
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="semAlterarEstoqueRetroativo">
+                                    <label class="form-check-label" for="semAlterarEstoqueRetroativo">
+                                        Salvar servico retroativo sem alterar estoque
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                         <div class="row g-2 mb-2">
                             <div class="col-md-6"><label class="form-label" for="condicaoPagamento">Condição</label><select id="condicaoPagamento" class="form-select"><option value="vista">À vista</option><option value="parcelado">Parcelado</option></select></div>
                             <div class="col-md-6"><label class="form-label" for="qtdParcelas">Qtd. parcelas</label><input type="number" id="qtdParcelas" class="form-control" min="1" max="24" value="1"></div>
@@ -464,6 +475,8 @@ const descontoTotalInput = document.getElementById('descontoTotalInput');
 const descontoPercentInput = document.getElementById('descontoPercentInput');
 const usarDataRetroativaServico = document.getElementById('usarDataRetroativaServico');
 const dataRetroativaServico = document.getElementById('dataRetroativaServico');
+const semAlterarEstoqueRetroativoBox = document.getElementById('semAlterarEstoqueRetroativoBox');
+const semAlterarEstoqueRetroativo = document.getElementById('semAlterarEstoqueRetroativo');
 const itensProdutoHeaderRow = document.querySelector('#itensProdutoTable thead tr');
 
 if (itensProdutoHeaderRow && itensProdutoHeaderRow.children.length === 8) {
@@ -1129,11 +1142,20 @@ function obterDataServicoSelecionada() {
   return hojeSP;
 }
 
+function dataServicoSelecionadaERetroativa() {
+  return usarDataRetroativaServico.checked && obterDataServicoSelecionada() < hojeSP;
+}
+
 function sincronizarDataRetroativaServico() {
   dataRetroativaServico.disabled = !usarDataRetroativaServico.checked;
   if (!usarDataRetroativaServico.checked) {
     dataRetroativaServico.value = hojeSP;
   }
+  const mostrarOpcaoSemEstoque = dataServicoSelecionadaERetroativa();
+  if (!mostrarOpcaoSemEstoque) {
+    semAlterarEstoqueRetroativo.checked = false;
+  }
+  semAlterarEstoqueRetroativoBox.classList.toggle('d-none', !mostrarOpcaoSemEstoque);
   composicao.setBaseDate(obterDataServicoSelecionada());
 }
 
@@ -1168,6 +1190,8 @@ function limparFormularioServicoPosSucesso() {
   usarDataRetroativaServico.checked = false;
   dataRetroativaServico.value = hojeSP;
   dataRetroativaServico.disabled = true;
+  semAlterarEstoqueRetroativo.checked = false;
+  semAlterarEstoqueRetroativoBox.classList.add('d-none');
 
   state.produtos = [];
   state.microservicos = [];
@@ -1187,9 +1211,7 @@ btnSalvarCliente.addEventListener('click', salvarClienteRapido);
 btnLimparServico.addEventListener('click', limparFormularioServicoPosSucesso);
 usarDataRetroativaServico.addEventListener('change', sincronizarDataRetroativaServico);
 dataRetroativaServico.addEventListener('change', () => {
-  if (usarDataRetroativaServico.checked) {
-    composicao.setBaseDate(obterDataServicoSelecionada());
-  }
+  sincronizarDataRetroativaServico();
 });
 prepararCampoDescontoParaDigitacao(descontoTotalInput);
 prepararCampoDescontoParaDigitacao(descontoPercentInput);
@@ -1383,6 +1405,7 @@ async function salvarServico() {
     return feedback('warning', `Selecione a origem de estoque do item ${itemSemOrigem + 1} antes de salvar o serviÃ§o.`, 'services.save_error');
   }
 
+  const dataServicoPayload = obterDataServicoSelecionada();
   const payload = {
     csrf_token: csrfToken,
     id_servico: servicoEdicaoData && servicoEdicaoData.id_servico ? Number(servicoEdicaoData.id_servico) : null,
@@ -1396,7 +1419,8 @@ async function salvarServico() {
       email: document.getElementById('clienteEmail').value.trim(),
       endereco: document.getElementById('clienteEndereco').value.trim()
     },
-    data_servico: obterDataServicoSelecionada(),
+    data_servico: dataServicoPayload,
+    sem_alterar_estoque: dataServicoPayload < hojeSP && semAlterarEstoqueRetroativo.checked,
     condicao_pagamento: document.getElementById('condicaoPagamento').value,
     subtotal_produtos: Number(resumo.subtotal_produtos.toFixed(2)),
     subtotal_microservicos: Number(resumo.subtotal_microservicos.toFixed(2)),
@@ -1480,6 +1504,7 @@ function aplicarDadosEdicaoServico() {
   usarDataRetroativaServico.checked = usarRetroativo;
   dataRetroativaServico.value = usarRetroativo ? dataServicoEdicao : hojeSP;
   sincronizarDataRetroativaServico();
+  semAlterarEstoqueRetroativo.checked = usarRetroativo && Number(servicoEdicaoData.estoque_processado || 0) !== 1;
 
   state.produtos = Array.isArray(servicoEdicaoData.produtos) ? servicoEdicaoData.produtos : [];
   state.microservicos = Array.isArray(servicoEdicaoData.microservicos) ? servicoEdicaoData.microservicos : [];

@@ -5,3 +5,6 @@ database/*
 !database/*.sql
 storage/mail_fallback.log
 storage/smtp_daily_limit.json
+relatorios/conferencia_contratos_servicos_conservador.csv
+.gitignore
+relatorios/conferencia_contratos_servicos.csv

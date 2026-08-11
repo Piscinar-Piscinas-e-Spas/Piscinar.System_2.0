@@ -69,6 +69,11 @@ if (!$dataServicoObj || $dataServicoObj->format('Y-m-d') !== $dataServico) {
     ]);
 }
 
+$hojeSaoPaulo = (new DateTime('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d');
+$servicoRetroativo = $dataServico < $hojeSaoPaulo;
+$semAlterarEstoque = $servicoRetroativo && filter_var($dados['sem_alterar_estoque'] ?? false, FILTER_VALIDATE_BOOLEAN);
+$estoqueProcessado = $semAlterarEstoque ? 0 : 1;
+
 if ($clienteObrigatorio && ($clienteId === null || $clienteId <= 0)) {
     \App\Views\ApiResponse::send(422, [
         'status' => false,
@@ -140,7 +145,7 @@ try {
             $clienteId,
             (int) $vendedorSelecionado['id_usuario'],
             $vendedorNome,
-            1,
+            $estoqueProcessado,
             $dataServico,
             (string) ($dados['condicao_pagamento'] ?? 'vista'),
             (float) ($dados['subtotal_produtos'] ?? 0),
@@ -168,7 +173,7 @@ try {
             $clienteId,
             (int) $vendedorSelecionado['id_usuario'],
             $vendedorNome,
-            1,
+            $estoqueProcessado,
             $dataServico,
             (string) ($dados['condicao_pagamento'] ?? 'vista'),
             (float) ($dados['subtotal_produtos'] ?? 0),
@@ -288,12 +293,14 @@ try {
         ]);
     }
 
-    $documentStockService->applyDocumentStock(
-        'servico',
-        $servicoId,
-        $itensProdutoPersistidos,
-        (int) (auth_user_id() ?? 0)
-    );
+    if (!$semAlterarEstoque) {
+        $documentStockService->applyDocumentStock(
+            'servico',
+            $servicoId,
+            $itensProdutoPersistidos,
+            (int) (auth_user_id() ?? 0)
+        );
+    }
 
     try {
         // Falha de auditoria nao deve derrubar o save operacional.
