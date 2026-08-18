@@ -100,6 +100,6 @@ include '../includes/header.php';
 
 <script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-2'); ?>"></script>
 <script src="<?= app_url('assets/js/clientes_form.js'); ?>"></script>
-<script src="<?= app_url('assets/js/cep_lookup.js'); ?>"></script>
+<script src="<?= app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'); ?>"></script>
 
 <?php include '../includes/footer.php'; ?>

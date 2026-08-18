@@ -99,7 +99,7 @@ include '../includes/header.php';
     </div>
 </div>
 
-<script src="<?= app_url('assets/js/cep_lookup.js'); ?>"></script>
+<script src="<?= app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'); ?>"></script>
 <script src="<?= app_url('assets/js/cnpj_lookup.js'); ?>"></script>
 <?php if ($fornecedorFaladoComSucesso): ?>
 <script>

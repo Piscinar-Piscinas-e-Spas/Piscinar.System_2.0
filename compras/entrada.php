@@ -258,7 +258,7 @@ window.compraEntradaBootstrap = {
 };
 </script>
 <script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js?v=telefone-mask-2'), ENT_QUOTES, 'UTF-8') ?>"></script>
-<script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/cnpj_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/compra_entrada.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 

@@ -363,7 +363,7 @@ include '../includes/header.php';
 </div>
 
 <script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-2'); ?>"></script>
-<script src="<?= app_url('assets/js/cep_lookup.js'); ?>"></script>
+<script src="<?= app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'); ?>"></script>
 <script src="../assets/js/composicao_comercial.js"></script>
 <script>
     const hojeSP = '<?= $hojeSaoPaulo ?>';

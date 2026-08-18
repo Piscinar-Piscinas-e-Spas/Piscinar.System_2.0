@@ -21,9 +21,11 @@
         var neighborhood = String(data && data.neighborhood ? data.neighborhood : '').trim();
         var city = String(data && data.city ? data.city : '').trim();
         var state = String(data && data.state ? data.state : '').trim();
+        var cep = formatCep(data && data.cep ? data.cep : '');
         var cityState = city && state ? city + '/' + state : (city || state);
+        var formattedCep = cep ? 'CEP ' + cep : '';
 
-        return [street, neighborhood, cityState].filter(function (part) {
+        return [street, neighborhood, cityState, formattedCep].filter(function (part) {
             return part !== '';
         }).join(', ');
     }

@@ -167,7 +167,7 @@ window.despesaBootstrap = {
 };
 </script>
 <script src="<?= htmlspecialchars(app_url('assets/js/despesas_formulario.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
-<script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/cnpj_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 
 <?php include '../includes/footer.php'; ?>
