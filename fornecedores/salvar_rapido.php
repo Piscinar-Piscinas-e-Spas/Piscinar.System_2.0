@@ -43,6 +43,7 @@ try {
             'documento' => $fornecedor['documento'],
             'telefone' => $fornecedor['telefone'],
             'email' => $fornecedor['email'],
+            'endereco' => $fornecedor['endereco'],
         ],
     ]);
 } catch (Throwable $e) {

@@ -2,6 +2,7 @@
   const boot = window.despesaBootstrap || {};
   const fornecedores = Array.isArray(boot.fornecedores) ? boot.fornecedores : [];
   const produtos = Array.isArray(boot.produtos) ? boot.produtos : [];
+  let fornecedorSelecionadoId = Number(boot.fornecedorId || 0);
   let itens = [];
   let parcelas = [];
 
@@ -20,22 +21,128 @@
     return digits ? Number(digits) : 0;
   };
   const fornecedorNome = (f) => f.nome_fantasia || f.razao_social || f.nome_fornecedor || '';
+  const escapeAttribute = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
   const setFeedback = (type, message) => {
     const box = $('despesaFeedback');
     box.className = `alert alert-${type}`;
     box.textContent = message;
   };
+  const renderFornecedores = () => {
+    const datalist = $('fornecedoresSugestoes');
+    if (!datalist) return;
+    datalist.innerHTML = fornecedores
+      .map((fornecedor) => `<option value="${escapeAttribute(fornecedorNome(fornecedor))}"></option>`)
+      .join('');
+  };
 
   const hydrateFornecedor = () => {
-    const current = fornecedores.find((f) => Number(f.id_fornecedor) === Number(boot.fornecedorId))
+    const current = (fornecedorSelecionadoId > 0
+      ? fornecedores.find((f) => Number(f.id_fornecedor) === Number(fornecedorSelecionadoId))
+      : null)
       || fornecedores.find((f) => fornecedorNome(f) === $('fornecedorBusca').value);
     if (!current) return null;
+    fornecedorSelecionadoId = Number(current.id_fornecedor);
     $('fornecedorBusca').value = fornecedorNome(current);
     $('fornecedorRazao').value = current.razao_social || current.nome_fornecedor || '';
     $('fornecedorDocumento').value = current.documento || '';
     $('fornecedorTelefone').value = current.telefone || '';
+    if (window.PiscinarMasks && typeof window.PiscinarMasks.applyTelefoneMask === 'function') {
+      window.PiscinarMasks.applyTelefoneMask($('fornecedorTelefone'));
+    }
     $('fornecedorEmail').value = current.email || '';
+    $('fornecedorEndereco').value = current.endereco || '';
     return current;
+  };
+
+  const montarFornecedorRapido = () => {
+    const nome = $('fornecedorBusca').value.trim();
+    const razao = $('fornecedorRazao').value.trim();
+    const documento = $('fornecedorDocumento').value.replace(/\D/g, '');
+
+    if (!nome && !razao) {
+      setFeedback('warning', 'Informe o fornecedor ou a razao social para salvar um novo fornecedor.');
+      return null;
+    }
+
+    if (documento && ![11, 14].includes(documento.length)) {
+      setFeedback('warning', 'CPF ou CNPJ do fornecedor deve ter 11 ou 14 digitos.');
+      return null;
+    }
+
+    return {
+      csrf_token: boot.csrfToken,
+      razao_social: razao || nome,
+      nome_fantasia: nome || razao,
+      documento,
+      telefone: $('fornecedorTelefone').value.trim(),
+      email: $('fornecedorEmail').value.trim(),
+      endereco: $('fornecedorEndereco').value.trim(),
+    };
+  };
+
+  const salvarFornecedorRapido = async () => {
+    const payload = montarFornecedorRapido();
+    if (!payload) return;
+
+    const button = $('btnSalvarFornecedorDespesa');
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Salvando...';
+
+    try {
+      const response = await fetch(boot.endpoints.salvarFornecedor, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const body = await response.json();
+      if (!response.ok || !body.status || !body.fornecedor) {
+        throw new Error(body.mensagem || 'Nao foi possivel salvar o fornecedor.');
+      }
+
+      fornecedores.push(body.fornecedor);
+      fornecedorSelecionadoId = Number(body.id_fornecedor);
+      renderFornecedores();
+      hydrateFornecedor();
+      setFeedback('success', `Fornecedor #${body.id_fornecedor} salvo com sucesso.`);
+    } catch (error) {
+      setFeedback('danger', error.message || 'Erro ao salvar fornecedor.');
+    } finally {
+      button.disabled = false;
+      button.innerHTML = '<i class="fas fa-building me-1"></i>Salvar fornecedor';
+    }
+  };
+
+  const aplicarFornecedorPorDocumento = (event) => {
+    const detail = event.detail || {};
+    const data = detail.data || {};
+
+    if (detail.tipo === 'fornecedor' && data.id_fornecedor) {
+      const existing = fornecedores.find((fornecedor) => Number(fornecedor.id_fornecedor) === Number(data.id_fornecedor));
+      if (!existing) {
+        fornecedores.push(data);
+        renderFornecedores();
+      }
+
+      fornecedorSelecionadoId = Number(data.id_fornecedor);
+      hydrateFornecedor();
+      setFeedback('success', 'Fornecedor encontrado e selecionado.');
+      return;
+    }
+
+    if (detail.tipo === 'cliente') {
+      fornecedorSelecionadoId = 0;
+      setFeedback('warning', 'CNPJ encontrado apenas como cliente. Salve este cadastro como fornecedor antes de salvar a despesa.');
+      return;
+    }
+
+    if (detail.source === 'api') {
+      fornecedorSelecionadoId = 0;
+      setFeedback('warning', 'Dados preenchidos pela BrasilAPI. Salve o fornecedor antes de salvar a despesa.');
+    }
   };
 
   const findProduto = (nameOrId) => {
@@ -100,7 +207,14 @@
     renderParcelas();
   };
 
+  $('fornecedorBusca').addEventListener('input', () => {
+    fornecedorSelecionadoId = 0;
+  });
   $('fornecedorBusca').addEventListener('change', hydrateFornecedor);
+  if ($('btnSalvarFornecedorDespesa')) {
+    $('btnSalvarFornecedorDespesa').addEventListener('click', salvarFornecedorRapido);
+  }
+  document.addEventListener('piscinar:cnpj-found', aplicarFornecedorPorDocumento);
   $('dataRetroativa').addEventListener('change', () => {
     $('dataDespesa').readOnly = !$('dataRetroativa').checked;
   });

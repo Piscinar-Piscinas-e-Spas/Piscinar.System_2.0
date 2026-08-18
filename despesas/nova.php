@@ -42,18 +42,22 @@ include '../includes/header.php';
                 <div class="card border-primary-subtle">
                     <div class="card-header bg-light">1) Fornecedor e dados do documento</div>
                     <div class="card-body">
-                        <div class="row g-3 align-items-end">
-                            <div class="col-lg-4"><label class="form-label" for="fornecedorBusca">Fornecedor</label><input type="text" class="form-control" id="fornecedorBusca" list="fornecedoresSugestoes" required><datalist id="fornecedoresSugestoes"><?php foreach ($fornecedores as $fornecedor): ?><option value="<?= htmlspecialchars(despesa_fornecedor_nome($fornecedor), ENT_QUOTES, 'UTF-8') ?>"></option><?php endforeach; ?></datalist></div>
-                            <div class="col-lg-3"><label class="form-label" for="fornecedorRazao">Razao social</label><input type="text" class="form-control" id="fornecedorRazao" readonly></div>
-                            <div class="col-lg-2"><label class="form-label" for="fornecedorDocumento">CPF ou CNPJ</label><input type="text" class="form-control" id="fornecedorDocumento" readonly></div>
-                            <div class="col-lg-3"><label class="form-label" for="fornecedorEmail">E-mail</label><input type="email" class="form-control" id="fornecedorEmail" readonly></div>
-                            <div class="col-lg-2"><label class="form-label" for="fornecedorTelefone">Telefone</label><input type="text" class="form-control" id="fornecedorTelefone" readonly></div>
+                        <div class="row g-2 align-items-end">
+                            <div class="col-lg-3"><label class="form-label" for="fornecedorBusca">Fornecedor</label><input type="text" class="form-control" id="fornecedorBusca" list="fornecedoresSugestoes" required><datalist id="fornecedoresSugestoes"><?php foreach ($fornecedores as $fornecedor): ?><option value="<?= htmlspecialchars(despesa_fornecedor_nome($fornecedor), ENT_QUOTES, 'UTF-8') ?>"></option><?php endforeach; ?></datalist></div>
+                            <div class="col-lg-3"><label class="form-label" for="fornecedorRazao">Razao social</label><input type="text" class="form-control" id="fornecedorRazao"></div>
+                            <div class="col-lg-2"><div class="cnpj-lookup" data-cnpj-lookup data-cnpj-mode="local-first" data-cnpj-local-endpoint="<?= htmlspecialchars(app_url('fornecedores/buscar_documento.php'), ENT_QUOTES, 'UTF-8') ?>" data-cnpj-target-documento="#fornecedorDocumento" data-cnpj-target-razao="#fornecedorRazao" data-cnpj-target-fantasia="#fornecedorBusca" data-cnpj-target-telefone="#fornecedorTelefone" data-cnpj-target-email="#fornecedorEmail" data-cnpj-target-endereco="#fornecedorEndereco" data-cnpj-target-cep="#fornecedorCep"><label class="form-label" for="fornecedorDocumento">CPF ou CNPJ</label><div class="input-group"><input type="text" class="form-control" id="fornecedorDocumento" data-cnpj-input><button type="button" class="btn btn-outline-secondary" data-cnpj-button aria-label="Buscar CNPJ"><i class="fas fa-search" aria-hidden="true"></i></button></div><div class="d-none" data-cnpj-feedback></div></div></div>
+                            <div class="col-lg-2"><label class="form-label" for="fornecedorEmail">E-mail</label><input type="email" class="form-control" id="fornecedorEmail"></div>
+                            <div class="col-lg-2"><label class="form-label" for="fornecedorTelefone">Telefone</label><input type="text" class="form-control" id="fornecedorTelefone"></div>
+                            <div class="col-lg-2"><div class="cep-lookup" data-cep-lookup data-cep-target="#fornecedorEndereco"><label class="form-label" for="fornecedorCep">CEP</label><div class="input-group"><input type="text" class="form-control" id="fornecedorCep" inputmode="numeric" maxlength="9" data-cep-input><button type="button" class="btn btn-outline-secondary" data-cep-button aria-label="Buscar CEP"><i class="fas fa-search" aria-hidden="true"></i></button></div><div class="d-none" data-cep-feedback></div></div></div>
+                            <div class="col-lg-4"><label class="form-label" for="fornecedorEndereco">Endereço</label><input type="text" class="form-control" id="fornecedorEndereco"></div>
                             <div class="col-lg-2"><label class="form-label" for="tipoDocumento">Tipo documento</label><input type="text" class="form-control" id="tipoDocumento" value="<?= htmlspecialchars((string) ($despesa['tipo_documento'] ?? 'Recibo'), ENT_QUOTES, 'UTF-8') ?>"></div>
-                            <div class="col-lg-3"><label class="form-label" for="numeroDocumento">Numero documento</label><input type="text" class="form-control" id="numeroDocumento" value="<?= htmlspecialchars((string) ($despesa['numero_documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required></div>
+                            <div class="col-lg-4"><label class="form-label" for="numeroDocumento">Numero documento</label><input type="text" class="form-control" id="numeroDocumento" value="<?= htmlspecialchars((string) ($despesa['numero_documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required></div>
                             <div class="col-lg-2"><label class="form-label" for="dataEmissao">Data emissao</label><input type="date" class="form-control" id="dataEmissao" value="<?= htmlspecialchars((string) ($despesa['data_emissao'] ?? $hoje), ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-lg-3"><label class="form-label" for="ordemServico">Ordem de servico opcional</label><input type="text" class="form-control" id="ordemServico" list="ordensSugestoes" value="<?= !empty($despesa['ordem_servico_id']) ? str_pad((string) (int) $despesa['ordem_servico_id'], 6, '0', STR_PAD_LEFT) : '' ?>"><datalist id="ordensSugestoes"><?php foreach ($ordens as $ordem): ?><option value="<?= str_pad((string) (int) $ordem['id_servico'], 6, '0', STR_PAD_LEFT) ?>">Servico <?= despesa_date_br($ordem['data_servico'] ?? '') ?> - <?= htmlspecialchars((string) ($ordem['nome_cliente'] ?? 'Sem cliente'), ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?></datalist></div>
-                            <div class="col-lg-3"><div class="form-check mt-4"><input class="form-check-input" type="checkbox" id="dataRetroativa" <?= $despesaId > 0 ? 'checked' : '' ?>><label class="form-check-label" for="dataRetroativa">Ativar data retroativa</label></div></div>
+                            <div class="col-lg-2"><div class="form-check mt-4"><input class="form-check-input" type="checkbox" id="dataRetroativa" <?= $despesaId > 0 ? 'checked' : '' ?>><label class="form-check-label" for="dataRetroativa">Ativar data retroativa</label></div></div>
                             <div class="col-lg-2"><label class="form-label" for="dataDespesa">Data da despesa</label><input type="date" class="form-control" id="dataDespesa" max="<?= htmlspecialchars($hoje, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars((string) ($despesa['data_despesa'] ?? $hoje), ENT_QUOTES, 'UTF-8') ?>"></div>
+                            <div class="col-lg-1 d-none d-lg-block"></div>
+                            <div class="col-lg-2 d-grid"><button type="button" class="btn btn-sm btn-outline-primary text-nowrap" id="btnSalvarFornecedorDespesa"><i class="fas fa-building me-1"></i>Salvar fornecedor</button></div>
                             <div class="col-12"><label class="form-label" for="observacoes">Observacoes</label><textarea class="form-control" id="observacoes" rows="2"><?= htmlspecialchars((string) ($despesa['observacoes'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea></div>
                         </div>
                     </div>
@@ -155,9 +159,15 @@ window.despesaBootstrap = {
   itens: <?= json_encode($itens, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) ?>,
   parcelas: <?= json_encode($parcelas, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) ?>,
   condicao: <?= json_encode((string) ($despesa['condicao_pagamento'] ?? 'vista'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
-  endpoints: { salvar: <?= json_encode(app_url('despesas/salvar.php'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?> }
+  endpoints: {
+    salvar: <?= json_encode(app_url('despesas/salvar.php'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+    salvarFornecedor: <?= json_encode(app_url('fornecedores/salvar_rapido.php'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+    buscarDocumento: <?= json_encode(app_url('fornecedores/buscar_documento.php'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+  }
 };
 </script>
 <script src="<?= htmlspecialchars(app_url('assets/js/despesas_formulario.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/cnpj_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 
 <?php include '../includes/footer.php'; ?>

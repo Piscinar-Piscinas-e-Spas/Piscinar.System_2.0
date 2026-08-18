@@ -17,6 +17,7 @@
     const fornecedorDocumento = document.getElementById('fornecedorDocumento');
     const fornecedorTelefone = document.getElementById('fornecedorTelefone');
     const fornecedorEmail = document.getElementById('fornecedorEmail');
+    const fornecedorEndereco = document.getElementById('fornecedorEndereco');
     const numeroNota = document.getElementById('numeroNota');
     const dataEmissao = document.getElementById('dataEmissao');
     const dataEntrada = document.getElementById('dataEntrada');
@@ -326,7 +327,48 @@
         fornecedorRazaoSocial.value = fornecedor.razao_social || fornecedor.nome_fornecedor || '';
         fornecedorDocumento.value = fornecedor.documento || '';
         fornecedorTelefone.value = fornecedor.telefone || '';
+        if (window.PiscinarMasks && typeof window.PiscinarMasks.applyTelefoneMask === 'function') {
+            window.PiscinarMasks.applyTelefoneMask(fornecedorTelefone);
+        }
         fornecedorEmail.value = fornecedor.email || '';
+        fornecedorEndereco.value = fornecedor.endereco || '';
+    }
+
+    function applyFornecedorFromDocumentLookup(event) {
+        const detail = event.detail || {};
+        const data = detail.data || {};
+
+        if (detail.tipo === 'fornecedor' && data.id_fornecedor) {
+            const existing = fornecedores.find((item) => Number(item.id_fornecedor) === Number(data.id_fornecedor));
+            if (!existing) {
+                fornecedores.push(data);
+                refreshFornecedorDatalist();
+            }
+
+            state.fornecedorId = Number(data.id_fornecedor);
+            fornecedorNomeFantasia.value = data.nome_fantasia || data.nome_fornecedor || data.razao_social || '';
+            fornecedorRazaoSocial.value = data.razao_social || data.nome_fornecedor || '';
+            fornecedorDocumento.value = window.PiscinarCnpjLookup ? window.PiscinarCnpjLookup.formatCnpj(data.documento || '') : data.documento || '';
+            fornecedorTelefone.value = data.telefone || '';
+            if (window.PiscinarMasks && typeof window.PiscinarMasks.applyTelefoneMask === 'function') {
+                window.PiscinarMasks.applyTelefoneMask(fornecedorTelefone);
+            }
+            fornecedorEmail.value = data.email || '';
+            fornecedorEndereco.value = data.endereco || '';
+            showFeedback('success', 'Fornecedor encontrado e selecionado.');
+            return;
+        }
+
+        if (detail.tipo === 'cliente') {
+            state.fornecedorId = 0;
+            showFeedback('warning', 'CNPJ encontrado apenas como cliente. Salve este cadastro como fornecedor antes de salvar a compra.');
+            return;
+        }
+
+        if (detail.source === 'api') {
+            state.fornecedorId = 0;
+            showFeedback('warning', 'Dados preenchidos pela BrasilAPI. Salve o fornecedor antes de salvar a compra.');
+        }
     }
 
     async function saveFornecedorRapido() {
@@ -337,7 +379,8 @@
             nome_fantasia: fornecedorNomeFantasia.value,
             documento: fornecedorDocumento.value,
             telefone: fornecedorTelefone.value,
-            email: fornecedorEmail.value
+            email: fornecedorEmail.value,
+            endereco: fornecedorEndereco.value
         };
 
         const response = await fetch(endpoints.salvarFornecedor, {
@@ -358,6 +401,13 @@
         state.fornecedorId = Number(data.id_fornecedor);
         fornecedorRazaoSocial.value = data.fornecedor.razao_social || '';
         fornecedorNomeFantasia.value = data.fornecedor.nome_fantasia || '';
+        fornecedorDocumento.value = data.fornecedor.documento || '';
+        fornecedorTelefone.value = data.fornecedor.telefone || '';
+        if (window.PiscinarMasks && typeof window.PiscinarMasks.applyTelefoneMask === 'function') {
+            window.PiscinarMasks.applyTelefoneMask(fornecedorTelefone);
+        }
+        fornecedorEmail.value = data.fornecedor.email || '';
+        fornecedorEndereco.value = data.fornecedor.endereco || '';
         refreshFornecedorDatalist();
         showFeedback('success', data.mensagem || 'Fornecedor salvo com sucesso.');
         if (window.AppSpeechFeedback) {
@@ -548,6 +598,7 @@
 
     fornecedorNomeFantasia.addEventListener('change', syncFornecedor);
     fornecedorNomeFantasia.addEventListener('blur', syncFornecedor);
+    document.addEventListener('piscinar:cnpj-found', applyFornecedorFromDocumentLookup);
 
     produtoBusca.addEventListener('change', () => {
         const produto = findProdutoByName(produtoBusca.value);

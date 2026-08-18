@@ -53,8 +53,28 @@ include '../includes/header.php';
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label class="form-label" for="fornecedor-form-documento">Documento (opcional)</label>
-                        <input type="text" class="form-control" id="fornecedor-form-documento" name="documento" value="<?= htmlspecialchars((string) ($fornecedor['documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                        <div class="cnpj-lookup" data-cnpj-lookup data-cnpj-mode="confirm" data-cnpj-target-documento="#fornecedor-form-documento" data-cnpj-target-razao="#fornecedor-form-razao-social" data-cnpj-target-fantasia="#fornecedor-form-nome-fantasia" data-cnpj-target-telefone="#fornecedor-form-telefone" data-cnpj-target-email="#fornecedor-form-email" data-cnpj-target-endereco="#fornecedor-form-endereco" data-cnpj-target-cep="#fornecedor-form-cep">
+                            <label class="form-label" for="fornecedor-form-documento">Documento (opcional)</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="fornecedor-form-documento" name="documento" value="<?= htmlspecialchars((string) ($fornecedor['documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-cnpj-input>
+                                <button type="button" class="btn btn-outline-secondary" data-cnpj-button aria-label="Buscar CNPJ">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="d-none" data-cnpj-feedback></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3 cep-lookup" data-cep-lookup data-cep-target="#fornecedor-form-endereco">
+                        <label class="form-label" for="fornecedor-form-cep">CEP</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="fornecedor-form-cep" inputmode="numeric" maxlength="9" data-cep-input>
+                            <button type="button" class="btn btn-outline-secondary" data-cep-button aria-label="Buscar CEP">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="d-none" data-cep-feedback></div>
                     </div>
                 </div>
             </div>
@@ -74,6 +94,11 @@ include '../includes/header.php';
                 </div>
             </div>
 
+            <div class="mb-3">
+                <label class="form-label" for="fornecedor-form-endereco">Endereço</label>
+                <textarea class="form-control" id="fornecedor-form-endereco" name="endereco" rows="2"><?= htmlspecialchars((string) ($fornecedor['endereco'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+            </div>
+
             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                 <a href="<?= app_url('fornecedores/listar.php'); ?>" class="btn btn-secondary me-md-2">
                     <i class="fas fa-arrow-left me-1"></i> Voltar
@@ -86,4 +111,6 @@ include '../includes/header.php';
     </div>
 </div>
 
+<script src="<?= app_url('assets/js/cep_lookup.js'); ?>"></script>
+<script src="<?= app_url('assets/js/cnpj_lookup.js'); ?>"></script>
 <?php include '../includes/footer.php'; ?>

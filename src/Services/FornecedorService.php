@@ -23,6 +23,7 @@ class FornecedorService
             'documento' => '',
             'telefone' => '',
             'email' => '',
+            'endereco' => '',
             'ativo' => 1,
         ];
     }
@@ -39,6 +40,7 @@ class FornecedorService
             'documento' => $this->nullableDigits($input['documento'] ?? ''),
             'telefone' => $this->nullableTrim($input['telefone'] ?? ''),
             'email' => $this->nullableTrim($input['email'] ?? ''),
+            'endereco' => $this->nullableTrim($input['endereco'] ?? ''),
             'ativo' => 1,
         ];
     }

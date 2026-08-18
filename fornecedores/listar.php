@@ -30,7 +30,7 @@ $alert = $viewData['alert'];
                         type="text"
                         name="termo"
                         class="form-control"
-                        placeholder="Buscar por razao social, nome fantasia, documento, telefone ou e-mail"
+                        placeholder="Buscar por razao social, nome fantasia, documento, telefone, e-mail ou endereco"
                         value="<?= htmlspecialchars($termo, ENT_QUOTES, 'UTF-8') ?>"
                     >
                     <button class="btn btn-primary" type="submit">
@@ -50,6 +50,7 @@ $alert = $viewData['alert'];
                             <th>Documento</th>
                             <th>Telefone</th>
                             <th>E-mail</th>
+                            <th>Endereço</th>
                             <th>Status</th>
                             <th>Acoes</th>
                         </tr>
@@ -57,7 +58,7 @@ $alert = $viewData['alert'];
                     <tbody>
                         <?php if (empty($fornecedores)): ?>
                             <tr>
-                                <td colspan="8" class="text-center text-muted">Nenhum fornecedor encontrado.</td>
+                                <td colspan="9" class="text-center text-muted">Nenhum fornecedor encontrado.</td>
                             </tr>
                         <?php endif; ?>
 
@@ -69,6 +70,7 @@ $alert = $viewData['alert'];
                                 <td><?= htmlspecialchars((string) ($fornecedor['documento'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars((string) ($fornecedor['telefone'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars((string) ($fornecedor['email'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
+                                <td><?= htmlspecialchars((string) ($fornecedor['endereco'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= !empty($fornecedor['ativo']) ? 'Ativo' : 'Inativo' ?></td>
                                 <td>
                                     <a href="<?= app_url('fornecedores/editar.php'); ?>?id=<?= (int) $fornecedor['id_fornecedor'] ?>" class="btn btn-sm btn-primary">

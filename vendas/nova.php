@@ -130,7 +130,19 @@ include '../includes/header.php';
                                 <label class="form-label" for="clienteEmail">E-mail</label>
                                 <input type="email" class="form-control" id="clienteEmail" placeholder="cliente@email.com">
                             </div>
-                            <div class="col-md-8">
+                            <div class="col-md-2">
+                                <div class="cep-lookup" data-cep-lookup data-cep-target="#clienteEndereco">
+                                    <label class="form-label" for="clienteCep">CEP</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="clienteCep" inputmode="numeric" maxlength="9" data-cep-input>
+                                        <button type="button" class="btn btn-outline-secondary" data-cep-button aria-label="Buscar CEP">
+                                            <i class="fas fa-search" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="d-none" data-cep-feedback></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label" for="clienteEndereco">Endereço</label>
                                 <input type="text" class="form-control" id="clienteEndereco" placeholder="Rua, número, bairro...">
                             </div>
@@ -350,7 +362,8 @@ include '../includes/header.php';
     </div>
 </div>
 
-<script src="<?= app_url('assets/js/br_input_masks.js'); ?>"></script>
+<script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-2'); ?>"></script>
+<script src="<?= app_url('assets/js/cep_lookup.js'); ?>"></script>
 <script src="../assets/js/composicao_comercial.js"></script>
 <script>
     const hojeSP = '<?= $hojeSaoPaulo ?>';
@@ -623,6 +636,9 @@ document.addEventListener('blur', function(e) {
         clienteSelecionadoId = Number(cliente.id_cliente) || null;
         clienteNome.value = cliente.nome_cliente || '';
         clienteTelefone.value = cliente.telefone_contato || '';
+        if (window.PiscinarMasks && typeof window.PiscinarMasks.applyTelefoneMask === 'function') {
+            window.PiscinarMasks.applyTelefoneMask(clienteTelefone);
+        }
         clienteCpfCnpj.value = formatarCpfCnpj(cliente.cpf_cnpj || '');
         clienteEmail.value = cliente.email_contato || '';
         clienteEndereco.value = cliente.endereco || '';
@@ -1177,6 +1193,9 @@ document.addEventListener('blur', function(e) {
         clienteSelecionadoId = Number(vendaEdicaoData.cliente_id || 0) || null;
         clienteNome.value = vendaEdicaoData.cliente?.nome_cliente || '';
         clienteTelefone.value = vendaEdicaoData.cliente?.telefone_contato || '';
+        if (window.PiscinarMasks && typeof window.PiscinarMasks.applyTelefoneMask === 'function') {
+            window.PiscinarMasks.applyTelefoneMask(clienteTelefone);
+        }
         clienteCpfCnpj.value = formatarCpfCnpj(vendaEdicaoData.cliente?.cpf_cnpj || '');
         clienteEmail.value = vendaEdicaoData.cliente?.email_contato || '';
         clienteEndereco.value = vendaEdicaoData.cliente?.endereco || '';

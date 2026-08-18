@@ -10,6 +10,7 @@ class FornecedorRepository
 {
     private $pdo;
     private $auditLogger;
+    private $hasEnderecoColumn = null;
 
     public function __construct(PDO $pdo)
     {
@@ -19,6 +20,7 @@ class FornecedorRepository
 
     public function listForPurchase(int $limit = 300): array
     {
+        $enderecoSelect = $this->enderecoSelectExpression();
         $stmt = $this->pdo->query(
             'SELECT
                 id_fornecedor,
@@ -27,7 +29,8 @@ class FornecedorRepository
                 nome_fornecedor,
                 documento,
                 telefone,
-                email
+                email,
+                ' . $enderecoSelect . '
             FROM fornecedores
             WHERE ativo = 1
             ORDER BY nome_fantasia, razao_social
@@ -39,6 +42,7 @@ class FornecedorRepository
 
     public function search(string $term = '', int $limit = 100): array
     {
+        $enderecoSelect = $this->enderecoSelectExpression();
         $sql = 'SELECT
                 id_fornecedor,
                 razao_social,
@@ -47,6 +51,7 @@ class FornecedorRepository
                 documento,
                 telefone,
                 email,
+                ' . $enderecoSelect . ',
                 ativo
             FROM fornecedores';
         $params = [];
@@ -58,6 +63,9 @@ class FornecedorRepository
                       OR documento LIKE :termo
                       OR telefone LIKE :termo
                       OR email LIKE :termo';
+            if ($this->hasEnderecoColumn()) {
+                $sql .= ' OR endereco LIKE :termo';
+            }
             $params[':termo'] = '%' . $term . '%';
         }
 
@@ -88,6 +96,11 @@ class FornecedorRepository
 
     public function create(array $fornecedor): int
     {
+        $hasEnderecoColumn = $this->hasEnderecoColumn();
+        if (!$hasEnderecoColumn) {
+            unset($fornecedor['endereco']);
+        }
+
         $startedTransaction = !$this->pdo->inTransaction();
 
         try {
@@ -95,6 +108,10 @@ class FornecedorRepository
                 $this->pdo->beginTransaction();
             }
 
+            $enderecoColumn = $hasEnderecoColumn ? ",
+                    endereco" : '';
+            $enderecoValue = $hasEnderecoColumn ? ",
+                    :endereco" : '';
             $stmt = $this->pdo->prepare(
                 'INSERT INTO fornecedores (
                     razao_social,
@@ -102,7 +119,7 @@ class FornecedorRepository
                     nome_fornecedor,
                     documento,
                     telefone,
-                    email,
+                    email' . $enderecoColumn . ',
                     ativo,
                     created_at,
                     updated_at
@@ -112,7 +129,7 @@ class FornecedorRepository
                     :nome_fornecedor,
                     :documento,
                     :telefone,
-                    :email,
+                    :email' . $enderecoValue . ',
                     :ativo,
                     NOW(),
                     NOW()
@@ -153,6 +170,13 @@ class FornecedorRepository
             }
 
             $fornecedor['id_fornecedor'] = $fornecedorId;
+            $enderecoSet = '';
+            if ($this->hasEnderecoColumn()) {
+                $enderecoSet = '
+                    endereco = :endereco,';
+            } else {
+                unset($fornecedor['endereco']);
+            }
 
             $stmt = $this->pdo->prepare(
                 'UPDATE fornecedores SET
@@ -162,6 +186,7 @@ class FornecedorRepository
                     documento = :documento,
                     telefone = :telefone,
                     email = :email,
+                    ' . $enderecoSet . '
                     ativo = :ativo,
                     updated_at = NOW()
                 WHERE id_fornecedor = :id_fornecedor'
@@ -221,6 +246,27 @@ class FornecedorRepository
 
             throw $e;
         }
+    }
+
+    private function enderecoSelectExpression(): string
+    {
+        return $this->hasEnderecoColumn() ? 'endereco' : 'NULL AS endereco';
+    }
+
+    private function hasEnderecoColumn(): bool
+    {
+        if ($this->hasEnderecoColumn !== null) {
+            return $this->hasEnderecoColumn;
+        }
+
+        try {
+            $stmt = $this->pdo->query("SHOW COLUMNS FROM fornecedores LIKE 'endereco'");
+            $this->hasEnderecoColumn = $stmt && (bool) $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {
+            $this->hasEnderecoColumn = false;
+        }
+
+        return $this->hasEnderecoColumn;
     }
 
 }

@@ -49,6 +49,7 @@
 
 <!-- Bootstrap JS e dependencias -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js?v=telefone-mask-2'), ENT_QUOTES, 'UTF-8') ?>"></script>
 
 <script>
 

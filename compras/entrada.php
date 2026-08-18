@@ -24,7 +24,7 @@ include '../includes/header.php';
                     <div class="card-header bg-light">1) Fornecedor e dados da nota</div>
                     <div class="card-body">
                         <div class="row g-3 align-items-end">
-                            <div class="col-lg-5">
+                            <div class="col-lg-4">
                                 <label class="form-label" for="fornecedorNomeFantasia">Fornecedor por Nome Fantasia</label>
                                 <input type="text" class="form-control" id="fornecedorNomeFantasia" list="fornecedoresSugestoes" placeholder="Digite para buscar pelo nome fantasia">
                                 <datalist id="fornecedoresSugestoes">
@@ -38,23 +38,49 @@ include '../includes/header.php';
                                 <input type="text" class="form-control" id="fornecedorRazaoSocial" placeholder="Razao social do fornecedor">
                             </div>
                             <div class="col-lg-2">
-                                <label class="form-label" for="fornecedorDocumento">Documento</label>
-                                <input type="text" class="form-control" id="fornecedorDocumento" placeholder="CPF/CNPJ">
+                                <div class="cnpj-lookup" data-cnpj-lookup data-cnpj-mode="local-first" data-cnpj-local-endpoint="<?= htmlspecialchars(app_url('fornecedores/buscar_documento.php'), ENT_QUOTES, 'UTF-8') ?>" data-cnpj-target-documento="#fornecedorDocumento" data-cnpj-target-razao="#fornecedorRazaoSocial" data-cnpj-target-fantasia="#fornecedorNomeFantasia" data-cnpj-target-telefone="#fornecedorTelefone" data-cnpj-target-email="#fornecedorEmail" data-cnpj-target-endereco="#fornecedorEndereco" data-cnpj-target-cep="#fornecedorCep">
+                                    <label class="form-label" for="fornecedorDocumento">Documento</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="fornecedorDocumento" placeholder="CNPJ" data-cnpj-input>
+                                        <button type="button" class="btn btn-outline-secondary" data-cnpj-button aria-label="Buscar CNPJ">
+                                            <i class="fas fa-search" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="d-none" data-cnpj-feedback></div>
+                                </div>
                             </div>
-                            <div class="col-lg-1">
+                            <div class="col-lg-2">
                                 <label class="form-label" for="fornecedorTelefone">Telefone</label>
                                 <input type="text" class="form-control" id="fornecedorTelefone" placeholder="Contato">
                             </div>
                         </div>
                         <div class="row g-3 align-items-end mt-1">
-                            <div class="col-lg-4">
+                            <div class="col-lg-3">
                                 <label class="form-label" for="fornecedorEmail">E-mail</label>
                                 <input type="email" class="form-control" id="fornecedorEmail" placeholder="financeiro@fornecedor.com">
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="cep-lookup" data-cep-lookup data-cep-target="#fornecedorEndereco">
+                                    <label class="form-label" for="fornecedorCep">CEP</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="fornecedorCep" inputmode="numeric" maxlength="9" data-cep-input>
+                                        <button type="button" class="btn btn-outline-secondary" data-cep-button aria-label="Buscar CEP">
+                                            <i class="fas fa-search" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="d-none" data-cep-feedback></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <label class="form-label" for="fornecedorEndereco">Endereço</label>
+                                <input type="text" class="form-control" id="fornecedorEndereco" placeholder="Rua, bairro, cidade/UF">
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label" for="numeroNota">Numero da nota</label>
                                 <input type="text" class="form-control" id="numeroNota" placeholder="Ex.: 12345">
                             </div>
+                        </div>
+                        <div class="row g-3 align-items-end mt-1">
                             <div class="col-md-3">
                                 <label class="form-label" for="dataEmissao">Data de emissao</label>
                                 <input type="date" class="form-control" id="dataEmissao" value="<?= htmlspecialchars($hoje, ENT_QUOTES, 'UTF-8') ?>">
@@ -226,11 +252,14 @@ window.compraEntradaBootstrap = {
     endpoints: {
         salvarEntrada: <?= json_encode(app_url('compras/salvar_entrada.php'), JSON_UNESCAPED_UNICODE) ?>,
         salvarFornecedor: <?= json_encode(app_url('fornecedores/salvar_rapido.php'), JSON_UNESCAPED_UNICODE) ?>,
+        buscarDocumento: <?= json_encode(app_url('fornecedores/buscar_documento.php'), JSON_UNESCAPED_UNICODE) ?>,
         salvarProduto: <?= json_encode(app_url('produtos/salvar_rapido_compra.php'), JSON_UNESCAPED_UNICODE) ?>
     }
 };
 </script>
-<script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js?v=telefone-mask-2'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/cnpj_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/compra_entrada.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 
 <?php include '../includes/footer.php'; ?>

@@ -1,6 +1,10 @@
 (function (window) {
     'use strict';
 
+    if (window.PiscinarMasks && window.PiscinarMasks.__brInputMasksLoaded) {
+        return;
+    }
+
     function onlyDigits(value, maxLength) {
         var digits = String(value || '').replace(/\D/g, '');
 
@@ -26,6 +30,29 @@
             .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
             .replace(/\.(\d{3})(\d)/, '.$1/$2')
             .replace(/(\d{4})(\d)/, '$1-$2');
+    }
+
+    function formatTelefoneBr(value) {
+        var digits = onlyDigits(value, 11);
+
+        if (digits.length <= 10) {
+            return digits
+                .replace(/^(\d{2})(\d)/, '($1) $2')
+                .replace(/(\d{4})(\d{1,4})$/, '$1-$2');
+        }
+
+        return digits
+            .replace(/^(\d{2})(\d)/, '($1) $2')
+            .replace(/(\d{5})(\d{1,4})$/, '$1-$2');
+    }
+
+    function applyTelefoneMask(input) {
+        if (!input) {
+            return '';
+        }
+
+        input.value = formatTelefoneBr(input.value);
+        return input.value;
     }
 
     function applyCpfCnpjMask(input) {
@@ -129,15 +156,109 @@
         });
     }
 
+    function isPhoneInput(input) {
+        if (!input || input.type === 'hidden' || input.type === 'email' || input.type === 'password') {
+            return false;
+        }
+
+        if (input.matches('[data-phone-input], [data-telefone-input], input[type="tel"]')) {
+            return true;
+        }
+
+        var haystack = [
+            input.id,
+            input.name,
+            input.placeholder,
+            input.getAttribute('aria-label')
+        ].join(' ').toLowerCase();
+
+        return /(telefone|phone|fone|celular)/.test(haystack);
+    }
+
+    function bindPhoneInputs(root, selector) {
+        var scope = root || document;
+        var inputs = selector
+            ? scope.querySelectorAll(selector)
+            : scope.querySelectorAll('input');
+
+        inputs.forEach(function (input) {
+            if (!isPhoneInput(input) || input.dataset.phoneMaskBound === '1') {
+                return;
+            }
+
+            input.dataset.phoneMaskBound = '1';
+            input.setAttribute('inputmode', 'numeric');
+            if (!input.getAttribute('maxlength')) {
+                input.setAttribute('maxlength', '15');
+            }
+
+            input.addEventListener('input', function () {
+                applyTelefoneMask(input);
+            });
+            input.addEventListener('blur', function () {
+                applyTelefoneMask(input);
+            });
+            applyTelefoneMask(input);
+        });
+    }
+
+    function getPhoneEventTarget(event) {
+        var target = event && event.target;
+
+        if (!target || target.tagName !== 'INPUT') {
+            return null;
+        }
+
+        return isPhoneInput(target) ? target : null;
+    }
+
+    function bindPhoneDelegation() {
+        if (document.documentElement.dataset.phoneMaskDelegated === '1') {
+            return;
+        }
+
+        document.documentElement.dataset.phoneMaskDelegated = '1';
+        document.addEventListener('input', function (event) {
+            var input = getPhoneEventTarget(event);
+            if (input) {
+                applyTelefoneMask(input);
+            }
+        }, true);
+        document.addEventListener('blur', function (event) {
+            var input = getPhoneEventTarget(event);
+            if (input) {
+                applyTelefoneMask(input);
+            }
+        }, true);
+    }
+
+    function bindAll(root) {
+        bindPhoneDelegation();
+        bindPhoneInputs(root || document);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+            bindAll(document);
+        });
+    } else {
+        bindAll(document);
+    }
+
     window.PiscinarMasks = Object.assign({}, window.PiscinarMasks, {
+        __brInputMasksLoaded: true,
         onlyDigits: onlyDigits,
         formatCpfCnpj: formatCpfCnpj,
         applyCpfCnpjMask: applyCpfCnpjMask,
+        formatTelefoneBr: formatTelefoneBr,
+        applyTelefoneMask: applyTelefoneMask,
         parseDecimal: parseDecimal,
         formatMoneyInput: formatMoneyInput,
         applyMoneyMask: applyMoneyMask,
         selectOnFocus: selectOnFocus,
         flashElement: flashElement,
-        bindMoneyInputs: bindMoneyInputs
+        bindMoneyInputs: bindMoneyInputs,
+        bindPhoneInputs: bindPhoneInputs,
+        bindAll: bindAll
     });
 })(window);

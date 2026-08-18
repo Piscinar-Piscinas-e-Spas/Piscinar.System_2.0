@@ -58,9 +58,25 @@ include '../includes/header.php';
                 </div>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label" for="cliente-form-endereco">Endereço</label>
-                <textarea class="form-control" id="cliente-form-endereco" name="endereco" rows="3"><?= htmlspecialchars((string) ($cliente['endereco'] ?? '')) ?></textarea>
+            <div class="row align-items-start">
+                <div class="col-md-3">
+                    <div class="mb-3 cep-lookup" data-cep-lookup data-cep-target="#cliente-form-endereco">
+                        <label class="form-label" for="cliente-form-cep">CEP</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="cliente-form-cep" inputmode="numeric" maxlength="9" data-cep-input>
+                            <button type="button" class="btn btn-outline-secondary" data-cep-button aria-label="Buscar CEP">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="d-none" data-cep-feedback></div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="mb-3">
+                        <label class="form-label" for="cliente-form-endereco">Endereço</label>
+                        <textarea class="form-control" id="cliente-form-endereco" name="endereco" rows="3"><?= htmlspecialchars((string) ($cliente['endereco'] ?? '')) ?></textarea>
+                    </div>
+                </div>
             </div>
 
             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
@@ -75,8 +91,9 @@ include '../includes/header.php';
     </div>
 </div>
 
-<script src="<?= app_url('assets/js/br_input_masks.js'); ?>"></script>
+<script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-2'); ?>"></script>
 <script src="<?= app_url('assets/js/clientes_form.js'); ?>"></script>
+<script src="<?= app_url('assets/js/cep_lookup.js'); ?>"></script>
 <?php if ($clienteNomeFalado !== ''): ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {

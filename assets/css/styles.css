@@ -2384,3 +2384,29 @@ tr.estoque-critico > td {
 #itensTable input[type="number"]::-webkit-outer-spin-button {
   cursor: pointer;
 }
+.cep-lookup .input-group .btn {
+    min-width: 42px;
+}
+
+.cep-lookup,
+.cnpj-lookup {
+    position: relative;
+}
+
+.cep-lookup [data-cep-feedback],
+.cnpj-lookup [data-cnpj-feedback] {
+    position: absolute;
+    top: calc(100% + 0.2rem);
+    left: 0;
+    right: 0;
+    font-size: 0.82rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 2;
+}
+
+.cnpj-lookup .input-group .btn {
+    min-width: 42px;
+}
