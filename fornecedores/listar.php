@@ -52,7 +52,7 @@ $alert = $viewData['alert'];
                             <th>E-mail</th>
                             <th>Endereço</th>
                             <th>Status</th>
-                            <th>Acoes</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>

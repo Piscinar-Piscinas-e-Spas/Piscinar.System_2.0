@@ -164,7 +164,7 @@ include '../includes/header.php';
         $alertText = match ($resultado) {
             'pagamento_salvo' => 'Pagamento registrado com sucesso.',
             'pagamento_removido' => 'Baixa removida com sucesso.',
-            default => ($mensagem !== '' ? $mensagem : 'Nao foi possivel atualizar a parcela.'),
+            default => ($mensagem !== '' ? $mensagem : 'Não foi possível atualizar a parcela.'),
         };
     ?>
         <div class="alert <?= $alertClass ?>"><?= htmlspecialchars($alertText, ENT_QUOTES, 'UTF-8') ?></div>
@@ -290,7 +290,7 @@ include '../includes/header.php';
                             <th>Tipo</th>
                             <th>Pagamento</th>
                             <th>Status</th>
-                            <th>Acoes</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>

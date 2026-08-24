@@ -30,12 +30,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif (mb_strlen($usuario) > 80) {
         $alert = [
             'type' => 'danger',
-            'message' => 'O usuario deve ter no maximo 80 caracteres.',
+            'message' => 'O usuario deve ter no máximo 80 caracteres.',
         ];
     } elseif ($nomeExibicao !== '' && mb_strlen($nomeExibicao) > 120) {
         $alert = [
             'type' => 'danger',
-            'message' => 'O nome de exibicao deve ter no maximo 120 caracteres.',
+            'message' => 'O nome de exibicao deve ter no máximo 120 caracteres.',
         ];
     } elseif (mb_strlen($senha) < 6) {
         $alert = [
@@ -45,7 +45,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     } elseif (!hash_equals($senha, $confirmarSenha)) {
         $alert = [
             'type' => 'danger',
-            'message' => 'A confirmacao da senha nao confere.',
+            'message' => 'A confirmação da senha nao confere.',
         ];
     } else {
         try {
@@ -79,7 +79,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 'type' => 'danger',
                 'message' => $isDuplicado
                     ? 'Ja existe um usuario com este login.'
-                    : 'Nao foi possivel cadastrar o usuario. Tente novamente.',
+                    : 'Não foi possível cadastrar o usuario. Tente novamente.',
             ];
         }
     }
@@ -114,7 +114,7 @@ include '../includes/header.php';
                 </div>
                 <div class="col-md-6">
                     <div class="mb-3">
-                        <label class="form-label" for="nome_exibicao">Nome de exibicao (opcional)</label>
+                        <label class="form-label" for="nome_exibicao">Nome de exibição (opcional)</label>
                         <input type="text" class="form-control" id="nome_exibicao" name="nome_exibicao" maxlength="120" value="<?= htmlspecialchars($nomeExibicao, ENT_QUOTES, 'UTF-8') ?>">
                     </div>
                 </div>

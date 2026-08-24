@@ -12,7 +12,7 @@ function despesas_ensure_schema(PDO $pdo): void
     $schemaPath = dirname(__DIR__) . '/database/despesas.sql';
 
     if (!is_file($schemaPath) || !is_readable($schemaPath)) {
-        throw new RuntimeException('Arquivo de schema de despesas nao encontrado.');
+        throw new RuntimeException('Arquivo de schema de despesas não encontrado.');
     }
 
     $sql = trim((string) file_get_contents($schemaPath));

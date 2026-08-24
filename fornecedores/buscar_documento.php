@@ -73,5 +73,5 @@ if ($cliente) {
 \App\Views\ApiResponse::send(404, [
     'status' => false,
     'tipo' => 'nao_encontrado',
-    'mensagem' => 'Documento nao encontrado na base local.',
+    'mensagem' => 'Documento não encontrado na base local.',
 ]);

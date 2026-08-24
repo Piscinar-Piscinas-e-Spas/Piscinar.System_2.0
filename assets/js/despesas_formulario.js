@@ -100,7 +100,7 @@
       });
       const body = await response.json();
       if (!response.ok || !body.status || !body.fornecedor) {
-        throw new Error(body.mensagem || 'Nao foi possivel salvar o fornecedor.');
+        throw new Error(body.mensagem || 'Não foi possível salvar o fornecedor.');
       }
 
       fornecedores.push(body.fornecedor);
@@ -228,7 +228,7 @@
     const desconto = number($('itemDesconto').value);
     const subtotal = Math.round(((quantidade * valorUnitario) - desconto) * 100) / 100;
     if (tipo === 'PRODUTO' && !produto) return setFeedback('warning', 'Selecione um produto cadastrado.');
-    if (tipo === 'DESCRITIVO' && !$('itemBusca').value.trim()) return setFeedback('warning', 'Informe a descricao do item.');
+    if (tipo === 'DESCRITIVO' && !$('itemBusca').value.trim()) return setFeedback('warning', 'Informe a descrição do item.');
     if (quantidade <= 0 || valorUnitario <= 0 || subtotal <= 0) return setFeedback('warning', 'Quantidade, valor e subtotal devem ser maiores que zero.');
     itens.push({
       tipo_item: tipo,
@@ -313,7 +313,7 @@
     })
       .then((response) => response.json().then((body) => ({ ok: response.ok, body })))
       .then(({ ok, body }) => {
-        if (!ok || !body || body.status !== true) throw new Error(body?.mensagem || 'Nao foi possivel salvar a despesa.');
+        if (!ok || !body || body.status !== true) throw new Error(body?.mensagem || 'Não foi possível salvar a despesa.');
         window.location.href = `detalhes.php?id=${body.id_despesa}`;
       })
       .catch((error) => setFeedback('danger', error.message || 'Falha ao salvar despesa.'))

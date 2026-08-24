@@ -80,11 +80,11 @@
             });
 
             if (response.status === 404) {
-                throw new Error('CEP nao encontrado.');
+                throw new Error('CEP não encontrado.');
             }
 
             if (!response.ok) {
-                throw new Error('Nao foi possivel buscar o CEP.');
+                throw new Error('Não foi possível buscar o CEP.');
             }
 
             var data = await response.json();

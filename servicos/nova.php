@@ -368,7 +368,7 @@ include '../includes/header.php';
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label" for="dataRetroativaServico">Data do serviÃ§o</label>
+                                <label class="form-label" for="dataRetroativaServico">Data do serviço</label>
                                 <input type="date" id="dataRetroativaServico" class="form-control" value="<?= htmlspecialchars($hojeSaoPaulo, ENT_QUOTES, 'UTF-8') ?>" max="<?= htmlspecialchars($hojeSaoPaulo, ENT_QUOTES, 'UTF-8') ?>" disabled>
                             </div>
                         </div>
@@ -1417,11 +1417,11 @@ async function salvarServico() {
   const composicaoState = composicao.getState();
   const itemSemOrigemValido = state.produtos.findIndex((item) => !['loja', 'estoque_auxiliar'].includes(String(item.origem_estoque || '').trim()));
   if (itemSemOrigemValido >= 0) {
-    return feedback('warning', `Selecione a origem de estoque do item ${itemSemOrigemValido + 1} antes de salvar o servico.`, 'services.save_error');
+    return feedback('warning', `Selecione a origem de estoque do item ${itemSemOrigemValido + 1} antes de salvar o serviço.`, 'services.save_error');
   }
   const itemSemOrigem = -1;
   if (itemSemOrigem >= 0) {
-    return feedback('warning', `Selecione a origem de estoque do item ${itemSemOrigem + 1} antes de salvar o serviÃ§o.`, 'services.save_error');
+    return feedback('warning', `Selecione a origem de estoque do item ${itemSemOrigem + 1} antes de salvar o serviço.`, 'services.save_error');
   }
 
   const dataServicoPayload = obterDataServicoSelecionada();

@@ -38,9 +38,9 @@ $despesas = $despesasPage['items'];
 $statusMessages = [
     'despesa_removida' => ['success', 'Despesa removida com sucesso.'],
     'despesa_nao_encontrada' => ['warning', 'Despesa nao encontrada.'],
-    'erro_remover_despesa' => ['danger', 'Nao foi possivel remover a despesa.'],
+    'erro_remover_despesa' => ['danger', 'Não foi possível remover a despesa.'],
     'excluido' => ['success', 'Compra removida com sucesso.'],
-    'erro_exclusao' => ['danger', 'Nao foi possivel remover a compra.'],
+    'erro_exclusao' => ['danger', 'Não foi possível remover a compra.'],
     'firewall' => ['warning', 'Confirmacao de senha obrigatoria para remover a compra.'],
 ];
 $status = (string) ($_GET['status'] ?? '');
@@ -78,14 +78,14 @@ include '../includes/header.php';
                             <div class="col-md-3"><label class="form-label" for="compra_fornecedor">Fornecedor</label><input type="text" class="form-control" id="compra_fornecedor" name="compra_fornecedor" value="<?= htmlspecialchars((string) ($_GET['compra_fornecedor'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-md-3"><label class="form-label" for="compra_documento">Documento</label><input type="text" class="form-control" id="compra_documento" name="compra_documento" value="<?= htmlspecialchars((string) ($_GET['compra_documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-md-3"><label class="form-label" for="compra_valor_minimo">Valor minimo</label><input type="number" step="0.01" min="0" class="form-control" id="compra_valor_minimo" name="compra_valor_minimo" value="<?= htmlspecialchars((string) ($_GET['compra_valor_minimo'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
-                            <div class="col-md-3"><label class="form-label" for="compra_valor_maximo">Valor maximo</label><input type="number" step="0.01" min="0" class="form-control" id="compra_valor_maximo" name="compra_valor_maximo" value="<?= htmlspecialchars((string) ($_GET['compra_valor_maximo'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
+                            <div class="col-md-3"><label class="form-label" for="compra_valor_maximo">Valor máximo</label><input type="number" step="0.01" min="0" class="form-control" id="compra_valor_maximo" name="compra_valor_maximo" value="<?= htmlspecialchars((string) ($_GET['compra_valor_maximo'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-12 d-flex justify-content-end gap-2"><a href="<?= app_url('compras/listar.php'); ?>?tab=compras" class="btn btn-outline-secondary">Limpar</a><button class="btn btn-primary" type="submit"><i class="fas fa-search me-1"></i>Filtrar</button></div>
                         </form>
                     </div>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover align-middle">
-                        <thead class="table-dark"><tr><th>ID</th><th>Data</th><th>Fornecedor</th><th>Documento</th><th>Total</th><th>Status financeiro</th><th>Responsavel</th><th>Acoes</th></tr></thead>
+                        <thead class="table-dark"><tr><th>ID</th><th>Data</th><th>Fornecedor</th><th>Documento</th><th>Total</th><th>Status financeiro</th><th>Responsável</th><th>Ações</th></tr></thead>
                         <tbody>
                         <?php if (!$compras): ?><tr><td colspan="8" class="text-center text-muted">Nenhuma compra encontrada.</td></tr><?php endif; ?>
                         <?php foreach ($compras as $compra): ?>
@@ -100,7 +100,7 @@ include '../includes/header.php';
                                 <td>
                                     <div class="d-flex flex-wrap gap-1">
                                         <a class="btn btn-sm btn-outline-primary" href="<?= app_url('compras/detalhes.php'); ?>?id=<?= (int) $compra['id_compra_entrada'] ?>"><i class="fas fa-eye me-1"></i>Ver</a>
-                                        <button class="btn btn-sm btn-outline-secondary" type="button" disabled title="A compra usa o fluxo atual de entrada de mercadoria, que nao possui edicao nesta tela."><i class="fas fa-pen me-1"></i>Editar</button>
+                                        <button class="btn btn-sm btn-outline-secondary" type="button" disabled title="A compra usa o fluxo atual de entrada de mercadoria, que nao possui edição nesta tela."><i class="fas fa-pen me-1"></i>Editar</button>
                                         <form method="POST" action="<?= app_url('compras/excluir.php'); ?>" class="d-inline-block m-0 js-firewall-form" data-firewall-entity="compra_entrada" data-firewall-intent="delete" data-firewall-record-id="<?= (int) $compra['id_compra_entrada'] ?>" data-firewall-label="remover a compra #<?= str_pad((string) (int) $compra['id_compra_entrada'], 6, '0', STR_PAD_LEFT) ?>">
                                             <?= csrf_input() ?>
                                             <input type="hidden" name="id" value="<?= (int) $compra['id_compra_entrada'] ?>">
@@ -123,12 +123,12 @@ include '../includes/header.php';
                             <div class="col-md-3"><label class="form-label" for="data_final">Data final</label><input type="text" class="form-control js-date-br" id="data_final" name="data_final" value="<?= htmlspecialchars(despesa_date_input($filtrosDespesas['data_final']), ENT_QUOTES, 'UTF-8') ?>" placeholder="dd/mm/aaaa"></div>
                             <div class="col-md-3"><label class="form-label" for="fornecedor">Fornecedor</label><input type="text" class="form-control" id="fornecedor" name="fornecedor" value="<?= htmlspecialchars($filtrosDespesas['fornecedor'], ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-md-3"><label class="form-label" for="numero_documento">Documento</label><input type="text" class="form-control" id="numero_documento" name="numero_documento" value="<?= htmlspecialchars($filtrosDespesas['numero_documento'], ENT_QUOTES, 'UTF-8') ?>"></div>
-                            <div class="col-md-3"><label class="form-label" for="descricao">Descricao</label><input type="text" class="form-control" id="descricao" name="descricao" value="<?= htmlspecialchars($filtrosDespesas['descricao'], ENT_QUOTES, 'UTF-8') ?>"></div>
-                            <div class="col-md-3"><label class="form-label" for="ordem_servico">Ordem de servico</label><input type="number" class="form-control" id="ordem_servico" name="ordem_servico" value="<?= htmlspecialchars($filtrosDespesas['ordem_servico'], ENT_QUOTES, 'UTF-8') ?>"></div>
+                            <div class="col-md-3"><label class="form-label" for="descricao">Descrição</label><input type="text" class="form-control" id="descricao" name="descricao" value="<?= htmlspecialchars($filtrosDespesas['descricao'], ENT_QUOTES, 'UTF-8') ?>"></div>
+                            <div class="col-md-3"><label class="form-label" for="ordem_servico">Ordem de serviço</label><input type="number" class="form-control" id="ordem_servico" name="ordem_servico" value="<?= htmlspecialchars($filtrosDespesas['ordem_servico'], ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-md-3"><label class="form-label" for="status_financeiro">Status financeiro</label><select class="form-select" id="status_financeiro" name="status_financeiro"><option value="">Todos</option><option value="aberto" <?= $filtrosDespesas['status_financeiro'] === 'aberto' ? 'selected' : '' ?>>Aberto</option><option value="pago" <?= $filtrosDespesas['status_financeiro'] === 'pago' ? 'selected' : '' ?>>Pago</option></select></div>
-                            <div class="col-md-3"><label class="form-label" for="usuario_responsavel">Responsavel</label><input type="text" class="form-control" id="usuario_responsavel" name="usuario_responsavel" value="<?= htmlspecialchars($filtrosDespesas['usuario_responsavel'], ENT_QUOTES, 'UTF-8') ?>"></div>
+                            <div class="col-md-3"><label class="form-label" for="usuario_responsavel">Responsável</label><input type="text" class="form-control" id="usuario_responsavel" name="usuario_responsavel" value="<?= htmlspecialchars($filtrosDespesas['usuario_responsavel'], ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-md-3"><label class="form-label" for="valor_minimo">Valor minimo</label><input type="number" step="0.01" min="0" class="form-control" id="valor_minimo" name="valor_minimo" value="<?= htmlspecialchars($filtrosDespesas['valor_minimo'], ENT_QUOTES, 'UTF-8') ?>"></div>
-                            <div class="col-md-3"><label class="form-label" for="valor_maximo">Valor maximo</label><input type="number" step="0.01" min="0" class="form-control" id="valor_maximo" name="valor_maximo" value="<?= htmlspecialchars($filtrosDespesas['valor_maximo'], ENT_QUOTES, 'UTF-8') ?>"></div>
+                            <div class="col-md-3"><label class="form-label" for="valor_maximo">Valor máximo</label><input type="number" step="0.01" min="0" class="form-control" id="valor_maximo" name="valor_maximo" value="<?= htmlspecialchars($filtrosDespesas['valor_maximo'], ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-md-3 d-flex align-items-end"><div class="form-check"><input class="form-check-input" type="checkbox" id="sem_ordem" name="sem_ordem" value="1" <?= $filtrosDespesas['sem_ordem'] ? 'checked' : '' ?>><label class="form-check-label" for="sem_ordem">Listar sem ordem de servico</label></div></div>
                             <div class="col-12 d-flex justify-content-end gap-2"><a href="<?= app_url('compras/listar.php'); ?>?tab=despesas" class="btn btn-outline-secondary">Limpar</a><button class="btn btn-primary" type="submit"><i class="fas fa-search me-1"></i>Filtrar</button></div>
                         </form>
@@ -136,7 +136,7 @@ include '../includes/header.php';
                 </div>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover align-middle">
-                        <thead class="table-dark"><tr><th>ID</th><th>Data</th><th>Fornecedor</th><th>Documento</th><th>Descricao</th><th>Ordem</th><th>Total</th><th>Status financeiro</th><th>Responsavel</th><th>Acoes</th></tr></thead>
+                        <thead class="table-dark"><tr><th>ID</th><th>Data</th><th>Fornecedor</th><th>Documento</th><th>Descrição</th><th>Ordem</th><th>Total</th><th>Status financeiro</th><th>Responsável</th><th>Ações</th></tr></thead>
                         <tbody>
                         <?php if (!$despesas): ?><tr><td colspan="10" class="text-center text-muted">Nenhuma despesa encontrada.</td></tr><?php endif; ?>
                         <?php foreach ($despesas as $despesa): ?>

@@ -74,8 +74,8 @@ $menuSections = [
     'Operacao Comercial' => [
         ['href' => app_url('vendas/nova.php'), 'icon' => 'fas fa-file-invoice-dollar', 'label' => 'Nova Venda', 'class' => 'btn-outline-success'],
         ['href' => app_url('vendas/listar.php'), 'icon' => 'fas fa-chart-line', 'label' => 'Dashboard de Vendas', 'class' => 'btn-outline-primary'],
-        ['href' => app_url('servicos/nova.php'), 'icon' => 'fas fa-tools', 'label' => 'Novo Servico', 'class' => 'btn-outline-success'],
-        ['href' => app_url('servicos/listar.php'), 'icon' => 'fas fa-screwdriver-wrench', 'label' => 'Dashboard de Servicos', 'class' => 'btn-outline-primary'],
+        ['href' => app_url('servicos/nova.php'), 'icon' => 'fas fa-tools', 'label' => 'Novo Serviço', 'class' => 'btn-outline-success'],
+        ['href' => app_url('servicos/listar.php'), 'icon' => 'fas fa-screwdriver-wrench', 'label' => 'Dashboard de Serviços', 'class' => 'btn-outline-primary'],
     ],
     'Cadastros Principais' => [
         ['href' => app_url('produtos/listar.php'), 'icon' => 'fas fa-box-open', 'label' => 'Produtos', 'class' => 'btn-outline-primary'],
@@ -86,11 +86,11 @@ $menuSections = [
     'Estoque e Compras' => [
         ['href' => app_url('compras/entrada.php'), 'icon' => 'fas fa-truck-loading', 'label' => 'Entrada de Mercadoria', 'class' => 'btn-outline-success'],
         ['href' => app_url('compras/listar.php'), 'icon' => 'fas fa-clipboard-list', 'label' => 'Gerenciamento de Compras', 'class' => 'btn-outline-primary'],
-        ['href' => app_url('logistica/inventario.php'), 'icon' => 'fas fa-warehouse', 'label' => 'Gestao de Estoque', 'class' => 'btn-outline-secondary'],
-        ['href' => app_url('logistica/transferencia.php'), 'icon' => 'fas fa-right-left', 'label' => 'Transferencias', 'class' => 'btn-outline-secondary'],
+        ['href' => app_url('logistica/inventario.php'), 'icon' => 'fas fa-warehouse', 'label' => 'Gestão de Estoque', 'class' => 'btn-outline-secondary'],
+        ['href' => app_url('logistica/transferencia.php'), 'icon' => 'fas fa-right-left', 'label' => 'Transferências', 'class' => 'btn-outline-secondary'],
     ],
     'Administrativo' => [
-        ['href' => app_url('usuarios/listar.php'), 'icon' => 'fas fa-user-shield', 'label' => 'Usuarios', 'class' => 'btn-outline-dark'],
+        ['href' => app_url('usuarios/listar.php'), 'icon' => 'fas fa-user-shield', 'label' => 'Usuários', 'class' => 'btn-outline-dark'],
         ['href' => app_url('logs/listar.php'), 'icon' => 'fas fa-clipboard-list', 'label' => 'Logs', 'class' => 'btn-outline-dark'],
     ],
 ];
@@ -172,7 +172,7 @@ include 'includes/header.php';
                         <div>
                             <strong>Contagem de estoque pendente:</strong>
                             desde <?= htmlspecialchars($inventoryQuarterReminder['inicio_lembrete'], ENT_QUOTES, 'UTF-8') ?>,
-                            o sistema aguarda um balanco com alteracao de produto referente ao
+                            o sistema aguarda um balanço com alteracao de produto referente ao
                             <?= (int) $inventoryQuarterReminder['trimestre'] ?>º trimestre
                             (<?= htmlspecialchars($inventoryQuarterReminder['periodo'], ENT_QUOTES, 'UTF-8') ?>).
                         </div>

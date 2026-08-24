@@ -37,7 +37,7 @@ try {
     $servicoAtual = $stmtServicoAtual->fetch(PDO::FETCH_ASSOC);
 
     if (!$servicoAtual) {
-        throw new RuntimeException('Servico nao encontrado para exclusao.');
+        throw new RuntimeException('Serviço não encontrado para exclusao.');
     }
 
     if ((int) ($servicoAtual['estoque_processado'] ?? 0) === 1) {

@@ -54,7 +54,7 @@ if (mb_strlen($usuario) > 80) {
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode([
         'status' => false,
-        'mensagem' => 'O usuario deve ter no maximo 80 caracteres.',
+        'mensagem' => 'O usuario deve ter no máximo 80 caracteres.',
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -64,7 +64,7 @@ if ($nomeExibicao !== '' && mb_strlen($nomeExibicao) > 120) {
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode([
         'status' => false,
-        'mensagem' => 'O nome de exibicao deve ter no maximo 120 caracteres.',
+        'mensagem' => 'O nome de exibicao deve ter no máximo 120 caracteres.',
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -112,7 +112,7 @@ try {
         'status' => false,
         'mensagem' => $isDuplicado
             ? 'Ja existe um usuario com este login.'
-            : 'Nao foi possivel atualizar o cadastro. Tente novamente.',
+            : 'Não foi possível atualizar o cadastro. Tente novamente.',
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }

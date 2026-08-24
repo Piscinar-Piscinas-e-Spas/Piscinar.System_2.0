@@ -164,7 +164,7 @@
                     })
                     .then(function (payload) {
                         if (!payload || payload.status !== true || !payload.fw_token) {
-                            throw new Error(payload && payload.mensagem ? payload.mensagem : 'Nao foi possivel validar sua senha.');
+                            throw new Error(payload && payload.mensagem ? payload.mensagem : 'Não foi possível validar sua senha.');
                         }
 
                         if (pendingAction.mode === 'redirect' && pendingAction.targetUrl) {

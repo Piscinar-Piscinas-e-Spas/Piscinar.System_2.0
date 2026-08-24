@@ -1,4 +1,8 @@
 <?php
+    if (!headers_sent()) {
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+
     // O header resolve o menu ativo para o layout inteiro,
     // assim as paginas nao precisam duplicar essa rotina.
     $currentRoute = parse_url($_SERVER['REQUEST_URI'] ?? ($_SERVER['PHP_SELF'] ?? ''), PHP_URL_PATH) ?? '';
@@ -161,7 +165,7 @@
         >
             <div class="offcanvas-header">
                 <div>
-                    <div class="user-settings-eyebrow">Configuracoes rapidas</div>
+                    <div class="user-settings-eyebrow">Configurações rápidas</div>
                     <h5 class="offcanvas-title mb-0" id="userSettingsPanelLabel">Minha conta</h5>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
@@ -189,7 +193,7 @@
                             >
                         </div>
                         <div class="mb-3">
-                            <label class="form-label" for="userSettingsNomeExibicao">Nome de exibicao</label>
+                            <label class="form-label" for="userSettingsNomeExibicao">Nome de exibição</label>
                             <input
                                 type="text"
                                 class="form-control"
@@ -201,7 +205,7 @@
                         </div>
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary" id="userSettingsSaveButton">
-                                <span class="js-btn-label"><i class="fas fa-save me-1"></i>Salvar alteracoes</span>
+                                <span class="js-btn-label"><i class="fas fa-save me-1"></i>Salvar alterações</span>
                                 <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
                             </button>
                         </div>
@@ -210,13 +214,13 @@
 
                 <section class="settings-panel-card mt-3">
                     <div class="settings-panel-heading">
-                        <h6><i class="fas fa-circle-half-stroke me-2"></i>Aparencia</h6>
-                        <p>O tema segue o navegador por padrao, mas voce pode fixar a exibicao deste navegador.</p>
+                        <h6><i class="fas fa-circle-half-stroke me-2"></i>Aparência</h6>
+                        <p>O tema segue o navegador por padrão, mas você pode fixar a exibicao deste navegador.</p>
                     </div>
                     <div class="mb-2">
                         <label class="form-label" for="themePreferenceSelect">Tema do sistema</label>
                         <select class="form-select" id="themePreferenceSelect" aria-describedby="themePreferenceStatus">
-                            <option value="auto">Automatico (usar tema do navegador)</option>
+                            <option value="auto">Automático (usar tema do navegador)</option>
                             <option value="light">Claro</option>
                             <option value="dark">Escuro</option>
                             <option value="wellbeing">Bem-estar Digital</option>

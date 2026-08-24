@@ -1,7 +1,7 @@
 <?php
 
 if (!function_exists('action_firewall_storage_key')) {
-    // Esse firewall adiciona uma confirmacao extra para acoes sensiveis.
+    // Esse firewall adiciona uma confirmação extra para acoes sensiveis.
     // Ele funciona como uma "liberacao temporaria" depois que a senha e validada.
     function action_firewall_storage_key(): string
     {

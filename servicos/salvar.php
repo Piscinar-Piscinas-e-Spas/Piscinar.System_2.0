@@ -50,7 +50,7 @@ foreach ($vendedores as $vendedor) {
 if (!$vendedorSelecionado) {
     \App\Views\ApiResponse::send(422, [
         'status' => false,
-        'mensagem' => 'Vendedor invalido para o servico.',
+        'mensagem' => 'Vendedor invalido para o serviço.',
     ]);
 }
 
@@ -65,7 +65,7 @@ $dataServicoObj = DateTime::createFromFormat('Y-m-d', $dataServico);
 if (!$dataServicoObj || $dataServicoObj->format('Y-m-d') !== $dataServico) {
     \App\Views\ApiResponse::send(422, [
         'status' => false,
-        'mensagem' => 'Data do serviÃ§o invÃ¡lida.',
+        'mensagem' => 'Data do serviço inválida.',
     ]);
 }
 
@@ -77,7 +77,7 @@ $estoqueProcessado = $semAlterarEstoque ? 0 : 1;
 if ($clienteObrigatorio && ($clienteId === null || $clienteId <= 0)) {
     \App\Views\ApiResponse::send(422, [
         'status' => false,
-        'mensagem' => 'Selecione ou salve um cliente antes de salvar o serviÃ§o.',
+        'mensagem' => 'Selecione ou salve um cliente antes de salvar o serviço.',
     ]);
 }
 
@@ -87,7 +87,7 @@ $parcelas = is_array($dados['parcelas'] ?? null) ? $dados['parcelas'] : [];
 
 // O servico pode ter produto, microservico ou os dois, mas nunca pode sair vazio.
 if (!$itensProduto && !$itensMicro) {
-    \App\Views\ApiResponse::send(422, ['status' => false, 'mensagem' => 'Informe ao menos um item de produto ou micro-serviÃ§o.']);
+    \App\Views\ApiResponse::send(422, ['status' => false, 'mensagem' => 'Informe ao menos um item de produto ou micro-serviço.']);
 }
 
 foreach ($itensProduto as $index => $item) {
@@ -116,14 +116,14 @@ try {
         $servicoAtual = $stmtServicoAtual->fetch(PDO::FETCH_ASSOC);
 
         if (!$servicoAtual) {
-            throw new RuntimeException('Servico nao encontrado para atualizacao.');
+            throw new RuntimeException('Serviço não encontrado para atualizacao.');
         }
 
         if ((int) ($servicoAtual['estoque_processado'] ?? 0) === 1) {
             $documentStockService->revertDocumentStock('servico', $servicoIdEdicao);
         }
 
-        // Na edicao o cabecalho e atualizado e os filhos sao regravados.
+        // Na edição o cabecalho e atualizado e os filhos sao regravados.
         // E uma estrategia simples, mas reduz chance de estado misturado.
         $stmt = $pdo->prepare(
             'UPDATE servicos_pedidos
@@ -244,7 +244,7 @@ try {
         $desconto = max(0, (float) ($item['desconto_valor'] ?? 0));
         $subtotal = $quantidade * $valorUnitario;
         $total = max(0, $subtotal - min($desconto, $subtotal));
-        $descricao = trim((string) ($item['descricao'] ?? 'Micro-serviÃ§o'));
+        $descricao = trim((string) ($item['descricao'] ?? 'Micro-serviço'));
 
         $stmtItem->execute([
             $servicoId,
@@ -269,7 +269,7 @@ try {
 
     if (!$parcelas) {
         // Se a UI nao mandar parcela, o sistema assume pagamento unico
-        // no valor total do servico para nao deixar o financeiro sem vencimento.
+        // no valor total do serviço para nao deixar o financeiro sem vencimento.
         $parcelas = [[
             'vencimento' => $dataServico,
             'valor' => (float) ($dados['total_geral'] ?? 0),
@@ -322,7 +322,7 @@ try {
 
     \App\Views\ApiResponse::send($servicoIdEdicao > 0 ? 200 : 201, [
         'status' => true,
-        'mensagem' => $servicoIdEdicao > 0 ? 'ServiÃ§o atualizado com sucesso.' : 'ServiÃ§o salvo com sucesso.',
+        'mensagem' => $servicoIdEdicao > 0 ? 'Serviço atualizado com sucesso.' : 'Serviço salvo com sucesso.',
         'id_servico' => $servicoId,
     ]);
 } catch (DocumentStockException $e) {
@@ -343,7 +343,7 @@ try {
 
     \App\Views\ApiResponse::send(500, [
         'status' => false,
-        'mensagem' => 'Nao foi possivel salvar o servico.',
+        'mensagem' => 'Não foi possível salvar o serviço.',
         'erro' => $e->getMessage(),
     ]);
 }

@@ -45,8 +45,8 @@ $feedbackMessages = [
     'criado' => ['success', 'Usuario cadastrado com sucesso.'],
     'atualizado' => ['success', 'Usuario atualizado com sucesso.'],
     'excluido' => ['success', 'Usuario excluido com sucesso.'],
-    'erro_exclusao' => ['danger', 'Nao foi possivel excluir o usuario.'],
-    'self_delete' => ['warning', 'Voce nao pode excluir o proprio usuario logado.'],
+    'erro_exclusao' => ['danger', 'Não foi possível excluir o usuario.'],
+    'self_delete' => ['warning', 'Você nao pode excluir o próprio usuário logado.'],
 ];
 
 include '../includes/header.php';
@@ -55,7 +55,7 @@ include '../includes/header.php';
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center gap-2 flex-wrap">
         <div>
-            <h4 class="mb-0"><i class="fas fa-users-cog me-2"></i>Usuarios</h4>
+            <h4 class="mb-0"><i class="fas fa-users-cog me-2"></i>Usuários</h4>
             <small class="text-muted">Gerencie acessos, status e perfil cadastral.</small>
         </div>
         <a href="<?= htmlspecialchars(app_url('usuarios/cadastrar.php'), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-primary">
@@ -110,7 +110,7 @@ include '../includes/header.php';
                         <th>Perfil</th>
                         <th>Status</th>
                         <th>Atualizado em</th>
-                        <th class="text-end">Acoes</th>
+                        <th class="text-end">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -137,7 +137,7 @@ include '../includes/header.php';
                                     <a class="btn btn-outline-secondary" href="<?= htmlspecialchars(app_url('usuarios/editar.php?id=' . (int) $usuarioRow['id_usuario']), ENT_QUOTES, 'UTF-8') ?>">
                                         <i class="fas fa-pen"></i>
                                     </a>
-                                    <form method="post" action="<?= htmlspecialchars(app_url('usuarios/excluir.php'), ENT_QUOTES, 'UTF-8') ?>" class="d-inline" onsubmit="return confirm('Excluir este usuario? Esta acao nao pode ser desfeita.');">
+                                    <form method="post" action="<?= htmlspecialchars(app_url('usuarios/excluir.php'), ENT_QUOTES, 'UTF-8') ?>" class="d-inline" onsubmit="return confirm('Excluir este usuário? Esta ação não pode ser desfeita.');">
                                         <?= csrf_input() ?>
                                         <input type="hidden" name="id_usuario" value="<?= (int) $usuarioRow['id_usuario'] ?>">
                                         <button type="submit" class="btn btn-outline-danger btn-sm" <?= (string) auth_user_id() === (string) $usuarioRow['id_usuario'] ? 'disabled' : '' ?>>

@@ -17,7 +17,7 @@
     }
 
     function formatAddressFromApi(data) {
-        var tipo = String(data && data.descricao_tipo_de_logradouro ? data.descricao_tipo_de_logradouro : '').trim();
+        var tipo = String(data && data.descrição_tipo_de_logradouro ? data.descrição_tipo_de_logradouro : '').trim();
         var logradouro = String(data && data.logradouro ? data.logradouro : '').trim();
         var numero = String(data && data.numero ? data.numero : '').trim();
         var complemento = String(data && data.complemento ? data.complemento : '').trim();
@@ -157,11 +157,11 @@
         });
 
         if (response.status === 404) {
-            throw new Error('CNPJ nao encontrado na BrasilAPI.');
+            throw new Error('CNPJ não encontrado na BrasilAPI.');
         }
 
         if (!response.ok) {
-            throw new Error('Nao foi possivel consultar o CNPJ na BrasilAPI.');
+            throw new Error('Não foi possível consultar o CNPJ na BrasilAPI.');
         }
 
         return response.json();
@@ -184,7 +184,7 @@
 
         var body = await response.json();
         if (!response.ok) {
-            throw new Error(body && body.mensagem ? body.mensagem : 'Nao foi possivel consultar a base local.');
+            throw new Error(body && body.mensagem ? body.mensagem : 'Não foi possível consultar a base local.');
         }
 
         return body;

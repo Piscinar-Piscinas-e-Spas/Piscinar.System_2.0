@@ -4,8 +4,8 @@ require_login();
 
 $status = (string) ($_GET['status'] ?? '');
 $toastMap = [
-    'transferencia_ok' => ['title' => 'Transferencia concluida', 'body' => 'Os saldos foram movimentados com sucesso.', 'class' => 'text-bg-primary'],
-    'transferencia_erro' => ['title' => 'Transferencia nao realizada', 'body' => 'Revise os dados e tente novamente.', 'class' => 'text-bg-danger'],
+    'transferencia_ok' => ['title' => 'Transferência concluida', 'body' => 'Os saldos foram movimentados com sucesso.', 'class' => 'text-bg-primary'],
+    'transferencia_erro' => ['title' => 'Transferência nao realizada', 'body' => 'Revise os dados e tente novamente.', 'class' => 'text-bg-danger'],
     'saldo_insuficiente' => ['title' => 'Saldo insuficiente', 'body' => 'Um ou mais itens nao possuem saldo suficiente na origem.', 'class' => 'text-bg-warning'],
 ];
 $toast = $toastMap[$status] ?? null;
@@ -36,7 +36,7 @@ include '../includes/header.php';
 <div class="container mt-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
         <div>
-            <h3 class="mb-1"><i class="bi bi-arrow-left-right me-2 text-primary"></i>Transferencia Inteligente</h3>
+            <h3 class="mb-1"><i class="bi bi-arrow-left-right me-2 text-primary"></i>Transferência Inteligente</h3>
             <p class="text-muted mb-0">Movimente mercadorias com validacao de saldo e sugestoes automaticas para abastecer a loja.</p>
         </div>
         <div class="d-flex flex-wrap gap-2 justify-content-end">
@@ -61,7 +61,7 @@ include '../includes/header.php';
                             <option value="qtdEstoque" selected>Estoque Auxiliar</option>
                             <option value="qtdLoja">Loja</option>
                         </select>
-                        <p class="text-muted small mt-3 mb-0">O saldo disponivel sera lido deste local.</p>
+                        <p class="text-muted small mt-3 mb-0">O saldo disponível será lido deste local.</p>
                     </div>
 
                     <div class="transfer-arrow text-primary">
@@ -75,7 +75,7 @@ include '../includes/header.php';
                             <option value="qtdLoja" selected>Loja</option>
                             <option value="qtdEstoque">Estoque Auxiliar</option>
                         </select>
-                        <p class="text-muted small mt-3 mb-0">A quantidade confirmada sera somada aqui.</p>
+                        <p class="text-muted small mt-3 mb-0">A quantidade confirmada será somada aqui.</p>
                     </div>
                 </div>
 
@@ -83,7 +83,7 @@ include '../includes/header.php';
 
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                     <div>
-                        <h5 class="mb-1">Itens da transferencia</h5>
+                        <h5 class="mb-1">Itens da transferência</h5>
                         <p class="text-muted mb-0">Use Select2 para localizar rapidamente entre os produtos cadastrados.</p>
                     </div>
                     <button type="button" class="btn btn-outline-secondary" id="btnAdicionarItem">
@@ -95,10 +95,10 @@ include '../includes/header.php';
 
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
                     <div class="text-muted small">
-                        A transferencia confirma a saida da origem e a entrada no destino em uma unica transacao.
+                        A transferência confirma a saida da origem e a entrada no destino em uma unica transacao.
                     </div>
                     <button type="submit" class="btn btn-primary px-4">
-                        <i class="bi bi-check2-circle me-1"></i>Confirmar Transferencia
+                        <i class="bi bi-check2-circle me-1"></i>Confirmar Transferência
                     </button>
                 </div>
             </form>

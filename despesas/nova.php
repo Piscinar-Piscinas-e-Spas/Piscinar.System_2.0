@@ -53,7 +53,7 @@ include '../includes/header.php';
                             <div class="col-lg-2"><label class="form-label" for="tipoDocumento">Tipo documento</label><input type="text" class="form-control" id="tipoDocumento" value="<?= htmlspecialchars((string) ($despesa['tipo_documento'] ?? 'Recibo'), ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-lg-4"><label class="form-label" for="numeroDocumento">Numero documento</label><input type="text" class="form-control" id="numeroDocumento" value="<?= htmlspecialchars((string) ($despesa['numero_documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required></div>
                             <div class="col-lg-2"><label class="form-label" for="dataEmissao">Data emissao</label><input type="date" class="form-control" id="dataEmissao" value="<?= htmlspecialchars((string) ($despesa['data_emissao'] ?? $hoje), ENT_QUOTES, 'UTF-8') ?>"></div>
-                            <div class="col-lg-3"><label class="form-label" for="ordemServico">Ordem de servico opcional</label><input type="text" class="form-control" id="ordemServico" list="ordensSugestoes" value="<?= !empty($despesa['ordem_servico_id']) ? str_pad((string) (int) $despesa['ordem_servico_id'], 6, '0', STR_PAD_LEFT) : '' ?>"><datalist id="ordensSugestoes"><?php foreach ($ordens as $ordem): ?><option value="<?= str_pad((string) (int) $ordem['id_servico'], 6, '0', STR_PAD_LEFT) ?>">Servico <?= despesa_date_br($ordem['data_servico'] ?? '') ?> - <?= htmlspecialchars((string) ($ordem['nome_cliente'] ?? 'Sem cliente'), ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?></datalist></div>
+                            <div class="col-lg-3"><label class="form-label" for="ordemServico">Ordem de serviço opcional</label><input type="text" class="form-control" id="ordemServico" list="ordensSugestoes" value="<?= !empty($despesa['ordem_servico_id']) ? str_pad((string) (int) $despesa['ordem_servico_id'], 6, '0', STR_PAD_LEFT) : '' ?>"><datalist id="ordensSugestoes"><?php foreach ($ordens as $ordem): ?><option value="<?= str_pad((string) (int) $ordem['id_servico'], 6, '0', STR_PAD_LEFT) ?>">Serviço <?= despesa_date_br($ordem['data_servico'] ?? '') ?> - <?= htmlspecialchars((string) ($ordem['nome_cliente'] ?? 'Sem cliente'), ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?></datalist></div>
                             <div class="col-lg-2"><div class="form-check mt-4"><input class="form-check-input" type="checkbox" id="dataRetroativa" <?= $despesaId > 0 ? 'checked' : '' ?>><label class="form-check-label" for="dataRetroativa">Ativar data retroativa</label></div></div>
                             <div class="col-lg-2"><label class="form-label" for="dataDespesa">Data da despesa</label><input type="date" class="form-control" id="dataDespesa" max="<?= htmlspecialchars($hoje, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars((string) ($despesa['data_despesa'] ?? $hoje), ENT_QUOTES, 'UTF-8') ?>"></div>
                             <div class="col-lg-1 d-none d-lg-block"></div>
@@ -70,7 +70,7 @@ include '../includes/header.php';
                     <div class="card-body">
                         <div class="row g-2 align-items-end mb-3">
                             <div class="col-lg-2"><label class="form-label" for="tipoItem">Tipo</label><select class="form-select" id="tipoItem"><option value="PRODUTO">Produto cadastrado</option><option value="DESCRITIVO">Item descritivo</option></select></div>
-                            <div class="col-lg-4"><label class="form-label" for="itemBusca">Produto ou descricao</label><input type="text" class="form-control" id="itemBusca" list="produtosSugestoes"><datalist id="produtosSugestoes"><?php foreach ($produtos as $produto): ?><option value="<?= htmlspecialchars((string) $produto['nome'], ENT_QUOTES, 'UTF-8') ?>"></option><?php endforeach; ?></datalist></div>
+                            <div class="col-lg-4"><label class="form-label" for="itemBusca">Produto ou descrição</label><input type="text" class="form-control" id="itemBusca" list="produtosSugestoes"><datalist id="produtosSugestoes"><?php foreach ($produtos as $produto): ?><option value="<?= htmlspecialchars((string) $produto['nome'], ENT_QUOTES, 'UTF-8') ?>"></option><?php endforeach; ?></datalist></div>
                             <div class="col-lg-1"><label class="form-label" for="itemQtd">Qtd</label><input type="number" min="0.001" step="0.001" class="form-control" id="itemQtd" value="1"></div>
                             <div class="col-lg-2"><label class="form-label" for="itemValor">Valor unitario</label><input type="text" class="form-control" id="itemValor" value="0,00"></div>
                             <div class="col-lg-1"><label class="form-label" for="itemDesconto">Desconto</label><input type="text" class="form-control" id="itemDesconto" value="0,00"></div>
@@ -78,7 +78,7 @@ include '../includes/header.php';
                         </div>
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered align-middle" id="itensDespesaTable">
-                                <thead class="table-primary"><tr><th>#</th><th>Tipo</th><th>Produto ou descricao</th><th>Qtd</th><th>Unitario</th><th>Desconto</th><th>Subtotal</th><th>Acoes</th></tr></thead>
+                                <thead class="table-primary"><tr><th>#</th><th>Tipo</th><th>Produto ou descrição</th><th>Qtd</th><th>Unitário</th><th>Desconto</th><th>Subtotal</th><th>Ações</th></tr></thead>
                                 <tbody></tbody>
                             </table>
                         </div>
@@ -115,7 +115,7 @@ include '../includes/header.php';
                         </div>
                         <div class="table-responsive mt-3">
                             <table class="table table-sm table-bordered align-middle" id="parcelasTable">
-                                <thead class="table-secondary"><tr><th>#</th><th>Vencimento</th><th>Valor</th><th>Forma</th><th>Conta</th><th>Centro/Categoria</th><th>Acoes</th></tr></thead>
+                                <thead class="table-secondary"><tr><th>#</th><th>Vencimento</th><th>Valor</th><th>Forma</th><th>Conta</th><th>Centro/Categoria</th><th>Ações</th></tr></thead>
                                 <tbody></tbody>
                             </table>
                         </div>

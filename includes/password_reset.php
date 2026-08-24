@@ -109,7 +109,7 @@ function persist_email_fallback(string $to, string $subject, string $message): b
         . 'Destino aprovado: ' . $to . "\n"
         . 'Assunto: ' . $subject . "\n"
         . "Conteudo do e-mail:\n" . $message . "\n"
-        . "Orientacao: confirmar o motivo da queda para fallback e reenviar o conteudo acima ao destinatario.\n";
+        . "Orientacao: confirmar o motivo da queda para fallback e reenviar o conteúdo acima ao destinatario.\n";
 
     return file_put_contents($path, $payload, FILE_APPEND | LOCK_EX) !== false;
 }
@@ -154,13 +154,13 @@ function password_reset_reserve_smtp_slot(?string &$reason = null): bool
 
     $handle = @fopen($path, 'c+');
     if ($handle === false) {
-        $reason = 'Nao foi possivel abrir o controle local de limite diario do SMTP.';
+        $reason = 'Não foi possível abrir o controle local de limite diário do SMTP.';
         return false;
     }
 
     try {
         if (!flock($handle, LOCK_EX)) {
-            $reason = 'Nao foi possivel bloquear o controle local de limite diario do SMTP.';
+            $reason = 'Não foi possível bloquear o controle local de limite diário do SMTP.';
             return false;
         }
 
@@ -175,7 +175,7 @@ function password_reset_reserve_smtp_slot(?string &$reason = null): bool
         $limit = password_reset_smtp_daily_limit();
 
         if ($count >= $limit) {
-            $reason = 'Limite diario de 20 envios SMTP atingido. O conteudo foi direcionado para o log operacional de fallback.';
+            $reason = 'Limite diário de 20 envios SMTP atingido. O conteúdo foi direcionado para o log operacional de fallback.';
             return false;
         }
 
@@ -314,7 +314,7 @@ function password_reset_smtp_write_line($socket, string $command): void
     $written = fwrite($socket, $command . "\r\n");
 
     if ($written === false) {
-        throw new RuntimeException('Nao foi possivel enviar comando para o servidor SMTP.');
+        throw new RuntimeException('Não foi possível enviar comando para o servidor SMTP.');
     }
 }
 
@@ -345,7 +345,7 @@ function password_reset_smtp_send(string $subject, string $message, array $confi
             password_reset_smtp_read_response($socket, [220]);
 
             if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
-                throw new RuntimeException('Nao foi possivel iniciar criptografia TLS no SMTP.');
+                throw new RuntimeException('Não foi possível iniciar criptografia TLS no SMTP.');
             }
 
             password_reset_smtp_write_line($socket, 'EHLO ' . $config['hello']);
@@ -419,7 +419,7 @@ function send_system_email(string $subject, string $message, ?string &$error = n
         $fallbackSaved = persist_email_fallback($to, $subject, $message);
 
         if ($fallbackSaved) {
-            $error = $fallbackReason ?: 'Nao foi possivel enviar o e-mail automaticamente. O conteudo foi salvo no log operacional de fallback para reenvio manual.';
+            $error = $fallbackReason ?: 'Não foi possível enviar o e-mail automaticamente. O conteúdo foi salvo no log operacional de fallback para reenvio manual.';
             return true;
         }
 
@@ -442,7 +442,7 @@ function send_system_email(string $subject, string $message, ?string &$error = n
     $fallbackSaved = persist_email_fallback($to, $subject, $message);
 
     if ($fallbackSaved) {
-        $error = 'Nao foi possivel enviar o e-mail automaticamente. O conteudo foi salvo no log operacional de fallback para reenvio manual.';
+        $error = 'Não foi possível enviar o e-mail automaticamente. O conteúdo foi salvo no log operacional de fallback para reenvio manual.';
         return true;
     }
 

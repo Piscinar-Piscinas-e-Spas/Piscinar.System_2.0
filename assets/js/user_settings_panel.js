@@ -44,7 +44,7 @@
     if (saveLabel) {
       saveLabel.innerHTML = loading
         ? 'Salvando...'
-        : '<i class="fas fa-save me-1"></i>Salvar alteracoes';
+        : '<i class="fas fa-save me-1"></i>Salvar alterações';
     }
   }
 
@@ -88,7 +88,7 @@
     themePreferenceSelect.value = preference;
 
     if (preference === 'auto') {
-      themePreferenceStatus.textContent = 'Automatico ativo. O sistema esta seguindo o navegador e agora usa o tema ' + getThemeLabel(resolvedAppTheme) + '.';
+      themePreferenceStatus.textContent = 'Automático ativo. O sistema esta seguindo o navegador e agora usa o tema ' + getThemeLabel(resolvedAppTheme) + '.';
       return;
     }
 
@@ -208,7 +208,7 @@
 
       var payload = await response.json().catch(function () { return {}; });
       if (!response.ok || !payload.status) {
-        throw new Error(payload && payload.mensagem ? payload.mensagem : 'Nao foi possivel atualizar o cadastro.');
+        throw new Error(payload && payload.mensagem ? payload.mensagem : 'Não foi possível atualizar o cadastro.');
       }
 
       var displayName = payload.usuario && payload.usuario.nome_exibicao

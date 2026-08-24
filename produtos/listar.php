@@ -15,7 +15,7 @@ include '../includes/header.php';
         <div class="card-header d-flex justify-content-between align-items-center">
             <h4><i class="fas fa-boxes me-2"></i>Lista de Produtos</h4>
             <div class="d-flex flex-wrap gap-2">
-                <a href="<?php echo app_url('relatorios/produtos_vendidos.php'); ?>" class="btn btn-outline-primary btn-sm">
+                <a href="<?php echo app_url('relatórios/produtos_vendidos.php'); ?>" class="btn btn-outline-primary btn-sm">
                     <i class="fas fa-chart-column me-1"></i> Produtos vendidos
                 </a>
                 <a href="<?php echo app_url('produtos/cadastrar.php'); ?>" class="btn btn-success btn-sm">

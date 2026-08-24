@@ -38,7 +38,7 @@ include '../includes/header.php';
                 <div class="col-md-3"><small class="text-uppercase text-muted">Status</small><div><?= htmlspecialchars((string) $despesa['status'], ENT_QUOTES, 'UTF-8') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Data emissao</small><div><?= despesa_date_br($despesa['data_emissao'] ?? '') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Data despesa</small><div><?= despesa_date_br($despesa['data_despesa'] ?? '') ?></div></div>
-                <div class="col-md-3"><small class="text-uppercase text-muted">Responsavel</small><div><?= htmlspecialchars((string) ($despesa['usuario_nome'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
+                <div class="col-md-3"><small class="text-uppercase text-muted">Responsável</small><div><?= htmlspecialchars((string) ($despesa['usuario_nome'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Criada em</small><div><?= htmlspecialchars((string) ($despesa['created_at'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Ultima alteracao</small><div><?= htmlspecialchars((string) ($despesa['updated_at'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
                 <div class="col-12"><small class="text-uppercase text-muted">Observacoes</small><div><?= nl2br(htmlspecialchars((string) ($despesa['observacoes'] ?? '-'), ENT_QUOTES, 'UTF-8')) ?></div></div>
@@ -51,7 +51,7 @@ include '../includes/header.php';
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-striped align-middle mb-0">
-                    <thead class="table-dark"><tr><th>#</th><th>Tipo</th><th>Produto ou descricao</th><th>Qtd</th><th>Unitario</th><th>Desconto</th><th>Subtotal</th></tr></thead>
+                    <thead class="table-dark"><tr><th>#</th><th>Tipo</th><th>Produto ou descrição</th><th>Qtd</th><th>Unitário</th><th>Desconto</th><th>Subtotal</th></tr></thead>
                     <tbody>
                     <?php foreach ($itens as $item): ?>
                         <tr>
@@ -87,11 +87,11 @@ include '../includes/header.php';
         </div>
         <div class="col-lg-6">
             <div class="card h-100">
-                <div class="card-header"><h5 class="mb-0"><i class="fas fa-tools me-2"></i>Ordem de servico e cliente</h5></div>
+                <div class="card-header"><h5 class="mb-0"><i class="fas fa-tools me-2"></i>Ordem de serviço e cliente</h5></div>
                 <div class="card-body">
                     <?php if (!empty($despesa['ordem_servico_id'])): ?>
                         <div class="mb-2"><small class="text-uppercase text-muted">Ordem</small><div class="fw-semibold">#<?= str_pad((string) (int) $despesa['ordem_servico_id'], 6, '0', STR_PAD_LEFT) ?></div></div>
-                        <div class="mb-2"><small class="text-uppercase text-muted">Servico</small><div><?= despesa_date_br($despesa['data_servico'] ?? '') ?> - <?= despesa_money($despesa['ordem_total'] ?? 0) ?></div></div>
+                        <div class="mb-2"><small class="text-uppercase text-muted">Serviço</small><div><?= despesa_date_br($despesa['data_servico'] ?? '') ?> - <?= despesa_money($despesa['ordem_total'] ?? 0) ?></div></div>
                         <div class="mb-3"><small class="text-uppercase text-muted">Cliente</small><div><?= htmlspecialchars((string) ($despesa['nome_cliente'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
                         <a href="<?= app_url('servicos/detalhes.php'); ?>?id=<?= (int) $despesa['ordem_servico_id'] ?>" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye me-1"></i>Ver ordem</a>
                     <?php else: ?>

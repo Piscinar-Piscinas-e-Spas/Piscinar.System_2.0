@@ -3,7 +3,7 @@ include '../includes/db.php';
 require_login();
 require_valid_csrf();
 
-$transferenciaAuditService = new \App\Services\TransferenciaEstoqueAuditService($pdo);
+$transferênciaAuditService = new \App\Services\TransferênciaEstoqueAuditService($pdo);
 
 if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) !== 'POST') {
     header('Location: ' . app_url('logistica/transferencia.php'));
@@ -18,7 +18,7 @@ $colunasPermitidas = [
 ];
 
 if (!isset($colunasPermitidas[$origem], $colunasPermitidas[$destino]) || $origem === $destino) {
-    header('Location: ' . app_url('logistica/transferencia.php?status=transferencia_erro'));
+    header('Location: ' . app_url('logistica/transferencia.php?status=transferência_erro'));
     exit;
 }
 
@@ -47,7 +47,7 @@ if (is_array($itensRecebidos)) {
 }
 
 if ($itensAgrupados === []) {
-    header('Location: ' . app_url('logistica/transferencia.php?status=transferencia_erro'));
+    header('Location: ' . app_url('logistica/transferencia.php?status=transferência_erro'));
     exit;
 }
 
@@ -77,7 +77,7 @@ try {
         }
     }
 
-    $stmtTransferencia = $pdo->prepare("
+    $stmtTransferência = $pdo->prepare("
         UPDATE produtos
         SET {$origem} = {$origem} - :quantidade,
             {$destino} = {$destino} + :quantidade
@@ -85,7 +85,7 @@ try {
     ");
 
     foreach ($itensAgrupados as $produtoId => $quantidade) {
-        $stmtTransferencia->execute([
+        $stmtTransferência->execute([
             ':quantidade' => $quantidade,
             ':id' => $produtoId,
         ]);
@@ -109,7 +109,7 @@ try {
         $totalQuantidade += (float) $quantidade;
     }
 
-    $transferenciaAuditService->saveTransferencia([
+    $transferênciaAuditService->saveTransferência([
         'origem_estoque' => $colunasPermitidas[$origem],
         'destino_estoque' => $colunasPermitidas[$destino],
         'usuario_id' => (int) (auth_user_id() ?? 0),
@@ -119,13 +119,13 @@ try {
     ]);
 
     $pdo->commit();
-    header('Location: ' . app_url('logistica/transferencia.php?status=transferencia_ok'));
+    header('Location: ' . app_url('logistica/transferencia.php?status=transferência_ok'));
     exit;
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
 
-    header('Location: ' . app_url('logistica/transferencia.php?status=transferencia_erro'));
+    header('Location: ' . app_url('logistica/transferencia.php?status=transferência_erro'));
     exit;
 }

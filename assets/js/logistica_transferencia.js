@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   var produtos = Array.isArray(window.LOGISTICA_PRODUTOS) ? window.LOGISTICA_PRODUTOS : [];
   var sugestoes = Array.isArray(window.LOGISTICA_SUGESTOES) ? window.LOGISTICA_SUGESTOES : [];
-  var form = document.getElementById('transferenciaForm');
+  var form = document.getElementById('transferênciaForm');
   var origemSelect = document.getElementById('origemSelect');
   var destinoSelect = document.getElementById('destinoSelect');
   var itemsContainer = document.getElementById('transferItems');

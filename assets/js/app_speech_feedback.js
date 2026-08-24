@@ -16,20 +16,20 @@
     'sales.product_required': 'Selecione um produto antes de adicionar.',
     'sales.vendor_required': 'Selecione um vendedor para continuar.',
     'sales.items_required': 'Adicione pelo menos um item para concluir a venda.',
-    'sales.save_error': 'Nao foi possivel salvar a venda agora. Confira os dados e tente novamente.',
+    'sales.save_error': 'Não foi possível salvar a venda agora. Confira os dados e tente novamente.',
     'services.customer_required': 'Selecione um cliente cadastrado ou salve rapidamente.',
     'services.product_required': 'Selecione um produto antes de adicionar.',
-    'services.micro_description_required': 'Faltou a descricao do micro-servico.',
+    'services.micro_description_required': 'Faltou a descrição do micro-serviço.',
     'services.vendor_required': 'Selecione um vendedor para continuar.',
-    'services.items_required': 'Adicione pelo menos um item para salvar o servico.',
-    'services.save_error': 'Nao foi possivel salvar o servico agora. Confira os dados e tente novamente.',
+    'services.items_required': 'Adicione pelo menos um item para salvar o serviço.',
+    'services.save_error': 'Não foi possível salvar o serviço agora. Confira os dados e tente novamente.',
     'purchase.supplier_required': 'Selecione ou cadastre um fornecedor para continuar.',
     'purchase.product_name_missing': 'Faltou o nome do produto.',
     'purchase.invoice_number_required': 'Informe o numero da nota para continuar.',
     'purchase.items_required': 'Adicione pelo menos um item na nota.',
     'purchase.installments_required': 'Informe as parcelas antes de salvar a entrada.',
     'purchase.installments_mismatch': 'Confira as parcelas. O total precisa fechar com a nota.',
-    'purchase.save_error': 'Nao foi possivel salvar a entrada agora. Confira os dados e tente novamente.'
+    'purchase.save_error': 'Não foi possível salvar a entrada agora. Confira os dados e tente novamente.'
   };
 
   function hasSupport() {

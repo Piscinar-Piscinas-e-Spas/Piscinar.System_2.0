@@ -213,7 +213,7 @@
                 <td><input type="text" class="form-control form-control-sm" data-money-input data-parcela-field="valor" data-parcela-index="${index}" value="${escapeAttribute(formatDecimalInput(parcela.valor, 2))}"></td>
                 <td>
                     <select class="form-select form-select-sm" data-parcela-field="tipo_pagamento" data-parcela-index="${index}">
-                        ${['Boleto', 'PIX', 'Transferencia', 'Dinheiro', 'Cartao'].map((tipo) => `<option value="${tipo}" ${parcela.tipo_pagamento === tipo ? 'selected' : ''}>${tipo}</option>`).join('')}
+                        ${['Boleto', 'PIX', 'Transferência', 'Dinheiro', 'Cartao'].map((tipo) => `<option value="${tipo}" ${parcela.tipo_pagamento === tipo ? 'selected' : ''}>${tipo}</option>`).join('')}
                     </select>
                 </td>
                 <td><button type="button" class="btn btn-sm btn-outline-danger" data-remove-parcela="${index}">Remover</button></td>

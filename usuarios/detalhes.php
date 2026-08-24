@@ -37,7 +37,7 @@ include '../includes/header.php';
         <div class="row g-3">
             <div class="col-md-3"><div class="text-muted small">ID</div><div class="fw-semibold"><?= str_pad((string) (int) $usuarioRow['id_usuario'], 6, '0', STR_PAD_LEFT) ?></div></div>
             <div class="col-md-3"><div class="text-muted small">Usuario</div><div class="fw-semibold"><?= htmlspecialchars((string) $usuarioRow['usuario'], ENT_QUOTES, 'UTF-8') ?></div></div>
-            <div class="col-md-3"><div class="text-muted small">Nome de exibicao</div><div class="fw-semibold"><?= htmlspecialchars((string) ($usuarioRow['nome_exibicao'] ?: '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
+            <div class="col-md-3"><div class="text-muted small">Nome de exibição</div><div class="fw-semibold"><?= htmlspecialchars((string) ($usuarioRow['nome_exibicao'] ?: '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
             <div class="col-md-3"><div class="text-muted small">Perfil</div><div><span class="badge bg-secondary"><?= htmlspecialchars(usuario_perfil_label($usuarioRow['perfil'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span></div></div>
             <div class="col-md-3"><div class="text-muted small">Status</div><div><span class="badge <?= (int) $usuarioRow['ativo'] === 1 ? 'bg-success' : 'bg-danger' ?>"><?= (int) $usuarioRow['ativo'] === 1 ? 'Ativo' : 'Inativo' ?></span></div></div>
             <div class="col-md-3"><div class="text-muted small">Criado em</div><div><?= htmlspecialchars((string) ($usuarioRow['created_at'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>

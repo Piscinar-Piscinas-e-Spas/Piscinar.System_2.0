@@ -91,7 +91,7 @@ include '../includes/header.php';
 <div class="container mt-4">
     <div class="card mb-4">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h4 class="mb-0"><i class="fas fa-chart-column me-2"></i>Relatorio de Produtos Vendidos</h4>
+            <h4 class="mb-0"><i class="fas fa-chart-column me-2"></i>Relatório de Produtos Vendidos</h4>
             <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()">
                 <i class="fas fa-print me-1"></i>Imprimir
             </button>
@@ -122,7 +122,7 @@ include '../includes/header.php';
                     </div>
                     <div class="col-12 d-flex flex-wrap justify-content-end gap-2">
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-search me-1"></i>Gerar relatorio
+                            <i class="fas fa-search me-1"></i>Gerar relatório
                         </button>
                         <a href="<?= app_url('relatorios/produtos_vendidos.php'); ?>" class="btn btn-outline-secondary">Limpar</a>
                     </div>
@@ -250,7 +250,7 @@ include '../includes/header.php';
                                     ?>
                                     <tr data-row-item>
                                         <td><?= htmlspecialchars(relatorio_format_date((string) ($item['data_documento'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
-                                        <td><?= $isVenda ? 'Venda' : 'Servico' ?></td>
+                                        <td><?= $isVenda ? 'Venda' : 'Serviço' ?></td>
                                         <td><a href="<?= htmlspecialchars($documentoUrl, ENT_QUOTES, 'UTF-8') ?>">#<?= str_pad((string) ((int) $item['documento_id']), 6, '0', STR_PAD_LEFT) ?></a></td>
                                         <td><?= htmlspecialchars((string) ($item['cliente_nome'] ?: '-'), ENT_QUOTES, 'UTF-8') ?></td>
                                         <td><?= htmlspecialchars((string) ($item['vendedor_nome'] ?: '-'), ENT_QUOTES, 'UTF-8') ?></td>

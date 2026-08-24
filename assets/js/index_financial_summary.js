@@ -41,7 +41,7 @@
   };
 
   const toggleFinancialEasterEgg = () => {
-    // O resumo detalhado fica escondido por padrao e pode ser revelado
+    // O resumo detalhado fica escondido por padrão e pode ser revelado
     // por shortcut. Isso deixa a home mais limpa para uso rapido.
     root.classList.toggle('is-easter-visible');
   };
@@ -436,7 +436,7 @@
   window.addEventListener('app-theme-change', renderAnalysis);
 
   if (easterTargets.every(Boolean)) {
-    // Shortcut escondido para liberar a versao detalhada do painel financeiro.
+    // Shortcut escondido para liberar a versão detalhada do painel financeiro.
     document.addEventListener('keydown', (event) => {
       if (event.repeat || isTypingTarget(event.target)) {
         return;

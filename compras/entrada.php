@@ -180,7 +180,7 @@ include '../includes/header.php';
                             </div>
                             <div class="col-12">
                                 <label class="form-label" for="observacoesNota">Observacoes</label>
-                                <textarea class="form-control" id="observacoesNota" rows="3" placeholder="Informacoes adicionais da nota ou da entrega"></textarea>
+                                <textarea class="form-control" id="observacoesNota" rows="3" placeholder="Informações adicionais da nota ou da entrega"></textarea>
                             </div>
                         </div>
                         <hr>

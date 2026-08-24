@@ -18,8 +18,8 @@ include '../includes/header.php';
 <div class="container mt-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
         <div>
-            <h3 class="mb-1"><i class="bi bi-journal-richtext me-2 text-primary"></i>Relatorios de Inventario</h3>
-            <p class="text-muted mb-0">Consulta interna dos eventos de balanco fisico salvos no servidor.</p>
+            <h3 class="mb-1"><i class="bi bi-journal-richtext me-2 text-primary"></i>Relatórios de Inventario</h3>
+            <p class="text-muted mb-0">Consulta interna dos eventos de balanço fisico salvos no servidor.</p>
         </div>
         <a href="<?= htmlspecialchars(app_url('logistica/inventario.php'), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left me-1"></i>Voltar ao Inventario
@@ -74,7 +74,7 @@ include '../includes/header.php';
                     <tbody>
                         <?php if (empty($logs)): ?>
                             <tr>
-                                <td colspan="6" class="text-center text-muted py-4">Nenhum relatorio encontrado.</td>
+                                <td colspan="6" class="text-center text-muted py-4">Nenhum relatório encontrado.</td>
                             </tr>
                         <?php endif; ?>
 
@@ -101,7 +101,7 @@ include '../includes/header.php';
     <?php if ($detalhe): ?>
         <div class="card border-0 shadow-sm logistics-card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Detalhe do Relatorio</h5>
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Detalhe do Relatório</h5>
                 <?php if (empty($detalhe['error'])): ?>
                     <a href="<?= htmlspecialchars(app_url('logistica/exportar_log_inventario.php?id=' . (int) ($detalhe['meta']['id_inventario_log'] ?? 0)), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-primary btn-sm">
                         <i class="bi bi-download me-1"></i>Exportar JSON

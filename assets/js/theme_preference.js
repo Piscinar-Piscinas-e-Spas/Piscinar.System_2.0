@@ -9,7 +9,7 @@
     : null;
   var themeRegistry = {
     auto: {
-      label: 'Automatico',
+      label: 'Automático',
       bootstrapTheme: null
     },
     light: {

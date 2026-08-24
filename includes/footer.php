@@ -7,18 +7,18 @@
             alt="Piscinar" class="footer-logo me-2">
           <span class="fw-semibold">Piscinar System 2.0</span>
         </div>
-        <p class="mb-0 text-white">Sistema de Gestao para Loja de Piscinas com foco em vendas, produtos e
+        <p class="mb-0 text-white">Sistema de Gestão para Loja de Piscinas com foco em vendas, produtos e
           clientes.</p>
       </div>
       <div class="col-lg-5">
         <h6 class="footer-title">Mapa do sistema</h6>
         <div class="footer-map-columns">
           <ul id="focais" class="footer-map list-unstyled mb-0">
-            <li><a href="<?= htmlspecialchars(app_url('index.php'), ENT_QUOTES, 'UTF-8') ?>">Inicio</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('index.php'), ENT_QUOTES, 'UTF-8') ?>">Início</a></li>
             <li><a href="<?= htmlspecialchars(app_url('clientes/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Clientes</a></li>
             <li><a href="<?= htmlspecialchars(app_url('compras/entrada.php'), ENT_QUOTES, 'UTF-8') ?>">Entrada de Mercadoria</a></li>
             <li><a href="<?= htmlspecialchars(app_url('fornecedores/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Fornecedor</a></li>
-            <li><a href="<?= htmlspecialchars(app_url('servicos/nova.php'), ENT_QUOTES, 'UTF-8') ?>">Servico</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('servicos/nova.php'), ENT_QUOTES, 'UTF-8') ?>">Serviço</a></li>
             <li><a href="<?= htmlspecialchars(app_url('produtos/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Produtos</a></li>
             <li><a href="<?= htmlspecialchars(app_url('vendas/nova.php'), ENT_QUOTES, 'UTF-8') ?>">Vendas</a></li>
           </ul>
@@ -26,22 +26,22 @@
           <div class="footer-map-divider" aria-hidden="true"></div>
 
           <ul id="administrativas" class="footer-map list-unstyled mb-0">
-            <li><a href="<?= htmlspecialchars(app_url('usuarios/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Usuarios</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('usuarios/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Usuários</a></li>
             <li><a href="<?= htmlspecialchars(app_url('compras/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Compras</a></li>
-            <li><a href="<?= htmlspecialchars(app_url('servicos/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Servicos</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('servicos/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Serviços</a></li>
             <li><a href="<?= htmlspecialchars(app_url('vendas/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Dashboard de Vendas</a></li>
-            <li><a href="<?= htmlspecialchars(app_url('logistica/inventario.php'), ENT_QUOTES, 'UTF-8') ?>">Gestao de Estoque</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('logistica/inventario.php'), ENT_QUOTES, 'UTF-8') ?>">Gestão de Estoque</a></li>
             <li><a href="<?= htmlspecialchars(app_url('logs/listar.php'), ENT_QUOTES, 'UTF-8') ?>">Logs</a></li>
-            <li><a href="<?= htmlspecialchars(app_url('logistica/transferencia.php'), ENT_QUOTES, 'UTF-8') ?>">Transferencias Entre Estoques</a></li>
+            <li><a href="<?= htmlspecialchars(app_url('logistica/transferencia.php'), ENT_QUOTES, 'UTF-8') ?>">Transferências Entre Estoques</a></li>
           </ul>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
-        <h6 class="footer-title">Informacoes de versao</h6>
+        <h6 class="footer-title">Informações de versão</h6>
         <div class="version-badge"><span id="resultado">Carregando...</span></div>
 
-        <p class="small mb-0 text-white">Versao calculada automaticamente com base no total de commits do
-          repositorio.<small id="mensagem"></small></p>
+        <p class="small mb-0 text-white">Versão calculada automaticamente com base no total de commits do
+          repositório.<small id="mensagem"></small></p>
       </div>
     </div>
   </div>
@@ -64,7 +64,7 @@
       });
 
       if (!response.ok) {
-        throw new Error(`Erro ${response.status}: nao foi possivel consultar o repositorio.`);
+        throw new Error(`Erro ${response.status}: não foi possível consultar o repositório.`);
       }
 
       const linkHeader = response.headers.get("Link");
@@ -139,7 +139,7 @@
             }
           }
 
-          alert('Sua sessao sera encerrada em aproximadamente 1 minuto por inatividade.');
+          alert('Sua sessão será encerrada em aproximadamente 1 minuto por inatividade.');
         }
       }, 15000);
     })();
@@ -150,7 +150,7 @@
     <div id="sessionExpiryWarningToast" class="toast align-items-center text-bg-secondary border-0" role="alert"
       aria-live="assertive" aria-atomic="true">
       <div class="d-flex">
-        <div class="toast-body">Sua sessao sera encerrada em aproximadamente 1 minuto por inatividade.</div>
+        <div class="toast-body">Sua sessão será encerrada em aproximadamente 1 minuto por inatividade.</div>
         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
           aria-label="Fechar"></button>
       </div>

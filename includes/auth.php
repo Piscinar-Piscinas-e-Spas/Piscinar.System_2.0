@@ -59,7 +59,7 @@ function auth_session_keys($envKey, array $defaults)
 
 function auth_user()
 {
-    // Primeiro tentamos achar o objeto completo do usuario logado.
+    // Primeiro tentamos achar o objeto completo do usuário logado.
     foreach (auth_session_keys('AUTH_SESSION_USER_KEYS', ['auth_user', 'usuario', 'user']) as $key) {
         if (!empty($_SESSION[$key]) && is_array($_SESSION[$key])) {
             return $_SESSION[$key];
