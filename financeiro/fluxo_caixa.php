@@ -1,6 +1,9 @@
 <?php
 include '../includes/db.php';
 require_login();
+require_once dirname(__DIR__) . '/despesas/_helpers.php';
+
+despesas_ensure_schema($pdo);
 
 $financeiroRepository = new \App\Repositories\FinanceiroRepository($pdo);
 $today = new DateTimeImmutable('today');
@@ -13,7 +16,7 @@ $tipoPagamentoSelecionado = trim((string) ($_GET['tipo_pagamento'] ?? ''));
 $vencimentoSelecionado = trim((string) ($_GET['vencimento'] ?? ''));
 $contraparteSelecionada = trim((string) ($_GET['contraparte'] ?? ''));
 
-$allowedOrigins = ['todas', 'vendas', 'servicos', 'compras'];
+$allowedOrigins = ['todas', 'vendas', 'servicos', 'compras', 'despesas'];
 $allowedStatus = ['todas', 'abertas', 'pagas'];
 
 if (!in_array($origemSelecionada, $allowedOrigins, true)) {
@@ -288,6 +291,7 @@ include '../includes/header.php';
                             <th>Vencimento</th>
                             <th>Valor</th>
                             <th>Tipo</th>
+                            <th>Custo</th>
                             <th>Pagamento</th>
                             <th>Status</th>
                             <th>Ações</th>
@@ -296,7 +300,7 @@ include '../includes/header.php';
                     <tbody>
                         <?php if (empty($linhas)): ?>
                             <tr>
-                                <td colspan="10" class="text-center text-muted">Nenhuma parcela encontrada para os filtros atuais.</td>
+                                <td colspan="11" class="text-center text-muted">Nenhuma parcela encontrada para os filtros atuais.</td>
                             </tr>
                         <?php endif; ?>
 
@@ -308,8 +312,12 @@ include '../includes/header.php';
                                 'vendas' => 'bg-primary',
                                 'servicos' => 'bg-info text-dark',
                                 'compras' => 'bg-warning text-dark',
+                                'despesas' => 'bg-danger',
                                 default => 'bg-secondary',
                             };
+                            $responsavelCusto = (string) ($linha['responsavel_custo'] ?? '');
+                            $responsavelCustoLabel = $responsavelCusto === 'cliente' ? 'Cliente' : ($responsavelCusto === 'empresa' ? 'Empresa' : '-');
+                            $impactaEmpresa = (int) ($linha['impacta_empresa'] ?? 1) === 1;
                             ?>
                             <tr>
                                 <td><span class="badge <?= $badgeClass ?>"><?= htmlspecialchars($sourceLabels[$origem] ?? ucfirst($origem), ENT_QUOTES, 'UTF-8') ?></span></td>
@@ -322,6 +330,10 @@ include '../includes/header.php';
                                 <td><?= fluxo_caixa_date((string) ($linha['vencimento'] ?? '')) ?></td>
                                 <td><?= fluxo_caixa_money((float) ($linha['valor_parcela'] ?? 0)) ?></td>
                                 <td><?= htmlspecialchars((string) ($linha['tipo_pagamento'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
+                                <td>
+                                    <?= htmlspecialchars($responsavelCustoLabel, ENT_QUOTES, 'UTF-8') ?>
+                                    <?php if (!$impactaEmpresa): ?><small class="d-block text-muted">Fora do somatorio</small><?php endif; ?>
+                                </td>
                                 <td><?= fluxo_caixa_date((string) ($linha['data_pagamento'] ?? '')) ?></td>
                                 <td>
                                     <span class="badge <?= $isPaid ? 'bg-success' : 'bg-secondary' ?>">

@@ -51,7 +51,7 @@ include '../includes/header.php';
                     <tbody>
                         <?php foreach ($itens as $item): ?>
                             <tr>
-                                <td><?= htmlspecialchars((string) ($item['produto_nome'] ?? $item['descrição_snapshot'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
+                                <td><?= htmlspecialchars((string) ($item['produto_nome'] ?? $item['descricao_snapshot'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars((string) ($item['quantidade_total'] ?? 0), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars((string) ($item['quantidade_loja'] ?? 0), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars((string) ($item['quantidade_estoque_auxiliar'] ?? 0), ENT_QUOTES, 'UTF-8') ?></td>

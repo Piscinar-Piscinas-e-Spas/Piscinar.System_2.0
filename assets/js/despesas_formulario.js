@@ -39,6 +39,16 @@
       .join('');
   };
 
+  const toggleReembolsoFuncionario = () => {
+    const enabled = $('reembolsoFuncionario').checked;
+    $('reembolsoFuncionarioWrap').classList.toggle('d-none', !enabled);
+    $('reembolsoFuncionarioNome').disabled = !enabled;
+    $('reembolsoFuncionarioNome').required = enabled;
+    if (!enabled) {
+      $('reembolsoFuncionarioNome').value = '';
+    }
+  };
+
   const hydrateFornecedor = () => {
     const current = (fornecedorSelecionadoId > 0
       ? fornecedores.find((f) => Number(f.id_fornecedor) === Number(fornecedorSelecionadoId))
@@ -272,6 +282,7 @@
   $('condicaoPagamento').addEventListener('change', () => {
     if ($('condicaoPagamento').value === 'vista') $('qtdParcelas').value = '1';
   });
+  $('reembolsoFuncionario').addEventListener('change', toggleReembolsoFuncionario);
 
   $('formDespesa').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -295,6 +306,9 @@
       data_despesa: $('dataDespesa').value,
       data_retroativa_ativa: $('dataRetroativa').checked,
       observacoes: $('observacoes').value,
+      responsavel_custo: $('responsavelCusto').value,
+      reembolso_funcionario: $('reembolsoFuncionario').checked,
+      reembolso_funcionario_nome: $('reembolsoFuncionarioNome').value,
       condicao_pagamento: $('condicaoPagamento').value,
       frete: decimal(number($('frete').value)),
       desconto: decimal(number($('desconto').value)),
@@ -322,6 +336,7 @@
 
   $('condicaoPagamento').value = boot.condicao || 'vista';
   $('dataDespesa').readOnly = !$('dataRetroativa').checked;
+  toggleReembolsoFuncionario();
   hydrateFornecedor();
   itens = (Array.isArray(boot.itens) ? boot.itens : []).map((item) => ({
     tipo_item: item.tipo_item,

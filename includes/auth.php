@@ -154,6 +154,85 @@ function request_expects_json()
         || substr($uri, -4) === 'json';
 }
 
+function render_security_error($statusCode, $errorCode, $message)
+{
+    http_response_code((int) $statusCode);
+
+    if (request_expects_json()) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'status' => false,
+            'error_code' => (string) $errorCode,
+            'mensagem' => (string) $message,
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    ?>
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Acesso protegido</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f5f7fb;
+                color: #1f2937;
+            }
+            .security-error {
+                max-width: 640px;
+                margin: 56px auto;
+                padding: 28px;
+                background: #ffffff;
+                border: 1px solid #dbe3ef;
+                border-radius: 14px;
+                box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+            }
+            h1 {
+                margin-top: 0;
+                font-size: 24px;
+            }
+            p {
+                line-height: 1.5;
+            }
+            .meta {
+                margin-top: 18px;
+                padding: 12px 14px;
+                background: #eef2f7;
+                border-radius: 10px;
+                font-size: 14px;
+            }
+            .actions {
+                margin-top: 20px;
+            }
+            a {
+                color: #0d6efd;
+                text-decoration: none;
+                font-weight: 600;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="security-error">
+            <h1><?= htmlspecialchars((string) $message, ENT_QUOTES, 'UTF-8') ?></h1>
+            <p>Esta resposta foi bloqueada pelo middleware de seguranca da aplicacao.</p>
+            <div class="meta">
+                <strong>Codigo:</strong> <?= htmlspecialchars((string) $errorCode, ENT_QUOTES, 'UTF-8') ?><br>
+                <strong>HTTP:</strong> <?= (int) $statusCode ?>
+            </div>
+            <div class="actions">
+                <a href="<?= htmlspecialchars(app_url('index.php'), ENT_QUOTES, 'UTF-8') ?>">Voltar para o inicio</a>
+            </div>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
 function auth_clear_session()
 {
     // Limpa memoria de sessao e cookie para encerrar o contexto por completo.

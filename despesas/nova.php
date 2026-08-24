@@ -96,6 +96,23 @@ include '../includes/header.php';
                             <div class="col-md-4"><label class="form-label" for="acrescimo">Acrescimo</label><input type="text" class="form-control js-total" id="acrescimo" value="<?= number_format((float) ($despesa['acrescimo'] ?? 0), 2, ',', '.') ?>"></div>
                             <div class="col-md-4"><label class="form-label" for="outrasDespesas">Outras despesas</label><input type="text" class="form-control js-total" id="outrasDespesas" value="<?= number_format((float) ($despesa['outras_despesas'] ?? 0), 2, ',', '.') ?>"></div>
                             <div class="col-md-8"><label class="form-label" for="observacoesTotais">Observacoes dos totais</label><input type="text" class="form-control" id="observacoesTotais"></div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="responsavelCusto">Responsavel pelo custo</label>
+                                <select class="form-select" id="responsavelCusto">
+                                    <option value="empresa" <?= ($despesa['responsavel_custo'] ?? 'empresa') === 'empresa' ? 'selected' : '' ?>>Empresa</option>
+                                    <option value="cliente" <?= ($despesa['responsavel_custo'] ?? 'empresa') === 'cliente' ? 'selected' : '' ?>>Cliente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="reembolsoFuncionario" <?= !empty($despesa['reembolso_funcionario']) ? 'checked' : '' ?>>
+                                    <label class="form-check-label" for="reembolsoFuncionario">Criar aviso de reembolso a funcionario</label>
+                                </div>
+                            </div>
+                            <div class="col-12" id="reembolsoFuncionarioWrap">
+                                <label class="form-label" for="reembolsoFuncionarioNome">Funcionario a reembolsar</label>
+                                <input type="text" class="form-control" id="reembolsoFuncionarioNome" value="<?= htmlspecialchars((string) ($despesa['reembolso_funcionario_nome'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Nome informado pelo usuario">
+                            </div>
                         </div>
                         <hr>
                         <div class="d-flex justify-content-between"><span>Subtotal dos itens</span><strong id="subtotalLabel">R$ 0,00</strong></div>

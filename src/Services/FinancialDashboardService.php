@@ -10,6 +10,7 @@ class FinancialDashboardService
         'vendas' => 1.0,
         'servicos' => 1.0,
         'compras' => -1.0,
+        'despesas' => -1.0,
     ];
 
     public static function monthNames(): array

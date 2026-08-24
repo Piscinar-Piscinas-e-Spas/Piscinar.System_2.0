@@ -48,10 +48,10 @@ try {
         'controle_estoque' => 1,
         'estoque_minimo' => 0,
         'ponto_compra' => 0,
-        'grupo' => $grupo === '' ? null : $grupo,
-        'subgrupo' => $subgrupo === '' ? null : $subgrupo,
-        'marca' => $marca === '' ? null : $marca,
-        'observacoes' => $observacoes === '' ? null : $observacoes,
+        'grupo' => $grupo,
+        'subgrupo' => $subgrupo,
+        'marca' => $marca,
+        'observacoes' => $observacoes,
     ];
 
     $produtoId = $repository->create($produto);
@@ -71,10 +71,16 @@ try {
 } catch (Throwable $e) {
     error_log('Erro ao salvar produto rapido para compra: ' . $e->getMessage());
 
-    \App\Views\ApiResponse::send(500, [
+    $payload = [
         'status' => false,
         'mensagem' => 'Erro ao salvar produto. Tente novamente.',
-    ]);
+    ];
+
+    if (filter_var(getenv('APP_DEBUG') ?: false, FILTER_VALIDATE_BOOLEAN)) {
+        $payload['debug'] = $e->getMessage();
+    }
+
+    \App\Views\ApiResponse::send(500, $payload);
 }
 
 function compra_decimal($value): float

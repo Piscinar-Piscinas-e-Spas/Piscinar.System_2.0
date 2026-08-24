@@ -78,10 +78,10 @@ $movimentacaoExistsSql = '(
     )
     OR EXISTS (
         SELECT 1
-        FROM estoque_transferência_itens eti
-        INNER JOIN estoque_transferências et ON et.id_transferência = eti.id_transferência
+        FROM estoque_transferencia_itens eti
+        INNER JOIN estoque_transferencias et ON et.id_transferencia = eti.id_transferencia
         WHERE eti.id_produto = p.id
-          AND DATE(et.created_at) BETWEEN :movimentacao_inicio_transferências AND :movimentacao_fim_transferências
+          AND DATE(et.created_at) BETWEEN :movimentacao_inicio_transferencias AND :movimentacao_fim_transferencias
     )
     OR EXISTS (
         SELECT 1
@@ -111,8 +111,8 @@ if ($situacaoFiltro === 'contagem_negativa') {
     $params[':movimentacao_fim_vendas'] = $fimUltimoTrimestre->format('Y-m-d');
     $params[':movimentacao_inicio_servicos'] = $inicioUltimoTrimestre->format('Y-m-d');
     $params[':movimentacao_fim_servicos'] = $fimUltimoTrimestre->format('Y-m-d');
-    $params[':movimentacao_inicio_transferências'] = $inicioUltimoTrimestre->format('Y-m-d');
-    $params[':movimentacao_fim_transferências'] = $fimUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_inicio_transferencias'] = $inicioUltimoTrimestre->format('Y-m-d');
+    $params[':movimentacao_fim_transferencias'] = $fimUltimoTrimestre->format('Y-m-d');
     $params[':movimentacao_inicio_estoque'] = $inicioUltimoTrimestre->format('Y-m-d');
     $params[':movimentacao_fim_estoque'] = $fimUltimoTrimestre->format('Y-m-d');
 } elseif ($situacaoFiltro === 'movimentacao_trimestre_atual') {
@@ -123,8 +123,8 @@ if ($situacaoFiltro === 'contagem_negativa') {
     $params[':movimentacao_fim_vendas'] = $fimTrimestreAtual->format('Y-m-d');
     $params[':movimentacao_inicio_servicos'] = $inicioTrimestreAtual->format('Y-m-d');
     $params[':movimentacao_fim_servicos'] = $fimTrimestreAtual->format('Y-m-d');
-    $params[':movimentacao_inicio_transferências'] = $inicioTrimestreAtual->format('Y-m-d');
-    $params[':movimentacao_fim_transferências'] = $fimTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_inicio_transferencias'] = $inicioTrimestreAtual->format('Y-m-d');
+    $params[':movimentacao_fim_transferencias'] = $fimTrimestreAtual->format('Y-m-d');
     $params[':movimentacao_inicio_estoque'] = $inicioTrimestreAtual->format('Y-m-d');
     $params[':movimentacao_fim_estoque'] = $fimTrimestreAtual->format('Y-m-d');
 }
@@ -160,9 +160,9 @@ $grupos = $stmtGrupos->fetchAll(PDO::FETCH_COLUMN);
 
 $status = (string) ($_GET['status'] ?? '');
 $toastMap = [
-    'balanço_salvo' => ['title' => 'Balanco salvo', 'body' => 'Os saldos fisicos foram atualizados com sucesso.', 'class' => 'text-bg-primary'],
-    'balanço_vazio' => ['title' => 'Nada para salvar', 'body' => 'Preencha ao menos um item com contagem fisica.', 'class' => 'text-bg-warning'],
-    'balanço_erro' => ['title' => 'Erro ao salvar', 'body' => 'Não foi possível atualizar o balanço agora.', 'class' => 'text-bg-danger'],
+    'balanco_salvo' => ['title' => 'Balanco salvo', 'body' => 'Os saldos fisicos foram atualizados com sucesso.', 'class' => 'text-bg-primary'],
+    'balanco_vazio' => ['title' => 'Nada para salvar', 'body' => 'Preencha ao menos um item com contagem fisica.', 'class' => 'text-bg-warning'],
+    'balanco_erro' => ['title' => 'Erro ao salvar', 'body' => 'Não foi possível atualizar o balanço agora.', 'class' => 'text-bg-danger'],
 ];
 $toast = $toastMap[$status] ?? null;
 
@@ -254,7 +254,7 @@ include '../includes/header.php';
                 </div>
             </div>
 
-            <form method="post" action="<?= htmlspecialchars(app_url('logistica/salvar_balanço.php'), ENT_QUOTES, 'UTF-8') ?>" id="inventarioForm">
+            <form method="post" action="<?= htmlspecialchars(app_url('logistica/salvar_balanco.php'), ENT_QUOTES, 'UTF-8') ?>" id="inventarioForm">
                 <?= csrf_input() ?>
                 <input type="hidden" name="local" value="<?= htmlspecialchars($modo, ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="busca" value="<?= htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') ?>">

@@ -42,7 +42,7 @@ $redirectParams = [
 ];
 
 if ($updates === []) {
-    header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanço_vazio'])));
+    header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanco_vazio'])));
     exit;
 }
 
@@ -96,7 +96,7 @@ try {
 
     if ($itensRelatorio === []) {
         $pdo->rollBack();
-        header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanço_vazio'])));
+        header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanco_vazio'])));
         exit;
     }
 
@@ -114,7 +114,7 @@ try {
 
     $pdo->commit();
 
-    header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanço_salvo'])));
+    header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanco_salvo'])));
     exit;
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
@@ -125,6 +125,6 @@ try {
         @unlink($logFilePath);
     }
 
-    header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanço_erro'])));
+    header('Location: ' . app_url('logistica/inventario.php?' . http_build_query($redirectParams + ['status' => 'balanco_erro'])));
     exit;
 }

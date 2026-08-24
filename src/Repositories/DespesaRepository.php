@@ -29,11 +29,13 @@ class DespesaRepository
             $stmt = $this->pdo->prepare('INSERT INTO despesas (
                 fornecedor_id, ordem_servico_id, tipo_documento, numero_documento,
                 data_emissao, data_despesa, condicao_pagamento, subtotal, frete, desconto, acrescimo,
-                outras_despesas, valor_total, observacoes, status, comprador_id, comprador_nome, criado_por, alterado_por, created_at, updated_at
+                outras_despesas, valor_total, observacoes, responsavel_custo, reembolso_funcionario,
+                reembolso_funcionario_nome, status, comprador_id, comprador_nome, criado_por, alterado_por, created_at, updated_at
             ) VALUES (
                 :fornecedor_id, :ordem_servico_id, :tipo_documento, :numero_documento,
                 :data_emissao, :data_despesa, :condicao_pagamento, :subtotal, :frete, :desconto, :acrescimo,
-                :outras_despesas, :valor_total, :observacoes, :status, :comprador_id, :comprador_nome, :criado_por, :alterado_por, NOW(), NOW()
+                :outras_despesas, :valor_total, :observacoes, :responsavel_custo, :reembolso_funcionario,
+                :reembolso_funcionario_nome, :status, :comprador_id, :comprador_nome, :criado_por, :alterado_por, NOW(), NOW()
             )');
             $stmt->execute($despesa);
             $despesaId = (int) $this->pdo->lastInsertId();
@@ -94,6 +96,9 @@ class DespesaRepository
                 outras_despesas = :outras_despesas,
                 valor_total = :valor_total,
                 observacoes = :observacoes,
+                responsavel_custo = :responsavel_custo,
+                reembolso_funcionario = :reembolso_funcionario,
+                reembolso_funcionario_nome = :reembolso_funcionario_nome,
                 status = :status,
                 comprador_id = :comprador_id,
                 comprador_nome = :comprador_nome,
@@ -135,7 +140,8 @@ class DespesaRepository
 
         $sql = 'SELECT
                 d.id_despesa, d.data_despesa, d.numero_documento, d.observacoes, d.ordem_servico_id,
-                d.valor_total, d.status, d.criado_por, d.condicao_pagamento,
+                d.valor_total, d.status, d.criado_por, d.condicao_pagamento, d.responsavel_custo,
+                d.reembolso_funcionario, d.reembolso_funcionario_nome,
                 f.razao_social, f.nome_fantasia, f.nome_fornecedor,
                 COALESCE(NULLIF(TRIM(d.comprador_nome), ""), u.nome_exibicao) AS usuario_nome,
                 COALESCE(MIN(CASE WHEN dp.data_pagamento IS NULL THEN "aberto" ELSE "pago" END), "sem_parcelas") AS status_financeiro

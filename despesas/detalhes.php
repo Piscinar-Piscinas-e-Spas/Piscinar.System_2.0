@@ -17,6 +17,8 @@ if (!$detalhes) {
 $despesa = $detalhes['despesa'];
 $itens = $detalhes['itens'];
 $parcelas = $detalhes['parcelas'];
+$responsavelCusto = (string) ($despesa['responsavel_custo'] ?? 'empresa');
+$responsavelCustoLabel = $responsavelCusto === 'cliente' ? 'Cliente' : 'Empresa';
 
 include '../includes/header.php';
 ?>
@@ -39,6 +41,8 @@ include '../includes/header.php';
                 <div class="col-md-3"><small class="text-uppercase text-muted">Data emissao</small><div><?= despesa_date_br($despesa['data_emissao'] ?? '') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Data despesa</small><div><?= despesa_date_br($despesa['data_despesa'] ?? '') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Responsável</small><div><?= htmlspecialchars((string) ($despesa['usuario_nome'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
+                <div class="col-md-3"><small class="text-uppercase text-muted">Responsavel pelo custo</small><div><?= htmlspecialchars($responsavelCustoLabel, ENT_QUOTES, 'UTF-8') ?></div></div>
+                <div class="col-md-3"><small class="text-uppercase text-muted">Aviso de reembolso</small><div><?= !empty($despesa['reembolso_funcionario']) ? htmlspecialchars((string) ($despesa['reembolso_funcionario_nome'] ?? '-'), ENT_QUOTES, 'UTF-8') : 'Nao' ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Criada em</small><div><?= htmlspecialchars((string) ($despesa['created_at'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
                 <div class="col-md-3"><small class="text-uppercase text-muted">Ultima alteracao</small><div><?= htmlspecialchars((string) ($despesa['updated_at'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></div></div>
                 <div class="col-12"><small class="text-uppercase text-muted">Observacoes</small><div><?= nl2br(htmlspecialchars((string) ($despesa['observacoes'] ?? '-'), ENT_QUOTES, 'UTF-8')) ?></div></div>

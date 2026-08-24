@@ -65,35 +65,39 @@ class AuditLogger
         // Toda auditoria cai na mesma tabela, independente do modulo.
         $actor = $this->resolveActor();
 
-        $stmt = $this->pdo->prepare('INSERT INTO auditoria_logs (
-                acao,
-                entidade,
-                tabela_referencia,
-                id_registro,
-                usuario_id,
-                usuario_nome,
-                campos_alterados,
-                created_at
-            ) VALUES (
-                :acao,
-                :entidade,
-                :tabela_referencia,
-                :id_registro,
-                :usuario_id,
-                :usuario_nome,
-                :campos_alterados,
-                NOW()
-            )');
+        try {
+            $stmt = $this->pdo->prepare('INSERT INTO auditoria_logs (
+                    acao,
+                    entidade,
+                    tabela_referencia,
+                    id_registro,
+                    usuario_id,
+                    usuario_nome,
+                    campos_alterados,
+                    created_at
+                ) VALUES (
+                    :acao,
+                    :entidade,
+                    :tabela_referencia,
+                    :id_registro,
+                    :usuario_id,
+                    :usuario_nome,
+                    :campos_alterados,
+                    NOW()
+                )');
 
-        $stmt->execute([
-            ':acao' => $action,
-            ':entidade' => $entity,
-            ':tabela_referencia' => $table,
-            ':id_registro' => (string) $recordId,
-            ':usuario_id' => $actor['id'],
-            ':usuario_nome' => $actor['name'],
-            ':campos_alterados' => implode(PHP_EOL, $lines),
-        ]);
+            $stmt->execute([
+                ':acao' => $action,
+                ':entidade' => $entity,
+                ':tabela_referencia' => $table,
+                ':id_registro' => (string) $recordId,
+                ':usuario_id' => $actor['id'],
+                ':usuario_nome' => $actor['name'],
+                ':campos_alterados' => implode(PHP_EOL, $lines),
+            ]);
+        } catch (\Throwable $e) {
+            error_log('Falha ao gravar auditoria: ' . $e->getMessage());
+        }
     }
 
     private function resolveActor()

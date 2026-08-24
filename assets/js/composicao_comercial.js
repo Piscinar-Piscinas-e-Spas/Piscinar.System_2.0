@@ -142,7 +142,7 @@
 
         function obterResumo() {
             const produtos = state.itens_produto.map((item) => normalizarItem(item, 'produto'));
-            const microservicos = state.itens_microserviço.map((item) => normalizarItem(item, 'microservico'));
+            const microservicos = state.itens_microservico.map((item) => normalizarItem(item, 'microservico'));
 
             const subtotalProdutos = produtos.reduce((acc, item) => acc + item.subtotal, 0);
             const subtotalMicro = microservicos.reduce((acc, item) => acc + item.subtotal, 0);
@@ -502,7 +502,7 @@
         function getState() {
             return {
                 itens_produto: state.itens_produto.map((item) => ({ ...item })),
-                itens_microservico: state.itens_microserviço.map((item) => ({ ...item })),
+                itens_microservico: state.itens_microservico.map((item) => ({ ...item })),
                 parcelas: state.parcelas.map((item) => ({ ...item })),
                 totais: { ...state.totais }
             };
@@ -706,7 +706,7 @@
                 ? itensProduto.map((item) => normalizarItem(item, 'produto'))
                 : [];
             state.itens_microservico = Array.isArray(itensMicroservico)
-                ? itensMicroserviço.map((item) => normalizarItem(item, 'microservico'))
+                ? itensMicroservico.map((item) => normalizarItem(item, 'microservico'))
                 : [];
 
             if (dom.itensBody) {

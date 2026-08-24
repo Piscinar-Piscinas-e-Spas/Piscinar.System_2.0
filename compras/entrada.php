@@ -115,15 +115,15 @@ include '../includes/header.php';
                             </div>
                             <div class="col-lg-1">
                                 <label class="form-label" for="itemQuantidadeTotal">Qtd total</label>
-                                <input type="number" class="form-control" id="itemQuantidadeTotal" min="0.001" step="0.001" value="1">
+                                <input type="number" class="form-control" id="itemQuantidadeTotal" min="0" step="any" inputmode="decimal" value="1">
                             </div>
                             <div class="col-lg-1">
                                 <label class="form-label" for="itemQuantidadeLoja">Qtd loja</label>
-                                <input type="number" class="form-control" id="itemQuantidadeLoja" min="0" step="0.001" value="0">
+                                <input type="number" class="form-control" id="itemQuantidadeLoja" min="0" step="any" inputmode="decimal" value="0">
                             </div>
                             <div class="col-lg-2">
                                 <label class="form-label" for="itemQuantidadeEstoque">Qtd estoque auxiliar</label>
-                                <input type="number" class="form-control" id="itemQuantidadeEstoque" min="0" step="0.001" value="1">
+                                <input type="number" class="form-control" id="itemQuantidadeEstoque" min="0" step="any" inputmode="decimal" value="1">
                             </div>
                             <div class="col-lg-2">
                                 <label class="form-label" for="itemCustoUnitario">Custo unitario</label>
@@ -260,6 +260,6 @@ window.compraEntradaBootstrap = {
 <script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js?v=telefone-mask-2'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/cnpj_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
-<script src="<?= htmlspecialchars(app_url('assets/js/compra_entrada.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_asset_url('assets/js/compra_entrada.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 
 <?php include '../includes/footer.php'; ?>

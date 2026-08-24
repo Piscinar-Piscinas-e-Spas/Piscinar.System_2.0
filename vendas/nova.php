@@ -364,7 +364,7 @@ include '../includes/header.php';
 
 <script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-2'); ?>"></script>
 <script src="<?= app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'); ?>"></script>
-<script src="../assets/js/composicao_comercial.js"></script>
+<script src="<?= htmlspecialchars(app_asset_url('assets/js/composicao_comercial.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script>
     const hojeSP = '<?= $hojeSaoPaulo ?>';
     const csrfToken = '<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>';

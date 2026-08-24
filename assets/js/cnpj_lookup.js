@@ -17,7 +17,7 @@
     }
 
     function formatAddressFromApi(data) {
-        var tipo = String(data && data.descrição_tipo_de_logradouro ? data.descrição_tipo_de_logradouro : '').trim();
+        var tipo = String(data && data.descricao_tipo_de_logradouro ? data.descricao_tipo_de_logradouro : '').trim();
         var logradouro = String(data && data.logradouro ? data.logradouro : '').trim();
         var numero = String(data && data.numero ? data.numero : '').trim();
         var complemento = String(data && data.complemento ? data.complemento : '').trim();

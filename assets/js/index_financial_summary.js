@@ -226,6 +226,17 @@
       };
     }
 
+    if (getActiveAppTheme() === 'wellbeing') {
+      return {
+        stops: [
+          { l: 0.92, c: 0.02, h: 160 },
+          { l: 0.85, c: 0.05, h: 165 },
+          { l: 0.75, c: 0.09, h: 170 },
+          { l: 0.62, c: 0.13, h: 175 }
+        ]
+      };
+    }
+
     return {
       min: { l: 0.66357, c: 0.22314, h: 25.7269 },
       mid: { l: 0.792688, c: 0.171026, h: 70.6699 },
@@ -244,7 +255,7 @@
   };
 
   const heatStyle = (value, min, max, scaleValues = []) => {
-    // A cor do heatmap vai de vermelho ate verde conforme o valor relativo
+    // A cor do heatmap segue a escala do tema conforme o valor relativo
     // daquele mes dentro da serie carregada.
     if (value === null || value === undefined) {
       return { backgroundColor: '', color: '' };

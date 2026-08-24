@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS despesas (
   outras_despesas DECIMAL(12,2) NOT NULL DEFAULT 0,
   valor_total DECIMAL(12,2) NOT NULL DEFAULT 0,
   observacoes TEXT NULL,
+  responsavel_custo VARCHAR(20) NOT NULL DEFAULT 'empresa',
+  reembolso_funcionario TINYINT(1) NOT NULL DEFAULT 0,
+  reembolso_funcionario_nome VARCHAR(120) NULL,
   status VARCHAR(30) NOT NULL DEFAULT 'confirmada',
   comprador_id INT UNSIGNED NULL,
   comprador_nome VARCHAR(120) NULL,
@@ -28,6 +31,9 @@ CREATE TABLE IF NOT EXISTS despesas (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 ALTER TABLE despesas
+  ADD COLUMN IF NOT EXISTS responsavel_custo VARCHAR(20) NOT NULL DEFAULT 'empresa' AFTER observacoes,
+  ADD COLUMN IF NOT EXISTS reembolso_funcionario TINYINT(1) NOT NULL DEFAULT 0 AFTER responsavel_custo,
+  ADD COLUMN IF NOT EXISTS reembolso_funcionario_nome VARCHAR(120) NULL AFTER reembolso_funcionario,
   ADD COLUMN IF NOT EXISTS comprador_id INT UNSIGNED NULL AFTER status,
   ADD COLUMN IF NOT EXISTS comprador_nome VARCHAR(120) NULL AFTER comprador_id;
 

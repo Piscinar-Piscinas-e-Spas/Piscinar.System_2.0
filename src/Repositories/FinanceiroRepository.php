@@ -25,6 +25,8 @@ class FinanceiroRepository
             'type_column' => 'tipo_pagamento',
             'document_prefix' => 'Venda',
             'status_prefix' => 'receita',
+            'impact_condition' => '1 = 1',
+            'responsavel_custo_expr' => 'NULL',
         ],
         'servicos' => [
             'table' => 'servicos_parcelas',
@@ -38,6 +40,8 @@ class FinanceiroRepository
             'type_column' => 'tipo_pagamento',
             'document_prefix' => 'Servico',
             'status_prefix' => 'receita',
+            'impact_condition' => '1 = 1',
+            'responsavel_custo_expr' => 'NULL',
         ],
         'compras' => [
             'table' => 'compra_parcelas',
@@ -51,6 +55,23 @@ class FinanceiroRepository
             'type_column' => 'tipo_pagamento_previsto',
             'document_prefix' => 'Compra',
             'status_prefix' => 'despesa',
+            'impact_condition' => '1 = 1',
+            'responsavel_custo_expr' => 'NULL',
+        ],
+        'despesas' => [
+            'table' => 'despesa_parcelas',
+            'id_column' => 'id_despesa_parcela',
+            'document_table' => 'despesas',
+            'parcela_fk_column' => 'despesa_id',
+            'document_id_column' => 'id_despesa',
+            'document_date_column' => 'data_despesa',
+            'party_join' => 'LEFT JOIN fornecedores f ON f.id_fornecedor = d.fornecedor_id LEFT JOIN servicos_pedidos s ON s.id_servico = d.ordem_servico_id LEFT JOIN clientes c ON c.id_cliente = s.cliente_id',
+            'party_expr' => 'CASE WHEN d.responsavel_custo = "cliente" THEN COALESCE(NULLIF(TRIM(c.nome_cliente), ""), NULLIF(TRIM(f.nome_fantasia), ""), NULLIF(TRIM(f.razao_social), ""), CONCAT("Cliente despesa #", LPAD(d.id_despesa, 6, "0"))) ELSE COALESCE(NULLIF(TRIM(f.nome_fantasia), ""), NULLIF(TRIM(f.razao_social), ""), CONCAT("Fornecedor #", LPAD(d.fornecedor_id, 6, "0"))) END',
+            'type_column' => 'tipo_pagamento',
+            'document_prefix' => 'Despesa',
+            'status_prefix' => 'despesa',
+            'impact_condition' => 'NOT (d.responsavel_custo = "cliente" AND p.data_pagamento IS NOT NULL)',
+            'responsavel_custo_expr' => 'd.responsavel_custo',
         ],
     ];
 
@@ -66,11 +87,17 @@ class FinanceiroRepository
 
         foreach ($this->sources as $sourceKey => $config) {
             $sql = sprintf(
-                'SELECT YEAR(vencimento) AS ano, MONTH(vencimento) AS mes, COALESCE(SUM(valor_parcela), 0) AS total
-                 FROM %s
-                 GROUP BY YEAR(vencimento), MONTH(vencimento)
+                'SELECT YEAR(p.vencimento) AS ano, MONTH(p.vencimento) AS mes, COALESCE(SUM(p.valor_parcela), 0) AS total
+                 FROM %s p
+                 INNER JOIN %s d ON d.%s = p.%s
+                 WHERE %s
+                 GROUP BY YEAR(p.vencimento), MONTH(p.vencimento)
                  ORDER BY ano ASC, mes ASC',
-                $config['table']
+                $config['table'],
+                $config['document_table'],
+                $config['document_id_column'],
+                $config['parcela_fk_column'],
+                $config['impact_condition']
             );
 
             $stmt = $this->pdo->query($sql);
@@ -108,8 +135,10 @@ class FinanceiroRepository
             + $this->sumByMonthAndYear('servicos', $month, $year);
         $receitasRecebidas = $this->sumByMonthAndYear('vendas', $month, $year, $todaySql)
             + $this->sumByMonthAndYear('servicos', $month, $year, $todaySql);
-        $despesasPrevistas = $this->sumByMonthAndYear('compras', $month, $year);
-        $despesasPagas = $this->sumByMonthAndYear('compras', $month, $year, $todaySql);
+        $despesasPrevistas = $this->sumByMonthAndYear('compras', $month, $year)
+            + $this->sumByMonthAndYear('despesas', $month, $year);
+        $despesasPagas = $this->sumByMonthAndYear('compras', $month, $year, $todaySql)
+            + $this->sumByMonthAndYear('despesas', $month, $year, $todaySql);
 
         return [
             'month' => $month,
@@ -129,7 +158,17 @@ class FinanceiroRepository
         $years = [];
 
         foreach ($this->sources as $config) {
-            $sql = sprintf('SELECT DISTINCT YEAR(vencimento) AS ano FROM %s WHERE vencimento IS NOT NULL ORDER BY ano DESC', $config['table']);
+            $sql = sprintf(
+                'SELECT DISTINCT YEAR(p.vencimento) AS ano
+                 FROM %s p
+                 INNER JOIN %s d ON d.%s = p.%s
+                 WHERE p.vencimento IS NOT NULL
+                 ORDER BY ano DESC',
+                $config['table'],
+                $config['document_table'],
+                $config['document_id_column'],
+                $config['parcela_fk_column']
+            );
             $stmt = $this->pdo->query($sql);
             $rows = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
 
@@ -178,6 +217,8 @@ class FinanceiroRepository
                     p.vencimento,
                     p.valor_parcela,
                     p.data_pagamento,
+                    CONVERT(%s USING utf8mb4) COLLATE utf8mb4_unicode_ci AS responsavel_custo,
+                    CASE WHEN %s THEN 1 ELSE 0 END AS impacta_empresa,
                     CONVERT(p.%s USING utf8mb4) COLLATE utf8mb4_unicode_ci AS tipo_pagamento,
                     CONVERT(%s USING utf8mb4) COLLATE utf8mb4_unicode_ci AS contraparte,
                     CONVERT(CONCAT('%s #', LPAD(d.%s, 6, '0')) USING utf8mb4) COLLATE utf8mb4_unicode_ci AS documento_codigo,
@@ -191,6 +232,8 @@ class FinanceiroRepository
                 $config['status_prefix'],
                 $config['id_column'],
                 $config['document_id_column'],
+                $config['responsavel_custo_expr'],
+                $config['impact_condition'],
                 $config['type_column'],
                 $config['party_expr'],
                 $config['document_prefix'],
@@ -262,6 +305,9 @@ class FinanceiroRepository
             }
 
             if ($category === 'despesa') {
+                if ((int) ($row['impacta_empresa'] ?? 1) !== 1) {
+                    continue;
+                }
                 $summary['despesas_previstas'] += $amount;
                 if ($isPaid) {
                     $summary['despesas_pagas'] += $amount;
@@ -319,6 +365,7 @@ class FinanceiroRepository
             'vendas' => 'Vendas',
             'servicos' => 'Servicos',
             'compras' => 'Compras',
+            'despesas' => 'Despesas',
         ];
     }
 
@@ -351,15 +398,21 @@ class FinanceiroRepository
     {
         $config = $this->sources[$sourceKey];
         $sql = sprintf(
-            'SELECT COALESCE(SUM(valor_parcela), 0) AS total
-             FROM %s
-             WHERE MONTH(vencimento) = :mes
-               AND YEAR(vencimento) = :ano',
-            $config['table']
+            'SELECT COALESCE(SUM(p.valor_parcela), 0) AS total
+             FROM %s p
+             INNER JOIN %s d ON d.%s = p.%s
+             WHERE MONTH(p.vencimento) = :mes
+               AND YEAR(p.vencimento) = :ano
+               AND %s',
+            $config['table'],
+            $config['document_table'],
+            $config['document_id_column'],
+            $config['parcela_fk_column'],
+            $config['impact_condition']
         );
 
         if ($paidUntil !== null) {
-            $sql .= ' AND data_pagamento IS NOT NULL AND data_pagamento <= :data_pagamento';
+            $sql .= ' AND p.data_pagamento IS NOT NULL AND p.data_pagamento <= :data_pagamento';
         }
 
         $stmt = $this->pdo->prepare($sql);

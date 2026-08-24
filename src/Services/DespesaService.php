@@ -48,6 +48,9 @@ class DespesaService
         $retroativaAtiva = !empty($dados['data_retroativa_ativa']);
         $condicaoPagamento = trim((string) ($dados['condicao_pagamento'] ?? 'vista'));
         $compradorId = (int) ($dados['comprador_id'] ?? auth_user_id() ?? 0);
+        $responsavelCusto = strtolower(trim((string) ($dados['responsavel_custo'] ?? 'empresa')));
+        $reembolsoFuncionario = !empty($dados['reembolso_funcionario']);
+        $reembolsoFuncionarioNome = trim((string) ($dados['reembolso_funcionario_nome'] ?? ''));
         $itens = is_array($dados['itens'] ?? null) ? $dados['itens'] : [];
         $parcelas = is_array($dados['parcelas'] ?? null) ? $dados['parcelas'] : [];
 
@@ -75,6 +78,12 @@ class DespesaService
         }
         if (!in_array($condicaoPagamento, ['vista', 'parcelado'], true)) {
             return $this->error(422, 'Condicao de pagamento invalida.');
+        }
+        if (!in_array($responsavelCusto, ['empresa', 'cliente'], true)) {
+            return $this->error(422, 'Responsavel pelo custo invalido.');
+        }
+        if ($reembolsoFuncionario && $reembolsoFuncionarioNome === '') {
+            return $this->error(422, 'Informe o nome do funcionario para o aviso de reembolso.');
         }
         $comprador = $compradorId > 0 ? $this->usuarioRepository->findActiveById($compradorId) : null;
         if (!$comprador) {
@@ -143,6 +152,9 @@ class DespesaService
             'outras_despesas' => $outrasDespesas,
             'valor_total' => $valorTotal,
             'observacoes' => trim((string) ($dados['observacoes'] ?? '')) ?: null,
+            'responsavel_custo' => $responsavelCusto,
+            'reembolso_funcionario' => $reembolsoFuncionario ? 1 : 0,
+            'reembolso_funcionario_nome' => $reembolsoFuncionario ? $reembolsoFuncionarioNome : null,
             'status' => 'confirmada',
             'comprador_id' => (int) $comprador['id_usuario'],
             'comprador_nome' => (string) $comprador['nome_exibicao'],

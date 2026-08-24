@@ -1,6 +1,9 @@
 <?php
 include 'includes/db.php';
 require_login();
+require_once __DIR__ . '/despesas/_helpers.php';
+
+despesas_ensure_schema($pdo);
 
 // O dashboard combina indicadores rapidos de estoque com um resumo financeiro
 // mais analitico. A ideia e transformar a home em ponto de leitura operacional.
@@ -113,6 +116,7 @@ $financialPayload = [
         'vendas' => 1,
         'servicos' => 1,
         'compras' => -1,
+        'despesas' => -1,
     ],
     'currentYear' => (int) $defaultAnalysis['current_year'],
     'currentMonth' => (int) $defaultAnalysis['current_month'],
@@ -205,7 +209,7 @@ include 'includes/header.php';
                                 <div class="card financial-kpi-card financial-kpi-paid h-100"><div class="card-body"><small>Recebido ate hoje</small><div class="financial-kpi-value"><?= \App\Services\FinancialDashboardService::formatMoney((float) $cashKpis['receitas_recebidas']) ?></div><div class="text-muted">Parcelas baixadas ate hoje</div></div></div>
                             </div>
                             <div class="col-md-4 col-xl-3">
-                                <div class="card financial-kpi-card financial-kpi-expense h-100"><div class="card-body"><small>Total contas a pagar</small><div class="financial-kpi-value"><?= \App\Services\FinancialDashboardService::formatMoney((float) $cashKpis['despesas_previstas']) ?></div><div class="text-muted">Compras com vencimento no mes</div></div></div>
+                                <div class="card financial-kpi-card financial-kpi-expense h-100"><div class="card-body"><small>Total contas a pagar</small><div class="financial-kpi-value"><?= \App\Services\FinancialDashboardService::formatMoney((float) $cashKpis['despesas_previstas']) ?></div><div class="text-muted">Compras e despesas com vencimento no mes</div></div></div>
                             </div>
                             <div class="col-md-6 col-xl-3">
                                 <div class="card financial-kpi-card <?= ((float) $cashKpis['saldo_projetado']) >= 0 ? 'financial-kpi-balance-positive' : 'financial-kpi-balance-negative' ?> h-100"><div class="card-body"><small>Saldo projetado</small><div class="financial-kpi-value"><?= \App\Services\FinancialDashboardService::formatMoney((float) $cashKpis['saldo_projetado']) ?></div><div class="text-muted"><?= ((float) $cashKpis['saldo_projetado']) >= 0 ? 'Receitas previstas acima das despesas.' : 'Despesas previstas acima das receitas.' ?></div></div></div>
