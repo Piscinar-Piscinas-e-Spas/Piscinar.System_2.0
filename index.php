@@ -100,10 +100,10 @@ $menuSections = [
 
 // O bloco financeiro usa repository + service para deixar a home com
 // leitura consolidada sem misturar regra de analise no template.
-$today = new DateTimeImmutable('today');
+$today = $todaySaoPaulo;
 $financeiroRepository = new \App\Repositories\FinanceiroRepository($pdo);
 $financialDashboardService = new \App\Services\FinancialDashboardService();
-$seriesBySource = $financeiroRepository->getHistoricalSeriesBySource();
+$seriesBySource = $financeiroRepository->getHistoricalSeriesBySource($today);
 $cashKpis = $financeiroRepository->getCurrentMonthCashKpis($today);
 $sourceLabels = $financeiroRepository->getSourceLabels();
 $defaultAnalysis = $financialDashboardService->buildAnalysis($seriesBySource, ['vendas'], $today);

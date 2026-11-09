@@ -72,7 +72,7 @@
       const multiplier = Number(sourceMultipliers[sourceKey] || 1);
       Object.entries(sourceRows).forEach(([yearKey, monthMap]) => {
         const year = Number(yearKey);
-        if (!Number.isFinite(year) || year <= 0) {
+        if (!Number.isFinite(year) || year <= 0 || year > payload.currentYear) {
           return;
         }
 

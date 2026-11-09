@@ -69,7 +69,7 @@ class FinancialDashboardService
 
             foreach (($seriesBySource[$sourceKey] ?? []) as $year => $months) {
                 $year = (int) $year;
-                if ($year <= 0) {
+                if ($year <= 0 || $year > $currentYear) {
                     continue;
                 }
 

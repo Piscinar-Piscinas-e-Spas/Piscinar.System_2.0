@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Support\AuditLogger;
 use DateTimeImmutable;
+use DateTimeZone;
 use PDO;
 
 class FinanceiroRepository
@@ -81,8 +82,11 @@ class FinanceiroRepository
         $this->auditLogger = new AuditLogger($pdo);
     }
 
-    public function getHistoricalSeriesBySource(): array
+    public function getHistoricalSeriesBySource(?DateTimeImmutable $today = null): array
     {
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+        $today = ($today ?? new DateTimeImmutable('today', $timezone))->setTimezone($timezone);
+        $nextMonth = $today->modify('first day of next month')->format('Y-m-d');
         $series = [];
 
         foreach ($this->sources as $sourceKey => $config) {
@@ -90,7 +94,7 @@ class FinanceiroRepository
                 'SELECT YEAR(p.vencimento) AS ano, MONTH(p.vencimento) AS mes, COALESCE(SUM(p.valor_parcela), 0) AS total
                  FROM %s p
                  INNER JOIN %s d ON d.%s = p.%s
-                 WHERE %s
+                 WHERE (%s) AND p.vencimento < :next_month
                  GROUP BY YEAR(p.vencimento), MONTH(p.vencimento)
                  ORDER BY ano ASC, mes ASC',
                 $config['table'],
@@ -100,7 +104,8 @@ class FinanceiroRepository
                 $config['impact_condition']
             );
 
-            $stmt = $this->pdo->query($sql);
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':next_month' => $nextMonth]);
             $rows = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
 
             $mapped = [];
