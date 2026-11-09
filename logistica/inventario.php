@@ -40,7 +40,7 @@ $fimTrimestreAtual = $inicioTrimestreAtual->modify('+3 months -1 day');
 $inicioUltimoTrimestre = $inicioTrimestreAtual->modify('-3 months');
 $fimUltimoTrimestre = $inicioTrimestreAtual->modify('-1 day');
 
-$where = [];
+$where = ["p.tipo_produto <> 'kit'"];
 $params = [];
 
 if ($busca !== '') {
@@ -283,13 +283,13 @@ include '../includes/header.php';
                             <?php endif; ?>
 
                             <?php foreach ($produtos as $produto): ?>
-                                <?php $sistema = (int) ($produto[$colunaSistema] ?? 0); ?>
+                                <?php $sistema = (float) ($produto[$colunaSistema] ?? 0); ?>
                                 <tr class="inventory-item-row">
                                     <td class="fw-semibold inventory-id-cell" data-label="ID">#<?= (int) $produto['id'] ?></td>
                                     <td class="inventory-product-cell" data-label="Produto">
                                         <div class="fw-semibold"><?= htmlspecialchars((string) $produto['nome'], ENT_QUOTES, 'UTF-8') ?></div>
                                         <small class="text-muted">
-                                            Total: <?= (int) ($produto['estoque_total'] ?? 0) ?> |
+                                            Total: <?= (float) ($produto['estoque_total'] ?? 0) ?> |
                                             Minimo: <?= (int) ($produto['estoque_minimo'] ?? 0) ?> |
                                             Ponto compra: <?= (int) ($produto['ponto_compra'] ?? 0) ?>
                                         </small>
@@ -301,7 +301,7 @@ include '../includes/header.php';
                                     <td class="text-center inventory-meta-cell inventory-physical-cell" data-label="Fisico">
                                         <input
                                             type="number"
-                                            step="1"
+                                            step="0.001" min="0"
                                             class="form-control text-center inventory-physical-input"
                                             name="itens[<?= (int) $produto['id'] ?>]"
                                             value="<?= $sistema ?>"

@@ -81,7 +81,7 @@ include '../includes/header.php';
 
                     <div class="mb-3">
                         <label class="form-label" for="produto-form-custo">Custo</label>
-                        <input type="number" step="0.01" class="form-control" id="produto-form-custo" name="custo" value="<?= htmlspecialchars((string) ($produto['custo'] ?? '')) ?>">
+                        <input type="number" step="0.0001" min="0" class="form-control" id="produto-form-custo" name="custo" value="<?= htmlspecialchars((string) ($produto['custo'] ?? '')) ?>">
                     </div>
                 </div>
 
@@ -90,13 +90,13 @@ include '../includes/header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="form-label" for="produto-form-qtd-loja">Quantidade na Loja</label>
-                                <input type="number" class="form-control" id="produto-form-qtd-loja" name="qtdLoja" value="<?= htmlspecialchars((string) ($produto['qtdLoja'] ?? '')) ?>">
+                                <input type="number" min="0" step="0.001" class="form-control" id="produto-form-qtd-loja" name="qtdLoja" value="<?= htmlspecialchars((string) ($produto['qtdLoja'] ?? '')) ?>">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label class="form-label" for="produto-form-qtd-estoque">Quantidade em Estoque</label>
-                                <input type="number" class="form-control" id="produto-form-qtd-estoque" name="qtdEstoque" value="<?= htmlspecialchars((string) ($produto['qtdEstoque'] ?? '')) ?>">
+                                <input type="number" min="0" step="0.001" class="form-control" id="produto-form-qtd-estoque" name="qtdEstoque" value="<?= htmlspecialchars((string) ($produto['qtdEstoque'] ?? '')) ?>">
                             </div>
                         </div>
                     </div>
@@ -148,6 +148,8 @@ include '../includes/header.php';
                 <label class="form-label" for="produto-form-observacoes">Observa&ccedil;&otilde;es</label>
                 <textarea class="form-control" id="produto-form-observacoes" name="observacoes" rows="3"><?= htmlspecialchars((string) ($produto['observacoes'] ?? '')) ?></textarea>
             </div>
+
+            <?php include __DIR__ . '/_composicao.php'; ?>
 
             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                 <a href="<?php echo app_url('produtos/listar.php'); ?>" class="btn btn-secondary me-md-2">

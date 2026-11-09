@@ -78,9 +78,9 @@ include '../includes/header.php';
                     <tbody>
                         <?php foreach ($produtos as $produto): ?>
                             <?php
-                            $qtdLoja = (int) ($produto['qtdLoja'] ?? 0);
-                            $qtdEstoque = (int) ($produto['qtdEstoque'] ?? 0);
-                            $estoqueTotal = (int) ($produto['estoque_total'] ?? 0);
+                            $qtdLoja = (float) ($produto['qtdLoja'] ?? 0);
+                            $qtdEstoque = (float) ($produto['qtdEstoque'] ?? 0);
+                            $estoqueTotal = (float) ($produto['estoque_total'] ?? 0);
                             $controleEstoque = (int) ($produto['controle_estoque'] ?? 0) === 1;
                             $estoqueMinimo = isset($produto['estoque_minimo']) ? (int) $produto['estoque_minimo'] : null;
                             $detalhesEstoque = [];
@@ -95,7 +95,7 @@ include '../includes/header.php';
                             }
 
                             if (empty($detalhesEstoque)) {
-                                $detalhesEstoque[] = 'Sem estoque';
+                                $detalhesEstoque[] = $produto['tipo_produto'] === 'kit' ? 'Kit: estoque nos componentes' : 'Sem estoque';
                             }
 
                             $tooltipEstoque = implode(' | ', $detalhesEstoque);
@@ -109,7 +109,7 @@ include '../includes/header.php';
                             }
                             ?>
                             <tr class="<?= $rowClass ?>">
-                                <td><?= htmlspecialchars($produto['nome']) ?></td>
+                                <td><?= htmlspecialchars($produto['nome']) ?> <span class="badge bg-secondary"><?= ['simples' => 'Simples', 'kit' => 'Kit', 'composto' => 'Composto'][$produto['tipo_produto']] ?? 'Simples' ?></span></td>
                                 <td>R$ <?= number_format($produto['preco1'], 2, ',', '.') ?></td>
                                 <td>
                                     <?= $produto['preco2'] ? 'R$ ' . number_format($produto['preco2'], 2, ',', '.') : '-' ?>

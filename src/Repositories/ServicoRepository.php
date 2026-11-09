@@ -266,6 +266,7 @@ class ServicoRepository
                 vencimento,
                 tipo_pagamento,
                 valor_parcela,
+                valor_cliente,
                 qtd_parcelas,
                 total_parcelas
             FROM servicos_parcelas

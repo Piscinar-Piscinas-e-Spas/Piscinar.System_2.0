@@ -45,6 +45,7 @@ include '../includes/header.php';
                             <th>Qtd loja</th>
                             <th>Qtd estoque auxiliar</th>
                             <th>Custo unitario</th>
+                            <th>Desconto (R$)</th>
                             <th>Subtotal</th>
                         </tr>
                     </thead>
@@ -56,6 +57,7 @@ include '../includes/header.php';
                                 <td><?= htmlspecialchars((string) ($item['quantidade_loja'] ?? 0), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td><?= htmlspecialchars((string) ($item['quantidade_estoque_auxiliar'] ?? 0), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>R$ <?= number_format((float) ($item['custo_unitario'] ?? 0), 2, ',', '.') ?></td>
+                                <td>R$ <?= number_format((float) ($item['desconto_valor'] ?? 0), 2, ',', '.') ?></td>
                                 <td>R$ <?= number_format((float) ($item['subtotal_item'] ?? 0), 2, ',', '.') ?></td>
                             </tr>
                         <?php endforeach; ?>
@@ -89,4 +91,5 @@ include '../includes/header.php';
     </div>
 </div>
 
+<?php $movimentoTipo = 'compra_entrada'; $movimentoDocumentoId = $compraId; include '../includes/produto_movimentos.php'; ?>
 <?php include '../includes/footer.php'; ?>

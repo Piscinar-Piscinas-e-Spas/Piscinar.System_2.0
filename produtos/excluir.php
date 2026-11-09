@@ -14,6 +14,8 @@ $controller = new \App\Controllers\ProdutoController($pdo);
 
 try {
     $status = $controller->delete($id);
+} catch (\App\Services\DocumentStockException $e) {
+    $status = 'em_uso';
 } catch (\Throwable $e) {
     $status = 'erro_exclusao';
 }

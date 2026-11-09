@@ -28,6 +28,7 @@ if (!$servico) {
 
 $itens = $detalhes['itens'];
 $parcelas = $detalhes['parcelas'];
+$resumoPagamento = \App\Services\ParcelasMaquininha::resumo($parcelas);
 
 include '../includes/header.php';
 ?>
@@ -85,7 +86,7 @@ include '../includes/header.php';
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-striped table-hover align-middle mb-0">
-                    <thead class="table-dark"><tr><th>#</th><th>Vencimento</th><th>Tipo</th><th>Valor</th></tr></thead>
+                    <thead class="table-dark"><tr><th>#</th><th>Vencimento</th><th>Tipo</th><th><?= $resumoPagamento['tem_juros'] ? 'Valor cliente' : 'Valor' ?></th></tr></thead>
                     <tbody>
                         <?php if (!$parcelas): ?><tr><td colspan="4" class="text-center text-muted">Sem parcelas cadastradas.</td></tr><?php endif; ?>
                         <?php foreach ($parcelas as $parcela): ?>
@@ -93,14 +94,27 @@ include '../includes/header.php';
                                 <td><?= (int) $parcela['numero_parcela'] ?>/<?= (int) $parcela['qtd_parcelas'] ?></td>
                                 <td><?= htmlspecialchars((string) $parcela['vencimento']) ?></td>
                                 <td><?= htmlspecialchars((string) $parcela['tipo_pagamento']) ?></td>
-                                <td>R$ <?= number_format((float) $parcela['valor_parcela'], 2, ',', '.') ?></td>
+                                <td>
+                                    R$ <?= number_format((float) ($parcela['valor_cliente'] ?? $parcela['valor_parcela'] ?? 0), 2, ',', '.') ?>
+                                    <?php if (isset($parcela['valor_cliente'])): ?>
+                                        <small class="d-block text-muted">Base: R$ <?= number_format((float) $parcela['valor_parcela'], 2, ',', '.') ?></small>
+                                    <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
+            <?php if ($resumoPagamento['tem_juros']): ?>
+                <div class="small bg-light p-3">
+                    <div>Valor da venda/serviço: <strong>R$ <?= number_format($resumoPagamento['base'], 2, ',', '.') ?></strong></div>
+                    <div>Juros da maquininha: <strong>R$ <?= number_format($resumoPagamento['juros'], 2, ',', '.') ?></strong></div>
+                    <div>Total pago pelo cliente: <strong>R$ <?= number_format($resumoPagamento['cliente'], 2, ',', '.') ?></strong></div>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </div>
 
+<?php $movimentoTipo = 'servico'; $movimentoDocumentoId = $servicoId; include '../includes/produto_movimentos.php'; ?>
 <?php include '../includes/footer.php'; ?>

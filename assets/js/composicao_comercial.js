@@ -52,6 +52,8 @@
             itens_produto: [],
             itens_microservico: [],
             parcelas: [],
+            jurosMaquininha: false,
+            totalBaseJuros: 0,
             baseDate: config.hoje,
             totais: {
                 subtotal_produtos: 0,
@@ -125,11 +127,86 @@
             subtotalProdutos: document.querySelector(config.seletores.subtotalProdutos),
             totalDescontos: document.querySelector(config.seletores.totalDescontos),
             totalFrete: document.querySelector(config.seletores.totalFrete),
-            totalGeral: document.querySelector(config.seletores.totalGeral)
+            totalGeral: document.querySelector(config.seletores.totalGeral),
+            jurosMaquininha: document.querySelector('#jurosMaquininha'),
+            resumoPagamento: document.querySelector('#resumoPagamento'),
+            erroPagamento: document.querySelector('#erroPagamento')
         };
 
         const hoje = config.hoje;
         const tiposPagamento = Array.isArray(config.tiposPagamento) ? config.tiposPagamento : ['PIX'];
+        const tiposCredito = ['Crédito PagSeguro', 'Crédito Stone', 'Crédito Infinite'];
+        const ehCredito = (parcela) => tiposCredito.includes(parcela.tipoPagamento);
+        const centavos = (valor) => Math.round(Number(valor) * 100);
+
+        function valorClienteInput(valor) {
+            const texto = String(valor ?? '').trim();
+            const valido = texto.includes(',')
+                ? /^(?:\d+|\d{1,3}(?:\.\d{3})+),\d{1,2}$/.test(texto)
+                : /^\d+(?:\.\d{1,2})?$/.test(texto);
+            const numero = valido ? valorNum(texto) : NaN;
+            return numero >= 0 && numero <= 9999999999.99 ? numero : NaN;
+        }
+
+        function validarParcelas() {
+            const total = centavos(totalVenda());
+            const soma = state.parcelas.reduce((acc, p) => acc + centavos(p.valor), 0);
+            if (!state.parcelas.length || state.parcelas.some(p => !Number.isFinite(p.valor) || p.valor < 0)) {
+                return 'Informe valores válidos para as parcelas.';
+            }
+            if (state.jurosMaquininha && total !== state.totalBaseJuros) {
+                return 'O total foi alterado. Desmarque Juros da maquininha e refaça a divisão dos pagamentos antes de informar os juros novamente.';
+            }
+            if (Math.abs(soma - total) > 5) return 'A soma original das parcelas deve ser igual ao total da venda/serviço.';
+            for (const [index, parcela] of state.parcelas.entries()) {
+                if (parcela.valor_cliente == null) continue;
+                if (!ehCredito(parcela) || !Number.isFinite(parcela.valor_cliente) || parcela.valor_cliente > 9999999999.99) {
+                    return `Informe um valor com juros válido para a parcela ${index + 1}.`;
+                }
+                if (centavos(parcela.valor_cliente) < centavos(parcela.valor)) {
+                    return `O valor cobrado do cliente não pode ser menor que a base da parcela ${index + 1}.`;
+                }
+            }
+            return '';
+        }
+
+        function renderResumoPagamento() {
+            const base = state.parcelas.reduce((acc, p) => acc + centavos(p.valor), 0);
+            const cliente = state.parcelas.reduce((acc, p) => acc + centavos(p.valor_cliente ?? p.valor), 0);
+            if (dom.resumoPagamento) {
+                dom.resumoPagamento.hidden = !state.jurosMaquininha;
+                dom.resumoPagamento.innerHTML = `<div>Valor da venda/serviço: <strong>${moeda(totalVenda())}</strong></div>
+                    <div>Juros da maquininha: <strong>${Number.isFinite(cliente) ? moeda((cliente - base) / 100) : '—'}</strong></div>
+                    <div>Total pago pelo cliente: <strong>${Number.isFinite(cliente) ? moeda(cliente / 100) : '—'}</strong></div>`;
+            }
+            if (dom.erroPagamento) {
+                const erro = state.jurosMaquininha ? validarParcelas() : '';
+                dom.erroPagamento.textContent = erro;
+                dom.erroPagamento.hidden = !erro;
+            }
+        }
+
+        function alterarModoJuros(ativar) {
+            if (ativar) {
+                const erro = validarParcelas();
+                if (erro || !state.parcelas.some(ehCredito)) {
+                    global.alert(erro || 'Selecione o cartão de crédito nas parcelas antes de informar os juros.');
+                    dom.jurosMaquininha.checked = false;
+                    return;
+                }
+                state.totalBaseJuros = centavos(totalVenda());
+                state.parcelas.forEach(p => { p.valor_cliente = ehCredito(p) ? p.valor : null; });
+            } else {
+                const temValores = state.parcelas.some(p => p.valor_cliente != null && p.valor_cliente !== p.valor);
+                if (temValores && !global.confirm('Descartar os valores com juros e voltar à divisão original dos pagamentos?')) {
+                    dom.jurosMaquininha.checked = true;
+                    return;
+                }
+                state.parcelas.forEach(p => { p.valor_cliente = null; });
+            }
+            state.jurosMaquininha = ativar;
+            recalcularParcelas();
+        }
 
         function obterItens(tipo) {
             return tipo === 'microservico' ? state.itens_microservico : state.itens_produto;
@@ -273,7 +350,7 @@
             dom.parcelasBody.innerHTML = '';
             const condicao = dom.condicaoPagamento.value;
             const qtdTotal = state.parcelas.length;
-            const total = totalVenda();
+            const total = state.jurosMaquininha ? state.totalBaseJuros / 100 : totalVenda();
 
             state.parcelas.forEach((parcela, index) => {
                 const tr = document.createElement('tr');
@@ -282,13 +359,16 @@
                     .map(tipo => `<option value="${tipo}" ${parcela.tipoPagamento === tipo ? 'selected' : ''}>${tipo}</option>`)
                     .join('');
                 const percentual = percentualParcela(parcela, total);
+                const valorExibido = state.jurosMaquininha ? (parcela.valor_cliente ?? parcela.valor) : parcela.valor;
+                const bloqueado = state.jurosMaquininha && !ehCredito(parcela);
 
                 tr.innerHTML = `
                     <td>${index + 1}</td>
-                    <td><input type="date" class="form-control form-control-sm parcela-venc" data-index="${index}" value="${parcela.vencimento}" ${condicao === 'vista' ? 'readonly' : ''} aria-label="Vencimento da parcela ${index + 1}"></td>
-                    <td><input type="text" inputmode="decimal" class="form-control form-control-sm parcela-valor" data-money-input data-index="${index}" value="${decimalInput(parcela.valor)}" aria-label="Valor da parcela ${index + 1}"></td>
-                    <td><input type="text" inputmode="decimal" class="form-control form-control-sm parcela-percentual" data-index="${index}" value="${formatarPercentual(percentual)}" ${condicao === 'vista' ? 'readonly' : ''} style="width: 4.4em; min-width: 4.4em; font-size: 0.78rem;" aria-label="Percentual da parcela ${index + 1}"></td>
-                    <td><select class="form-select form-select-sm parcela-tipo" data-index="${index}" aria-label="Tipo de pagamento da parcela ${index + 1}">${tipoOptions}</select></td>
+                    <td><input type="date" class="form-control form-control-sm parcela-venc" data-index="${index}" value="${parcela.vencimento}" ${condicao === 'vista' && !state.jurosMaquininha ? 'readonly' : ''} aria-label="Vencimento da parcela ${index + 1}"></td>
+                    <td><input type="text" inputmode="decimal" class="form-control form-control-sm parcela-valor" data-money-input data-index="${index}" value="${Number.isFinite(valorExibido) ? decimalInput(valorExibido) : ''}" ${bloqueado ? 'readonly' : ''} aria-label="${state.jurosMaquininha ? 'Valor cobrado do cliente na' : 'Valor da'} parcela ${index + 1}">
+                        ${state.jurosMaquininha && ehCredito(parcela) ? `<small class="d-block text-muted">Base: ${moeda(parcela.valor)}</small><button type="button" class="btn btn-link btn-sm p-0 parcela-repetir" data-index="${index}" style="font-size: .75rem">Aplicar às próximas deste cartão</button>` : ''}</td>
+                    <td><input type="text" inputmode="decimal" class="form-control form-control-sm parcela-percentual" data-index="${index}" value="${formatarPercentual(percentual)}" ${condicao === 'vista' || state.jurosMaquininha ? 'readonly' : ''} style="width: 4.4em; min-width: 4.4em; font-size: 0.78rem;" aria-label="Percentual da parcela ${index + 1}"></td>
+                    <td><select class="form-select form-select-sm parcela-tipo" data-index="${index}" ${state.jurosMaquininha ? 'disabled' : ''} aria-label="Tipo de pagamento da parcela ${index + 1}">${tipoOptions}</select></td>
                     <td>${index + 1}</td>
                     <td>${qtdTotal}</td>
                 `;
@@ -298,7 +378,13 @@
 
             if (dom.qtdParcelas) {
                 dom.qtdParcelas.value = qtdTotal;
+                dom.qtdParcelas.disabled = state.jurosMaquininha;
             }
+            dom.condicaoPagamento.disabled = state.jurosMaquininha;
+            if (dom.jurosMaquininha) dom.jurosMaquininha.checked = state.jurosMaquininha;
+            const tituloValor = dom.parcelasBody.closest('table')?.querySelector('thead th:nth-child(3)');
+            if (tituloValor) tituloValor.textContent = state.jurosMaquininha ? 'Valor cliente' : 'Valor';
+            renderResumoPagamento();
             bindCamposMonetarios(dom.parcelasBody);
         }
 
@@ -327,7 +413,7 @@
                 };
             });
 
-            if (dom.condicaoPagamento.value === 'vista' && state.parcelas[0]) {
+            if (dom.condicaoPagamento.value === 'vista' && !state.jurosMaquininha && state.parcelas[0]) {
                 state.parcelas[0].vencimento = getBaseDate();
             }
 
@@ -335,6 +421,10 @@
         }
 
         function recalcularParcelas() {
+            if (state.jurosMaquininha) {
+                renderParcelas();
+                return;
+            }
             if (!state.parcelas.length) montarParcelas(1);
 
             const total = totalVenda();
@@ -509,6 +599,22 @@
         }
 
         function bindEvents() {
+            if (dom.jurosMaquininha) {
+                dom.jurosMaquininha.addEventListener('change', event => alterarModoJuros(event.target.checked));
+            }
+            dom.parcelasBody.addEventListener('click', (event) => {
+                const botao = event.target.closest('.parcela-repetir');
+                if (!botao || !state.jurosMaquininha) return;
+                const idx = Number(botao.dataset.index);
+                const origem = state.parcelas[idx];
+                const destinos = state.parcelas.filter((p, i) => i > idx && p.tipoPagamento === origem.tipoPagamento);
+                if (!Number.isFinite(origem.valor_cliente) || [origem, ...destinos].some(p => centavos(origem.valor_cliente) < centavos(p.valor))) {
+                    global.alert('Informe um valor válido, igual ou superior à base de todas as parcelas deste cartão.');
+                    return;
+                }
+                destinos.forEach(p => { p.valor_cliente = origem.valor_cliente; });
+                renderParcelas();
+            });
             if (dom.itensBody) {
                 dom.itensBody.addEventListener('input', (event) => {
                     if (!atualizarItemPorCampo(event.target)) return;
@@ -572,6 +678,7 @@
             });
 
             dom.condicaoPagamento.addEventListener('change', (event) => {
+                if (state.jurosMaquininha) return;
                 const isVista = event.target.value === 'vista';
                 if (isVista) {
                     dom.qtdParcelas.value = 1;
@@ -586,6 +693,7 @@
             });
 
             dom.qtdParcelas.addEventListener('input', (event) => {
+                if (state.jurosMaquininha) return;
                 if (dom.condicaoPagamento.value === 'vista') return;
                 montarParcelas(Math.max(1, Math.min(24, parseInt(event.target.value, 10) || 1)));
             });
@@ -593,6 +701,13 @@
             dom.parcelasBody.addEventListener('input', (event) => {
                 const idx = Number(event.target.dataset.index);
                 if (!Number.isInteger(idx) || !state.parcelas[idx]) return;
+                if (state.jurosMaquininha && !event.target.classList.contains('parcela-venc')) {
+                    if (event.target.classList.contains('parcela-valor') && ehCredito(state.parcelas[idx])) {
+                        state.parcelas[idx].valor_cliente = valorClienteInput(event.target.value);
+                        renderResumoPagamento();
+                    }
+                    return;
+                }
                 if (event.target.classList.contains('parcela-venc')) {
                     state.parcelas[idx].vencimento = event.target.value || getBaseDate();
                 }
@@ -616,6 +731,13 @@
             dom.parcelasBody.addEventListener('change', (event) => {
                 const idx = Number(event.target.dataset.index);
                 if (!Number.isInteger(idx) || !state.parcelas[idx]) return;
+                if (state.jurosMaquininha && !event.target.classList.contains('parcela-venc')) {
+                    if (event.target.classList.contains('parcela-valor') && ehCredito(state.parcelas[idx])) {
+                        state.parcelas[idx].valor_cliente = valorClienteInput(event.target.value);
+                        renderResumoPagamento();
+                    }
+                    return;
+                }
 
                 if (event.target.classList.contains('parcela-venc')) {
                     state.parcelas[idx].vencimento = event.target.value || getBaseDate();
@@ -656,6 +778,7 @@
             });
 
             dom.parcelasBody.addEventListener('contextmenu', (event) => {
+                if (state.jurosMaquininha) return;
                 if (dom.condicaoPagamento.value !== 'parcelado') return;
                 event.preventDefault();
                 state.parcelas.push(criarParcela(criarDataParcelamento(getBaseDate(), state.parcelas.length), 0, 'PIX', false, false));
@@ -663,6 +786,7 @@
             });
 
             dom.parcelasBody.addEventListener('dblclick', (event) => {
+                if (state.jurosMaquininha) return;
                 if (dom.condicaoPagamento.value !== 'parcelado') return;
                 const row = event.target.closest('tr');
                 if (!row || state.parcelas.length <= 1) return;
@@ -671,6 +795,7 @@
             });
 
             dom.parcelasBody.addEventListener('focusin', (event) => {
+                if (event.target.readOnly) return;
                 if (event.target.classList.contains('parcela-percentual')) {
                     event.target.value = decimalInput(event.target.value);
                     event.target.select();
@@ -721,6 +846,8 @@
             state.parcelas = Array.isArray(parcelas)
                 ? parcelas.map((p) => ({ manualVencimento: true, ...p }))
                 : [];
+            state.jurosMaquininha = state.parcelas.some(p => p.valor_cliente != null);
+            state.totalBaseJuros = centavos(totalVenda());
             recalcularParcelas();
         }
 
@@ -736,6 +863,8 @@
         }
 
         function reset() {
+            state.jurosMaquininha = false;
+            state.totalBaseJuros = 0;
             state.itens_produto = [];
             state.itens_microservico = [];
             state.baseDate = hoje;
@@ -766,6 +895,7 @@
             addItem,
             setItens,
             getState,
+            validarParcelas,
             getResumo: obterResumo,
             totalVenda,
             setParcelas,

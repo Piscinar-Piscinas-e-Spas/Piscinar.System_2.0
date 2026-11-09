@@ -123,6 +123,7 @@ CREATE TABLE IF NOT EXISTS compra_entrada_itens (
   quantidade_loja DECIMAL(12,3) NOT NULL DEFAULT 0,
   quantidade_estoque_auxiliar DECIMAL(12,3) NOT NULL DEFAULT 0,
   custo_unitario DECIMAL(12,4) NOT NULL DEFAULT 0,
+  desconto_valor DECIMAL(12,2) NOT NULL DEFAULT 0,
   subtotal_item DECIMAL(12,2) NOT NULL DEFAULT 0,
   created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_compra_item_compra (id_compra_entrada),
@@ -131,6 +132,9 @@ CREATE TABLE IF NOT EXISTS compra_entrada_itens (
     FOREIGN KEY (id_compra_entrada) REFERENCES compra_entradas(id_compra_entrada)
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE compra_entrada_itens
+  ADD COLUMN IF NOT EXISTS desconto_valor DECIMAL(12,2) NOT NULL DEFAULT 0 AFTER custo_unitario;
 
 CREATE TABLE IF NOT EXISTS compra_parcelas (
   id_compra_parcela INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -353,3 +357,9 @@ ALTER TABLE venda_itens
 
 ALTER TABLE venda_parcelas
   ADD COLUMN IF NOT EXISTS data_pagamento DATE NULL AFTER total_parcelas;
+
+-- Juros da operadora: valor_cliente e informativo; valor_parcela permanece receita.
+ALTER TABLE venda_parcelas
+  ADD COLUMN IF NOT EXISTS valor_cliente DECIMAL(12,2) NULL AFTER valor_parcela;
+ALTER TABLE servicos_parcelas
+  ADD COLUMN IF NOT EXISTS valor_cliente DECIMAL(12,2) NULL AFTER valor_parcela;

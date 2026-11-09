@@ -24,6 +24,7 @@ $documentStockService = new DocumentStockService($pdo);
 
 try {
     $pdo->beginTransaction();
+    (new \App\Services\ProdutoComposicaoService($pdo))->lock();
 
     $stmtVendaAtual = $pdo->prepare(
         'SELECT COALESCE(estoque_processado, 0) AS estoque_processado

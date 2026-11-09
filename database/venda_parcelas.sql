@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS venda_parcelas (
     numero_parcela INT UNSIGNED NOT NULL,
     vencimento DATE NOT NULL,
     valor_parcela DECIMAL(12,2) NOT NULL,
+    valor_cliente DECIMAL(12,2) NULL,
     tipo_pagamento VARCHAR(60) NOT NULL,
     qtd_parcelas INT UNSIGNED NOT NULL DEFAULT 1,
     total_parcelas DECIMAL(12,2) NOT NULL,

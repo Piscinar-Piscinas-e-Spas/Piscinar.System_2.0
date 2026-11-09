@@ -157,6 +157,12 @@ class VendaService
             ];
         }
 
+        try {
+            $parcelas = ParcelasMaquininha::normalizar($parcelas, $totalCalculado);
+        } catch (\InvalidArgumentException $e) {
+            return $this->error(422, $e->getMessage());
+        }
+
         $parcelasNormalizadas = [];
         $somaParcelas = 0.0;
 
@@ -375,6 +381,7 @@ class VendaService
             'numero_parcela' => $numeroParcela,
             'vencimento' => $vencimento,
             'valor' => $valorParcela,
+            'valor_cliente' => $parcela['valor_cliente'] ?? null,
             'tipo_pagamento' => $tipoPagamento,
             'qtd_parcelas' => $qtdParcelas,
             'total_parcelas' => $totalParcelasInformado,

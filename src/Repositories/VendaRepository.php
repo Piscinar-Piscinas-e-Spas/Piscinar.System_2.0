@@ -30,6 +30,7 @@ class VendaRepository
             if ($startedTransaction) {
                 $this->pdo->beginTransaction();
             }
+            (new \App\Services\ProdutoComposicaoService($this->pdo))->lock();
 
             $insertVenda = $this->pdo->prepare('INSERT INTO vendas (
                     id_cliente,
@@ -119,6 +120,7 @@ class VendaRepository
                     numero_parcela,
                     vencimento,
                     valor_parcela,
+                    valor_cliente,
                     tipo_pagamento,
                     qtd_parcelas,
                     total_parcelas,
@@ -129,6 +131,7 @@ class VendaRepository
                     :numero_parcela,
                     :vencimento,
                     :valor_parcela,
+                    :valor_cliente,
                     :tipo_pagamento,
                     :qtd_parcelas,
                     :total_parcelas,
@@ -142,6 +145,7 @@ class VendaRepository
                     ':numero_parcela' => $parcela['numero_parcela'],
                     ':vencimento' => $parcela['vencimento'],
                     ':valor_parcela' => $parcela['valor'],
+                    ':valor_cliente' => $parcela['valor_cliente'] ?? null,
                     ':tipo_pagamento' => $parcela['tipo_pagamento'],
                     ':qtd_parcelas' => $parcela['qtd_parcelas'],
                     ':total_parcelas' => $parcela['total_parcelas'],
@@ -194,6 +198,7 @@ class VendaRepository
             if ($startedTransaction) {
                 $this->pdo->beginTransaction();
             }
+            (new \App\Services\ProdutoComposicaoService($this->pdo))->lock();
 
             $stmtVendaAtual = $this->pdo->prepare(
                 'SELECT id_venda
@@ -300,6 +305,7 @@ class VendaRepository
                     numero_parcela,
                     vencimento,
                     valor_parcela,
+                    valor_cliente,
                     tipo_pagamento,
                     qtd_parcelas,
                     total_parcelas,
@@ -310,6 +316,7 @@ class VendaRepository
                     :numero_parcela,
                     :vencimento,
                     :valor_parcela,
+                    :valor_cliente,
                     :tipo_pagamento,
                     :qtd_parcelas,
                     :total_parcelas,
@@ -323,6 +330,7 @@ class VendaRepository
                     ':numero_parcela' => $parcela['numero_parcela'],
                     ':vencimento' => $parcela['vencimento'],
                     ':valor_parcela' => $parcela['valor'],
+                    ':valor_cliente' => $parcela['valor_cliente'] ?? null,
                     ':tipo_pagamento' => $parcela['tipo_pagamento'],
                     ':qtd_parcelas' => $parcela['qtd_parcelas'],
                     ':total_parcelas' => $parcela['total_parcelas'],
@@ -452,6 +460,7 @@ class VendaRepository
                 numero_parcela,
                 vencimento,
                 valor_parcela,
+                valor_cliente,
                 tipo_pagamento,
                 qtd_parcelas,
                 total_parcelas

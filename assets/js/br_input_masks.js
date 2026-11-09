@@ -165,12 +165,8 @@
             return true;
         }
 
-        var haystack = [
-            input.id,
-            input.name,
-            input.placeholder,
-            input.getAttribute('aria-label')
-        ].join(' ').toLowerCase();
+        // Textos de ajuda podem mencionar telefone em campos de busca livre.
+        var haystack = [input.id, input.name].join(' ').toLowerCase();
 
         return /(telefone|phone|fone|celular)/.test(haystack);
     }

@@ -25,6 +25,7 @@ class CompraEntradaRepository
             if ($startedTransaction) {
                 $this->pdo->beginTransaction();
             }
+            (new \App\Services\ProdutoComposicaoService($this->pdo))->lock();
 
             $stmtCabecalho = $this->pdo->prepare(
                 'INSERT INTO compra_entradas (
@@ -74,6 +75,7 @@ class CompraEntradaRepository
                     quantidade_loja,
                     quantidade_estoque_auxiliar,
                     custo_unitario,
+                    desconto_valor,
                     subtotal_item,
                     created_at
                 ) VALUES (
@@ -84,6 +86,7 @@ class CompraEntradaRepository
                     :quantidade_loja,
                     :quantidade_estoque_auxiliar,
                     :custo_unitario,
+                    :desconto_valor,
                     :subtotal_item,
                     NOW()
                 )'
@@ -111,57 +114,7 @@ class CompraEntradaRepository
                 )'
             );
 
-            $stmtProduto = $this->pdo->prepare(
-                'SELECT
-                    id,
-                    nome,
-                    COALESCE(qtdLoja, 0) AS qtdLoja,
-                    COALESCE(qtdEstoque, 0) AS qtdEstoque,
-                    COALESCE(custo, 0) AS custo
-                FROM produtos
-                WHERE id = :id
-                LIMIT 1
-                FOR UPDATE'
-            );
-
-            $stmtAtualizaProduto = $this->pdo->prepare(
-                'UPDATE produtos
-                SET
-                    qtdLoja = :qtdLoja,
-                    qtdEstoque = :qtdEstoque,
-                    custo = :custo
-                WHERE id = :id'
-            );
-
-            $stmtMov = $this->pdo->prepare(
-                'INSERT INTO estoque_movimentacoes (
-                    id_produto,
-                    tipo_origem,
-                    id_origem,
-                    id_origem_item,
-                    destino_estoque,
-                    quantidade,
-                    custo_unitario,
-                    saldo_anterior,
-                    saldo_posterior,
-                    observacao,
-                    id_usuario,
-                    created_at
-                ) VALUES (
-                    :id_produto,
-                    :tipo_origem,
-                    :id_origem,
-                    :id_origem_item,
-                    :destino_estoque,
-                    :quantidade,
-                    :custo_unitario,
-                    :saldo_anterior,
-                    :saldo_posterior,
-                    :observacao,
-                    :id_usuario,
-                    NOW()
-                )'
-            );
+            $stock = new \App\Services\ProdutoEstoqueService($this->pdo);
 
             $itensPersistidos = [];
 
@@ -171,68 +124,7 @@ class CompraEntradaRepository
                 $stmtItem->execute($itemInsert);
                 $compraItemId = (int) $this->pdo->lastInsertId();
 
-                $stmtProduto->execute([':id' => $item['id_produto']]);
-                $produtoAtual = $stmtProduto->fetch(PDO::FETCH_ASSOC);
-
-                if (!$produtoAtual) {
-                    throw new \RuntimeException('Produto nao encontrado para a entrada.');
-                }
-
-                $saldoLojaAnterior = (float) $produtoAtual['qtdLoja'];
-                $saldoEstoqueAnterior = (float) $produtoAtual['qtdEstoque'];
-                $saldoTotalAnterior = $saldoLojaAnterior + $saldoEstoqueAnterior;
-                $custoAtual = (float) $produtoAtual['custo'];
-                $quantidadeEntrada = (float) $item['quantidade_total'];
-                $novoSaldoLoja = $saldoLojaAnterior + (float) $item['quantidade_loja'];
-                $novoSaldoEstoque = $saldoEstoqueAnterior + (float) $item['quantidade_estoque_auxiliar'];
-                $novoSaldoTotal = $saldoTotalAnterior + $quantidadeEntrada;
-
-                $novoCusto = $quantidadeEntrada > 0
-                    ? round(
-                        (($saldoTotalAnterior * $custoAtual) + ($quantidadeEntrada * (float) $item['custo_unitario']))
-                        / max($novoSaldoTotal, 1),
-                        4
-                    )
-                    : $custoAtual;
-
-                $stmtAtualizaProduto->execute([
-                    ':id' => $item['id_produto'],
-                    ':qtdLoja' => $novoSaldoLoja,
-                    ':qtdEstoque' => $novoSaldoEstoque,
-                    ':custo' => $novoCusto,
-                ]);
-
-                if ((float) $item['quantidade_loja'] > 0) {
-                    $stmtMov->execute([
-                        ':id_produto' => $item['id_produto'],
-                        ':tipo_origem' => 'compra_entrada',
-                        ':id_origem' => $compraId,
-                        ':id_origem_item' => $compraItemId,
-                        ':destino_estoque' => 'loja',
-                        ':quantidade' => $item['quantidade_loja'],
-                        ':custo_unitario' => $item['custo_unitario'],
-                        ':saldo_anterior' => $saldoLojaAnterior,
-                        ':saldo_posterior' => $novoSaldoLoja,
-                        ':observacao' => 'Entrada via nota ' . $cabecalho['numero_nota'],
-                        ':id_usuario' => $usuarioId,
-                    ]);
-                }
-
-                if ((float) $item['quantidade_estoque_auxiliar'] > 0) {
-                    $stmtMov->execute([
-                        ':id_produto' => $item['id_produto'],
-                        ':tipo_origem' => 'compra_entrada',
-                        ':id_origem' => $compraId,
-                        ':id_origem_item' => $compraItemId,
-                        ':destino_estoque' => 'estoque_auxiliar',
-                        ':quantidade' => $item['quantidade_estoque_auxiliar'],
-                        ':custo_unitario' => $item['custo_unitario'],
-                        ':saldo_anterior' => $saldoEstoqueAnterior,
-                        ':saldo_posterior' => $novoSaldoEstoque,
-                        ':observacao' => 'Entrada via nota ' . $cabecalho['numero_nota'],
-                        ':id_usuario' => $usuarioId,
-                    ]);
-                }
+                $stock->purchase($compraId, $compraItemId, $item, $usuarioId);
 
                 $itensPersistidos[] = $item + ['id_compra_entrada_item' => $compraItemId];
             }
@@ -306,12 +198,15 @@ class CompraEntradaRepository
             if ($startedTransaction) {
                 $this->pdo->beginTransaction();
             }
+            (new \App\Services\ProdutoComposicaoService($this->pdo))->lock();
 
             $snapshot = $this->findCompleteById($compraId);
             if (!$snapshot) {
                 throw new \RuntimeException('Compra nao encontrada para exclusao.');
             }
 
+            $stock = new \App\Services\ProdutoEstoqueService($this->pdo);
+            if (!$stock->revert('compra_entrada', $compraId, (int) (auth_user_id() ?? 0))) {
             $stmtProduto = $this->pdo->prepare(
                 'SELECT
                     id,
@@ -364,7 +259,8 @@ class CompraEntradaRepository
                 $novoSaldoLoja = round($saldoLojaAtual - $quantidadeLoja, 3);
                 $novoSaldoEstoque = round($saldoEstoqueAtual - $quantidadeEstoque, 3);
                 $novoSaldoTotal = $novoSaldoLoja + $novoSaldoEstoque;
-                $baseCustoReversa = ($saldoTotalAtual * $custoAtual) - ($quantidadeTotal * (float) ($item['custo_unitario'] ?? 0));
+                $valorEntrada = max(0, ($quantidadeTotal * (float) ($item['custo_unitario'] ?? 0)) - (float) ($item['desconto_valor'] ?? 0));
+                $baseCustoReversa = ($saldoTotalAtual * $custoAtual) - $valorEntrada;
                 $novoCusto = $novoSaldoTotal > 0 ? round(max($baseCustoReversa / $novoSaldoTotal, 0), 4) : 0.0;
 
                 $stmtAtualizaProduto->execute([
@@ -373,6 +269,8 @@ class CompraEntradaRepository
                     ':qtdEstoque' => $novoSaldoEstoque,
                     ':custo' => $novoCusto,
                 ]);
+            }
+
             }
 
             $stmtDeleteMov = $this->pdo->prepare(
@@ -441,6 +339,7 @@ class CompraEntradaRepository
                 cei.quantidade_loja,
                 cei.quantidade_estoque_auxiliar,
                 cei.custo_unitario,
+                cei.desconto_valor,
                 cei.subtotal_item
             FROM compra_entrada_itens cei
             LEFT JOIN produtos p ON p.id = cei.id_produto

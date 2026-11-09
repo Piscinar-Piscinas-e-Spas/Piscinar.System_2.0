@@ -37,6 +37,7 @@ if (!$vendaCompleta) {
 $venda = $vendaCompleta['venda'];
 $itens = $vendaCompleta['itens'];
 $parcelas = $vendaCompleta['parcelas'];
+$resumoPagamento = \App\Services\ParcelasMaquininha::resumo($parcelas);
 
 include '../includes/header.php';
 ?>
@@ -154,7 +155,7 @@ include '../includes/header.php';
                             <th>#</th>
                             <th>Vencimento</th>
                             <th>Tipo de Pagamento</th>
-                            <th>Valor Parcela</th>
+                            <th><?= $resumoPagamento['tem_juros'] ? 'Valor cliente' : 'Valor Parcela' ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -169,14 +170,27 @@ include '../includes/header.php';
                                 <td><?= (int) ($parcela['numero_parcela'] ?? 0) ?>/<?= (int) ($parcela['qtd_parcelas'] ?? 1) ?></td>
                                 <td><?= htmlspecialchars((string) ($parcela['vencimento'] ?? '-')) ?></td>
                                 <td><?= htmlspecialchars((string) ($parcela['tipo_pagamento'] ?? '-')) ?></td>
-                                <td>R$ <?= number_format((float) ($parcela['valor_parcela'] ?? 0), 2, ',', '.') ?></td>
+                                <td>
+                                    R$ <?= number_format((float) ($parcela['valor_cliente'] ?? $parcela['valor_parcela'] ?? 0), 2, ',', '.') ?>
+                                    <?php if (isset($parcela['valor_cliente'])): ?>
+                                        <small class="d-block text-muted">Base: R$ <?= number_format((float) $parcela['valor_parcela'], 2, ',', '.') ?></small>
+                                    <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
+            <?php if ($resumoPagamento['tem_juros']): ?>
+                <div class="small bg-light p-3">
+                    <div>Valor da venda/serviço: <strong>R$ <?= number_format($resumoPagamento['base'], 2, ',', '.') ?></strong></div>
+                    <div>Juros da maquininha: <strong>R$ <?= number_format($resumoPagamento['juros'], 2, ',', '.') ?></strong></div>
+                    <div>Total pago pelo cliente: <strong>R$ <?= number_format($resumoPagamento['cliente'], 2, ',', '.') ?></strong></div>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </div>
 
+<?php $movimentoTipo = 'venda'; $movimentoDocumentoId = $vendaId; include '../includes/produto_movimentos.php'; ?>
 <?php include '../includes/footer.php'; ?>

@@ -1,5 +1,62 @@
 # Piscinar.System_2.0
 
+## Kits e produtos compostos
+
+Na atualização de outra instalação, execute `database/produtos_composicao.sql`
+antes de disponibilizar o código. A migração mantém os produtos existentes como
+simples e preserva seus saldos; não cadastra composições automaticamente. Também
+ajusta a precisão dos saldos para 3 casas e dos custos para 4 casas decimais.
+As tabelas de estoque devem usar InnoDB.
+
+Em **Produtos → Cadastrar/Editar → Tipo e composição do produto**, escolha:
+
+- **Simples:** produto físico sem composição.
+- **Kit:** agrupamento com preço próprio e saldo sempre zero. Compras, vendas
+  e serviços movimentam os componentes, multiplicados pela quantidade do kit.
+- **Composto:** unidade física com saldo próprio. Comprar ou vender a unidade
+  não movimenta suas peças internas.
+
+Adicione produtos já cadastrados e informe a quantidade de cada componente.
+**Faz parte de** mostra os kits e compostos que utilizam aquela peça. Grupos e
+subgrupos continuam sendo classificações independentes. É possível declarar a
+composição de um produto simples já estocado sem alterar suas quantidades.
+Depois disso, alterações na composição de um composto exigem saldo zero.
+Converter um produto com saldo em kit é bloqueado.
+
+Para um produto composto, abra **Montar / Desmontar e consultar histórico**,
+escolha quantidade e local, gere a prévia e confirme. A desmontagem libera
+somente os componentes imediatos: desmontar um retorno pode liberar um acabamento
+inteiro; tampa e bolinha exigem a desmontagem posterior desse acabamento.
+Subkits são expandidos, pois não possuem saldo próprio. A montagem faz o inverso.
+O histórico permite estornar a operação se houver saldo suficiente.
+
+O custo líquido da linha de compra do kit é rateado automaticamente por
+`quantidade × custo de referência` dos componentes físicos. Esses custos devem
+ser positivos; a tela informa qual cadastro precisa ser preenchido. A montagem
+transfere o custo das peças para a unidade; a desmontagem distribui o custo da
+unidade proporcionalmente às peças. O tratamento dos encargos gerais da nota
+permanece o existente. O kit aparece uma única vez nos totais comerciais.
+
+As movimentações armazenam produtos, nomes, locais, quantidades e valores usados
+na operação. Estornos usam esse histórico, mesmo após uma alteração do kit.
+Documentos antigos continuam usando sua reversão original. Kits ficam fora do
+inventário físico e da transferência; transfira ou conte seus componentes.
+Confirmações de montagem são protegidas contra repetição e prévias desatualizadas.
+Cadastros abertos antes de uma alteração de estoque exigem reabertura para salvar.
+
+Validação local (os testes de banco usam apenas tabelas temporárias da conexão):
+
+```powershell
+C:\xampp\php\php.exe tests/produto_composicao_test.php
+C:\xampp\php\php.exe tests/kit_documentos_test.php
+C:\xampp\php\php.exe tests/compra_entrada_repository_test.php
+node tests/produto_composicao.browser.cjs
+```
+
+O teste de navegador usa um perfil temporário do Edge. É possível passar o
+caminho de outro Chromium como argumento. O bloqueio transacional da composição
+é compartilhado pelos escritores de estoque para impedir alterações conflitantes.
+
 ## Configuração de ambiente (`BASE_URL`)
 
 

@@ -35,6 +35,7 @@
     const condicaoPagamento = document.getElementById('condicaoPagamento');
     const qtdParcelas = document.getElementById('qtdParcelas');
     const itensTableBody = document.querySelector('#itensNotaTable tbody');
+    const itensTableHead = document.querySelector('#itensNotaTable thead');
     const parcelasTableBody = document.querySelector('#parcelasTable tbody');
     const btnAdicionarItem = document.getElementById('btnAdicionarItem');
     const btnGerarParcelas = document.getElementById('btnGerarParcelas');
@@ -48,8 +49,58 @@
     const state = {
         fornecedorId: 0,
         itens: [],
-        parcelas: []
+        parcelas: [],
+        sort: null
     };
+    let draggedItem = null;
+
+    function roundDecimal(value, decimals) {
+        return Math.round((value + Number.EPSILON * Math.max(1, Math.abs(value))) * (10 ** decimals)) / (10 ** decimals);
+    }
+
+    function updateItemSubtotal(item) {
+        item.subtotal_item = roundDecimal(roundDecimal(item.quantidade_total * item.custo_unitario, 2) - item.desconto_valor, 2);
+    }
+
+    function itemError(item) {
+        if (![item.quantidade_total, item.quantidade_loja, item.quantidade_estoque_auxiliar, item.custo_unitario, item.desconto_valor].every(Number.isFinite)) {
+            return 'Informe valores numéricos válidos.';
+        }
+        if (item.quantidade_total <= 0 || item.custo_unitario <= 0) {
+            return 'Quantidade total e custo unitário devem ser maiores que zero.';
+        }
+        if (item.quantidade_loja < 0 || item.quantidade_estoque_auxiliar < 0 || Math.abs(item.quantidade_loja + item.quantidade_estoque_auxiliar - item.quantidade_total) > 0.001) {
+            return 'Distribua a quantidade total entre Loja e Estoque Auxiliar, sem valores negativos.';
+        }
+        if (item.desconto_valor < 0 || item.desconto_valor > roundDecimal(item.quantidade_total * item.custo_unitario, 2)) {
+            return 'O desconto deve ficar entre zero e o valor total do item.';
+        }
+        return '';
+    }
+
+    function updateSortHeaders() {
+        itensTableHead.querySelectorAll('[data-sort]').forEach((header) => {
+            const active = state.sort && state.sort.field === header.dataset.sort;
+            header.setAttribute('aria-sort', active ? (state.sort.direction === 1 ? 'ascending' : 'descending') : 'none');
+            header.querySelector('[data-sort-icon]').textContent = active ? (state.sort.direction === 1 ? '↑' : '↓') : '↕';
+        });
+    }
+
+    function clearSort() {
+        state.sort = null;
+        updateSortHeaders();
+    }
+
+    function moveItem(from, to) {
+        if (from === to || from < 0 || to < 0 || from >= state.itens.length || to >= state.itens.length) {
+            return;
+        }
+        const [item] = state.itens.splice(from, 1);
+        state.itens.splice(to, 0, item);
+        clearSort();
+        renderItens();
+        itensTableBody.querySelectorAll('[data-drag-item]')[to].focus();
+    }
 
     function normalizeText(value) {
         return String(value || '').trim().toLowerCase();
@@ -174,26 +225,30 @@
         itensTableBody.innerHTML = '';
 
         if (!state.itens.length) {
-            itensTableBody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">Nenhum item adicionado.</td></tr>';
+            itensTableBody.innerHTML = '<tr><td colspan="9" class="text-center text-muted">Nenhum item adicionado.</td></tr>';
             updateSummary();
             return;
         }
 
         state.itens.forEach((item, index) => {
             const row = document.createElement('tr');
+            row.dataset.rowIndex = index;
+            const quantityInput = (field, label) => `<input type="number" class="form-control form-control-sm" style="min-width: 85px" min="0" step="0.001" inputmode="decimal" data-item-field="${field}" value="${item[field]}" aria-label="${label} do item ${index + 1}">`;
             row.innerHTML = `
-                <td>${index + 1}</td>
-                <td>${escapeHtml(item.descricao)}</td>
-                <td>${formatDecimalInput(item.quantidade_total, 3)}</td>
-                <td>${formatDecimalInput(item.quantidade_loja, 3)}</td>
-                <td>${formatDecimalInput(item.quantidade_estoque_auxiliar, 3)}</td>
-                <td>${formatMoney(item.custo_unitario)}</td>
-                <td>${formatMoney(item.subtotal_item)}</td>
+                <td class="text-nowrap"><button type="button" draggable="true" data-drag-item class="btn btn-sm btn-outline-secondary" style="cursor: grab" aria-label="Mover item ${index + 1}" title="Arraste para mover ou use Alt + seta para cima/baixo">↕</button> ${index + 1}</td>
+                <td style="min-width: 200px">${escapeHtml(item.descricao)}<div class="small text-danger" data-item-error>${escapeHtml(itemError(item))}</div></td>
+                <td>${quantityInput('quantidade_total', 'Quantidade total')}</td>
+                <td>${quantityInput('quantidade_loja', 'Quantidade loja')}</td>
+                <td>${quantityInput('quantidade_estoque_auxiliar', 'Quantidade estoque auxiliar')}</td>
+                <td><input type="text" class="form-control form-control-sm" style="min-width: 100px" inputmode="decimal" data-item-field="custo_unitario" value="${escapeAttribute(item.custo_unitario.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 }))}" aria-label="Custo unitário do item ${index + 1}"></td>
+                <td><input type="text" class="form-control form-control-sm" style="min-width: 100px" inputmode="decimal" data-money-input data-item-field="desconto_valor" value="${escapeAttribute(formatDecimalInput(item.desconto_valor))}" aria-label="Desconto em reais do item ${index + 1}"></td>
+                <td class="text-nowrap" data-item-subtotal>${formatMoney(item.subtotal_item)}</td>
                 <td><button type="button" class="btn btn-sm btn-outline-danger" data-item-index="${index}">Remover</button></td>
             `;
             itensTableBody.appendChild(row);
         });
 
+        bindMoneyInputs(itensTableBody);
         updateSummary();
     }
 
@@ -232,10 +287,10 @@
     function addItem() {
         hideFeedback();
         const produto = findProdutoByName(produtoBusca.value);
-        const quantidadeTotal = parseDecimal(itemQuantidadeTotal.value);
-        const quantidadeLoja = parseDecimal(itemQuantidadeLoja.value);
-        const quantidadeEstoque = parseDecimal(itemQuantidadeEstoque.value);
-        const custoUnitario = parseDecimal(itemCustoUnitario.value);
+        const quantidadeTotal = roundDecimal(parseDecimal(itemQuantidadeTotal.value), 3);
+        const quantidadeLoja = roundDecimal(parseDecimal(itemQuantidadeLoja.value), 3);
+        const quantidadeEstoque = roundDecimal(parseDecimal(itemQuantidadeEstoque.value), 3);
+        const custoUnitario = roundDecimal(parseDecimal(itemCustoUnitario.value), 4);
 
         if (!produto) {
             showFeedback('warning', 'Selecione um produto existente ou cadastre um novo produto.');
@@ -247,7 +302,7 @@
             return;
         }
 
-        if (Math.abs((quantidadeLoja + quantidadeEstoque) - quantidadeTotal) > 0.001) {
+        if (quantidadeLoja < 0 || quantidadeEstoque < 0 || Math.abs((quantidadeLoja + quantidadeEstoque) - quantidadeTotal) > 0.001) {
             showFeedback('warning', 'A soma entre loja e estoque auxiliar deve ser igual a quantidade total.');
             return;
         }
@@ -259,8 +314,10 @@
             quantidade_loja: quantidadeLoja,
             quantidade_estoque_auxiliar: quantidadeEstoque,
             custo_unitario: Number(custoUnitario.toFixed(4)),
-            subtotal_item: Number((quantidadeTotal * custoUnitario).toFixed(2))
+            desconto_valor: 0,
+            subtotal_item: roundDecimal(quantidadeTotal * custoUnitario, 2)
         });
+        clearSort();
 
         produtoBusca.value = '';
         itemQuantidadeTotal.value = '1';
@@ -272,6 +329,9 @@
 
     function generateParcelas() {
         hideFeedback();
+        if (!validateItems()) {
+            return;
+        }
         const totalNota = getTotais().totalNota;
         const quantidade = Math.max(1, Number(qtdParcelas.value || 1));
 
@@ -477,6 +537,15 @@
         }
     }
 
+    function validateItems() {
+        const invalidIndex = state.itens.findIndex((item) => itemError(item));
+        if (invalidIndex !== -1) {
+            showFeedback('warning', `Item ${invalidIndex + 1}: ${itemError(state.itens[invalidIndex])}`);
+            return false;
+        }
+        return true;
+    }
+
     function validateBeforeSubmit() {
         syncFornecedor();
 
@@ -497,6 +566,10 @@
 
         if (!state.parcelas.length) {
             showFeedback('warning', 'Gere ou informe as parcelas antes de salvar.', 'purchase.installments_required');
+            return false;
+        }
+
+        if (!validateItems()) {
             return false;
         }
 
@@ -542,6 +615,7 @@
                     quantidade_loja: item.quantidade_loja,
                     quantidade_estoque_auxiliar: item.quantidade_estoque_auxiliar,
                     custo_unitario: item.custo_unitario,
+                    desconto_valor: item.desconto_valor,
                     subtotal_item: item.subtotal_item
                 })),
                 parcelas: state.parcelas.map((parcela, index) => ({
@@ -587,6 +661,8 @@
         state.fornecedorId = 0;
         state.itens = [];
         state.parcelas = [];
+        clearSort();
+        draggedItem = null;
         dataEmissao.value = hoje;
         dataEntrada.value = hoje;
         itemQuantidadeTotal.value = '1';
@@ -624,6 +700,105 @@
         if (condicaoPagamento.value === 'vista') {
             qtdParcelas.value = '1';
         }
+    });
+
+    itensTableHead.addEventListener('click', (event) => {
+        const header = event.target.closest('[data-sort]');
+        if (!header) {
+            return;
+        }
+        const field = header.dataset.sort;
+        const direction = state.sort && state.sort.field === field ? -state.sort.direction : 1;
+        state.sort = { field, direction };
+        state.itens.sort((left, right) => direction * (field === 'descricao'
+            ? left.descricao.localeCompare(right.descricao, 'pt-BR', { sensitivity: 'base', numeric: true })
+            : left[field] - right[field]));
+        updateSortHeaders();
+        renderItens();
+    });
+
+    itensTableBody.addEventListener('input', (event) => {
+        const input = event.target.closest('[data-item-field]');
+        if (!input) {
+            return;
+        }
+        const row = input.closest('[data-row-index]');
+        const item = state.itens[Number(row.dataset.rowIndex)];
+        const field = input.dataset.itemField;
+        const decimals = field === 'custo_unitario' ? 4 : (field === 'desconto_valor' ? 2 : 3);
+        item[field] = roundDecimal(parseDecimal(input.value), decimals);
+        updateItemSubtotal(item);
+        row.querySelector('[data-item-subtotal]').textContent = formatMoney(item.subtotal_item);
+        row.querySelector('[data-item-error]').textContent = itemError(item);
+        clearSort();
+        updateSummary();
+    });
+
+    itensTableBody.addEventListener('change', (event) => {
+        const input = event.target.closest('[data-item-field]');
+        if (!input) {
+            return;
+        }
+        const item = state.itens[Number(input.closest('[data-row-index]').dataset.rowIndex)];
+        const field = input.dataset.itemField;
+        input.value = field === 'custo_unitario'
+            ? item[field].toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
+            : (field === 'desconto_valor' ? formatDecimalInput(item[field]) : String(item[field]));
+    });
+
+    itensTableBody.addEventListener('dragstart', (event) => {
+        const handle = event.target.closest('[data-drag-item]');
+        if (!handle) {
+            event.preventDefault();
+            return;
+        }
+        const row = handle.closest('[data-row-index]');
+        draggedItem = state.itens[Number(row.dataset.rowIndex)];
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', row.dataset.rowIndex);
+        event.dataTransfer.setDragImage(row, 0, 0);
+        row.classList.add('opacity-50');
+    });
+
+    itensTableBody.addEventListener('dragover', (event) => {
+        if (!draggedItem) {
+            return;
+        }
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        const target = event.target.closest('[data-row-index]');
+        itensTableBody.querySelectorAll('.table-active').forEach((row) => row.classList.remove('table-active'));
+        if (target) {
+            target.classList.add('table-active');
+        }
+    });
+
+    function endDrag() {
+        draggedItem = null;
+        itensTableBody.querySelectorAll('tr').forEach((row) => row.classList.remove('opacity-50', 'table-active'));
+    }
+
+    itensTableBody.addEventListener('drop', (event) => {
+        if (!draggedItem) {
+            return;
+        }
+        event.preventDefault();
+        const row = event.target.closest('[data-row-index]');
+        if (row) {
+            moveItem(state.itens.indexOf(draggedItem), Number(row.dataset.rowIndex));
+        }
+        endDrag();
+    });
+    itensTableBody.addEventListener('dragend', endDrag);
+
+    itensTableBody.addEventListener('keydown', (event) => {
+        const handle = event.target.closest('[data-drag-item]');
+        if (!handle || !event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) {
+            return;
+        }
+        event.preventDefault();
+        const index = Number(handle.closest('[data-row-index]').dataset.rowIndex);
+        moveItem(index, index + (event.key === 'ArrowUp' ? -1 : 1));
     });
 
     itensTableBody.addEventListener('click', (event) => {

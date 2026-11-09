@@ -28,7 +28,7 @@ if (is_array($itens)) {
             continue;
         }
 
-        $updates[$produtoId] = (int) $quantidade;
+        $updates[$produtoId] = round((float) $quantidade, 3);
     }
 }
 
@@ -52,10 +52,11 @@ $logFilePath = null;
 
 try {
     $pdo->beginTransaction();
+    (new \App\Services\ProdutoComposicaoService($pdo))->lock();
 
     $ids = array_keys($updates);
     $placeholders = implode(', ', array_fill(0, count($ids), '?'));
-    $stmtProdutos = $pdo->prepare("SELECT id, nome, {$coluna} AS saldo_anterior FROM produtos WHERE id IN ({$placeholders}) FOR UPDATE");
+    $stmtProdutos = $pdo->prepare("SELECT id, nome, tipo_produto, {$coluna} AS saldo_anterior FROM produtos WHERE id IN ({$placeholders}) FOR UPDATE");
     $stmtProdutos->execute($ids);
 
     $produtos = [];
@@ -72,7 +73,11 @@ try {
             throw new RuntimeException('Produto não encontrado para o balanço.');
         }
 
-        $saldoAnterior = (int) ($produto['saldo_anterior'] ?? 0);
+        if ($produto['tipo_produto'] === 'kit') { throw new RuntimeException('Kits não possuem saldo próprio.'); }
+        if (!is_finite($quantidadeInformada) || $quantidadeInformada < 0 || $quantidadeInformada > 999999999) {
+            throw new RuntimeException('Quantidade inválida para o inventário.');
+        }
+        $saldoAnterior = (float) ($produto['saldo_anterior'] ?? 0);
         $diferenca = $quantidadeInformada - $saldoAnterior;
         if ($diferenca === 0) {
             continue;

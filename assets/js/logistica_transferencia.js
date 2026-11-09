@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '  </div>',
       '  <div class="col-lg-3">',
       '    <label class="form-label" for="' + quantidadeInputId + '">Quantidade</label>',
-      '    <input type="number" id="' + quantidadeInputId + '" min="1" step="1" class="form-control transfer-qty-input" name="itens[' + index + '][quantidade]" required>',
+      '    <input type="number" id="' + quantidadeInputId + '" min="0.001" step="0.001" class="form-control transfer-qty-input" name="itens[' + index + '][quantidade]" required>',
       '    <div class="invalid-feedback">Saldo indisponivel para este local.</div>',
       '  </div>',
       '  <div class="col-lg-2">',

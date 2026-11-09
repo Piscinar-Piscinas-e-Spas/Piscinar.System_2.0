@@ -32,7 +32,7 @@ if (is_array($itensRecebidos)) {
         }
 
         $produtoId = (int) ($item['produto_id'] ?? 0);
-        $quantidade = (int) ($item['quantidade'] ?? 0);
+        $quantidade = round((float) ($item['quantidade'] ?? 0), 3);
 
         if ($produtoId <= 0 || $quantidade <= 0) {
             continue;
@@ -53,10 +53,11 @@ if ($itensAgrupados === []) {
 
 try {
     $pdo->beginTransaction();
+    (new \App\Services\ProdutoComposicaoService($pdo))->lock();
 
     $ids = array_keys($itensAgrupados);
     $placeholders = implode(', ', array_fill(0, count($ids), '?'));
-    $stmtProdutos = $pdo->prepare("SELECT id, nome, {$origem} AS saldo_origem FROM produtos WHERE id IN ({$placeholders}) FOR UPDATE");
+    $stmtProdutos = $pdo->prepare("SELECT id, nome, tipo_produto, {$origem} AS saldo_origem FROM produtos WHERE id IN ({$placeholders}) FOR UPDATE");
     $stmtProdutos->execute($ids);
     $produtos = [];
 
@@ -69,7 +70,8 @@ try {
             throw new RuntimeException('Produto inexistente.');
         }
 
-        $saldoOrigem = (int) ($produtos[$produtoId]['saldo_origem'] ?? 0);
+        if ($produtos[$produtoId]['tipo_produto'] === 'kit') { throw new RuntimeException('Transfira os componentes físicos do kit.'); }
+        $saldoOrigem = (float) ($produtos[$produtoId]['saldo_origem'] ?? 0);
         if ($quantidade > $saldoOrigem) {
             $pdo->rollBack();
             header('Location: ' . app_url('logistica/transferencia.php?status=saldo_insuficiente'));

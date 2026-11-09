@@ -18,6 +18,9 @@ class ProdutoService
     public function defaultData()
     {
         return [
+            'tipo_produto' => 'simples',
+            'versao_produto' => '',
+            'componentes' => [],
             'nome' => '',
             'custo' => '',
             'preco1' => '',
@@ -39,12 +42,15 @@ class ProdutoService
     public function normalize(array $input)
     {
         $data = [
+            'tipo_produto' => (string) ($input['tipo_produto'] ?? 'simples'),
+            'versao_produto' => (string) ($input['versao_produto'] ?? ''),
+            'componentes' => is_array($input['componentes'] ?? null) ? $input['componentes'] : [],
             'nome' => trim((string) ($input['nome'] ?? '')),
             'custo' => $this->toDecimal($input['custo'] ?? 0),
             'preco1' => $this->toDecimal($input['preco1'] ?? 0),
             'preco2' => $this->toDecimal($input['preco2'] ?? 0),
-            'qtdLoja' => $this->toInt($input['qtdLoja'] ?? 0),
-            'qtdEstoque' => $this->toInt($input['qtdEstoque'] ?? 0),
+            'qtdLoja' => $this->toDecimal($input['qtdLoja'] ?? 0),
+            'qtdEstoque' => $this->toDecimal($input['qtdEstoque'] ?? 0),
             'controle_estoque' => isset($input['controle_estoque']) ? 1 : 0,
             'estoque_minimo' => $this->nullableInt($input['estoque_minimo'] ?? ''),
             'ponto_compra' => $this->nullableInt($input['ponto_compra'] ?? ''),
@@ -56,6 +62,12 @@ class ProdutoService
             'confirmar_produto_similar' => !empty($input['confirmar_produto_similar']) ? 1 : 0,
         ];
 
+        if ($data['tipo_produto'] === 'kit') {
+            $data['controle_estoque'] = 0;
+            $data['qtdLoja'] = 0;
+            $data['qtdEstoque'] = 0;
+        }
+
         if ($data['controle_estoque'] === 0) {
             $data['estoque_minimo'] = null;
             $data['ponto_compra'] = null;
@@ -66,6 +78,22 @@ class ProdutoService
 
     public function validate(array $produto)
     {
+        if (!in_array($produto['tipo_produto'], ['simples', 'kit', 'composto'], true)) {
+            return AlertRenderer::make('danger', 'Tipo de produto inválido.');
+        }
+        if ($produto['tipo_produto'] === 'composto' && !$produto['controle_estoque']) {
+            return AlertRenderer::make('danger', 'Produto composto precisa de controle de estoque.');
+        }
+        foreach (['custo', 'preco1', 'preco2'] as $field) {
+            if (!is_finite($produto[$field]) || $produto[$field] < 0) {
+                return AlertRenderer::make('danger', 'Custos e preços devem ser valores não negativos válidos.');
+            }
+        }
+        foreach (['qtdLoja', 'qtdEstoque'] as $field) {
+            if (!is_finite($produto[$field]) || $produto[$field] < 0 || $produto[$field] > 999999999 || abs($produto[$field] - round($produto[$field], 3)) > 0.000001) {
+                return AlertRenderer::make('danger', 'Informe saldos não negativos com até 3 casas decimais.');
+            }
+        }
         if ($produto['nome'] === '') {
             return AlertRenderer::make('danger', 'O nome do produto e obrigatorio.');
         }
@@ -103,6 +131,8 @@ class ProdutoService
                 'alert' => $this->makeProductAlert('success', 'Produto cadastrado com sucesso!', 'products.create_success'),
                 'data' => $this->defaultData(),
             ];
+        } catch (DocumentStockException $e) {
+            return ['ok' => false, 'alert' => AlertRenderer::make('danger', $e->getMessage()), 'data' => $produto];
         } catch (Throwable $e) {
             error_log('Erro tecnico ao cadastrar produto: ' . $e->getMessage());
 
@@ -127,6 +157,8 @@ class ProdutoService
             unset($produto['produto_origem_id'], $produto['confirmar_produto_similar']);
             $this->repository->update($id, $produto);
             return ['ok' => true, 'alert' => null, 'data' => $produto];
+        } catch (DocumentStockException $e) {
+            return ['ok' => false, 'alert' => AlertRenderer::make('danger', $e->getMessage()), 'data' => $produto];
         } catch (Throwable $e) {
             error_log('Erro ao atualizar produto: ' . $e->getMessage());
 

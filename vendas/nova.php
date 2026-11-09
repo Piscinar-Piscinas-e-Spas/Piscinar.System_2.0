@@ -66,6 +66,7 @@ if ($vendaIdEdicao > 0) {
         $parcelasEdicao[] = [
             'vencimento' => (string) ($parcela['vencimento'] ?? $hojeSaoPaulo),
             'valor' => (float) ($parcela['valor_parcela'] ?? 0),
+            'valor_cliente' => isset($parcela['valor_cliente']) ? (float) $parcela['valor_cliente'] : null,
             'tipoPagamento' => (string) ($parcela['tipo_pagamento'] ?? 'PIX'),
             'manual' => true,
         ];
@@ -312,6 +313,11 @@ include '../includes/header.php';
                         </div>
 
                         <p class="context-tip mb-2">No modo parcelado, clique com o botão direito na tabela para adicionar parcela; clique duplo com o botão esquerdo em uma linha remove.</p>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="jurosMaquininha" aria-describedby="jurosMaquininhaAjuda">
+                            <label class="form-check-label" for="jurosMaquininha">Juros da maquininha</label>
+                        </div>
+                        <p class="context-tip mb-2" id="jurosMaquininhaAjuda">Primeiro divida o pagamento entre Pix e cartão. Depois marque esta opção e informe o valor final das parcelas de crédito. Os juros ficam com a operadora.</p>
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered" id="parcelasTable">
                                 <thead class="table-secondary">
@@ -328,6 +334,8 @@ include '../includes/header.php';
                                 <tbody></tbody>
                             </table>
                         </div>
+                        <div id="resumoPagamento" class="small bg-light rounded p-2 mt-2" aria-live="polite" hidden></div>
+                        <div id="erroPagamento" class="small text-danger mt-2" role="alert" hidden></div>
                         <div class="mt-3">
                             <label class="form-label" for="vendedorSelect">Vendedor responsavel</label>
                             <select id="vendedorSelect" class="form-select">
@@ -362,7 +370,7 @@ include '../includes/header.php';
     </div>
 </div>
 
-<script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-2'); ?>"></script>
+<script src="<?= app_url('assets/js/br_input_masks.js?v=telefone-mask-3'); ?>"></script>
 <script src="<?= app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'); ?>"></script>
 <script src="<?= htmlspecialchars(app_asset_url('assets/js/composicao_comercial.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script>
@@ -894,10 +902,14 @@ document.addEventListener('blur', function(e) {
                 'sales.save_error'
             );
         }
+        const erroParcelas = composicao.validarParcelas();
+        if (erroParcelas) throw new Error(erroParcelas);
+
         const payloadParcelas = estado.parcelas.map((parcela, index) => ({
             numero_parcela: index + 1,
             vencimento: parcela.vencimento || hojeSP,
             valor: Number(composicao.valorNum(parcela.valor).toFixed(2)),
+            valor_cliente: parcela.valor_cliente == null ? null : Number(parcela.valor_cliente.toFixed(2)),
             tipo_pagamento: parcela.tipoPagamento || 'PIX',
             qtd_parcelas: estado.parcelas.length,
             total_parcelas: Number(resumo.total_geral.toFixed(2))

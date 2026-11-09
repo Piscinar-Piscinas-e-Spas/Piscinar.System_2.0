@@ -26,6 +26,7 @@ class ProdutoController
             'erro_id' => ['class' => 'warning', 'texto' => 'ID inválido informado.'],
             'nao_encontrado' => ['class' => 'warning', 'texto' => 'Produto não encontrado.'],
             'erro_exclusao' => ['class' => 'danger', 'texto' => 'Erro ao excluir o produto.'],
+            'em_uso' => ['class' => 'warning', 'texto' => 'Produto vinculado a uma composição, documento ou histórico de estoque. A exclusão foi bloqueada.'],
         ];
 
         return [

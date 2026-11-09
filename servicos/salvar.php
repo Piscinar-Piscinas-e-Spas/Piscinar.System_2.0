@@ -5,6 +5,7 @@ require_once __DIR__ . '/_infra.php';
 
 use App\Services\DocumentStockException;
 use App\Services\DocumentStockService;
+use App\Services\ParcelasMaquininha;
 
 // Esse endpoint e o save principal do modulo de servicos usado pela UI atual.
 // Ele trabalha com o modelo servicos_pedidos + servicos_itens + servicos_parcelas.
@@ -100,9 +101,34 @@ foreach ($itensProduto as $index => $item) {
     }
 }
 
+// Conferir principal e valor cobrado antes de iniciar qualquer gravação.
+try {
+    $totalCalculado = 0.0;
+    foreach (array_merge($itensProduto, $itensMicro) as $item) {
+        if (!is_array($item)) {
+            throw new InvalidArgumentException('Item inválido.');
+        }
+        $subtotal = max(1, (float) ($item['quantidade'] ?? 1)) * max(0, (float) ($item['valor_unitario'] ?? 0));
+        $totalCalculado += max(0, $subtotal - max(0, (float) ($item['desconto_valor'] ?? 0)));
+    }
+    $dados['frete_total'] = ParcelasMaquininha::moeda($dados['frete_total'] ?? 0);
+    $totalCalculado = round($totalCalculado + $dados['frete_total'], 2);
+    if (abs($totalCalculado - ParcelasMaquininha::moeda($dados['total_geral'] ?? null)) > 0.001) {
+        throw new InvalidArgumentException('O total do serviço difere da composição dos itens.');
+    }
+    if (!$parcelas) {
+        $parcelas = [['vencimento' => $dataServico, 'valor' => $totalCalculado, 'tipo' => 'PIX']];
+    }
+    $parcelas = ParcelasMaquininha::normalizar($parcelas, $totalCalculado);
+    $dados['total_geral'] = $totalCalculado;
+} catch (InvalidArgumentException $e) {
+    \App\Views\ApiResponse::send(422, ['status' => false, 'mensagem' => $e->getMessage()]);
+}
+
 try {
     // A transacao protege cabecalho, itens, parcelas, estoque e auditoria do save.
     $pdo->beginTransaction();
+    (new \App\Services\ProdutoComposicaoService($pdo))->lock();
 
     if ($servicoIdEdicao > 0) {
         $stmtServicoAtual = $pdo->prepare(
@@ -263,19 +289,9 @@ try {
     $stmtParcela = $pdo->prepare(
         'INSERT INTO servicos_parcelas (
             servico_id, numero_parcela, vencimento, tipo_pagamento,
-            valor_parcela, qtd_parcelas, total_parcelas
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)'
+            valor_parcela, valor_cliente, qtd_parcelas, total_parcelas
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
     );
-
-    if (!$parcelas) {
-        // Se a UI nao mandar parcela, o sistema assume pagamento unico
-        // no valor total do serviço para nao deixar o financeiro sem vencimento.
-        $parcelas = [[
-            'vencimento' => $dataServico,
-            'valor' => (float) ($dados['total_geral'] ?? 0),
-            'tipo' => 'PIX'
-        ]];
-    }
 
     $qtdParcelas = count($parcelas);
     foreach (array_values($parcelas) as $index => $parcela) {
@@ -288,6 +304,7 @@ try {
             (string) ($parcela['vencimento'] ?? $dataServico),
             (string) ($parcela['tipo'] ?? 'PIX'),
             (float) ($parcela['valor'] ?? 0),
+            $parcela['valor_cliente'] ?? null,
             $qtdParcelas,
             (float) ($dados['total_geral'] ?? 0),
         ]);

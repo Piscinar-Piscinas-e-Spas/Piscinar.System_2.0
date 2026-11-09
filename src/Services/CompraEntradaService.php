@@ -165,6 +165,8 @@ class CompraEntradaService
                     'id_compra_entrada' => $compraId,
                 ],
             ];
+        } catch (DocumentStockException $e) {
+            return $this->error(422, $e->getMessage());
         } catch (Throwable $e) {
             error_log('Erro ao salvar compra/entrada: ' . $e->getMessage());
             return $this->error(500, 'Erro ao salvar a entrada de mercadoria.');
@@ -179,6 +181,7 @@ class CompraEntradaService
         $quantidadeLoja = round($this->toDecimal($item['quantidade_loja'] ?? 0), 3);
         $quantidadeEstoqueAuxiliar = round($this->toDecimal($item['quantidade_estoque_auxiliar'] ?? 0), 3);
         $custoUnitario = round($this->toDecimal($item['custo_unitario'] ?? 0), 4);
+        $descontoValor = round($this->toDecimal($item['desconto_valor'] ?? 0), 2);
         $subtotalItemInformado = round($this->toDecimal($item['subtotal_item'] ?? 0), 2);
 
         if ($produtoId <= 0) {
@@ -201,7 +204,11 @@ class CompraEntradaService
             return ['error' => $this->error(422, 'Custo unitario invalido no item ' . ($idx + 1) . '.')];
         }
 
-        $subtotalCalculado = round($quantidadeTotal * $custoUnitario, 2);
+        $subtotalBruto = round($quantidadeTotal * $custoUnitario, 2);
+        if (!is_finite($descontoValor) || $descontoValor < 0 || $descontoValor > $subtotalBruto) {
+            return ['error' => $this->error(422, 'Desconto invalido no item ' . ($idx + 1) . '.')];
+        }
+        $subtotalCalculado = round($subtotalBruto - $descontoValor, 2);
         if (!$this->almostEquals($subtotalCalculado, $subtotalItemInformado, 0.05)) {
             return ['error' => $this->error(422, 'Subtotal inconsistente no item ' . ($idx + 1) . '.')];
         }
@@ -213,6 +220,7 @@ class CompraEntradaService
             'quantidade_loja' => $quantidadeLoja,
             'quantidade_estoque_auxiliar' => $quantidadeEstoqueAuxiliar,
             'custo_unitario' => $custoUnitario,
+            'desconto_valor' => $descontoValor,
             'subtotal_item' => $subtotalCalculado,
         ];
     }

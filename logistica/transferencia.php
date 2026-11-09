@@ -10,12 +10,12 @@ $toastMap = [
 ];
 $toast = $toastMap[$status] ?? null;
 
-$produtos = $pdo->query('SELECT id, nome, grupo, qtdLoja, qtdEstoque, estoque_minimo FROM produtos ORDER BY nome ASC')->fetchAll();
+$produtos = $pdo->query('SELECT id, nome, grupo, qtdLoja, qtdEstoque, estoque_minimo FROM produtos WHERE tipo_produto <> \'kit\' ORDER BY nome ASC')->fetchAll();
 $sugestoes = $pdo->query('
     SELECT id, nome, grupo, qtdLoja, qtdEstoque, estoque_minimo,
            GREATEST(LEAST(COALESCE(estoque_minimo, 0) - COALESCE(qtdLoja, 0), COALESCE(qtdEstoque, 0)), 0) AS quantidade_sugerida
     FROM produtos
-    WHERE COALESCE(estoque_minimo, 0) > COALESCE(qtdLoja, 0)
+    WHERE tipo_produto <> \'kit\' AND COALESCE(estoque_minimo, 0) > COALESCE(qtdLoja, 0)
       AND COALESCE(qtdEstoque, 0) > 0
     ORDER BY nome ASC
 ')->fetchAll();

@@ -144,12 +144,13 @@ include '../includes/header.php';
                                 <thead class="table-primary">
                                     <tr>
                                         <th>#</th>
-                                        <th>Produto</th>
-                                        <th>Qtd total</th>
-                                        <th>Qtd loja</th>
-                                        <th>Qtd estoque auxiliar</th>
-                                        <th>Custo unitario</th>
-                                        <th>Subtotal</th>
+                                        <th data-sort="descricao" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Produto <span data-sort-icon aria-hidden="true">↕</span></button></th>
+                                        <th data-sort="quantidade_total" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Qtd total <span data-sort-icon aria-hidden="true">↕</span></button></th>
+                                        <th data-sort="quantidade_loja" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Qtd loja <span data-sort-icon aria-hidden="true">↕</span></button></th>
+                                        <th data-sort="quantidade_estoque_auxiliar" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Qtd estoque auxiliar <span data-sort-icon aria-hidden="true">↕</span></button></th>
+                                        <th data-sort="custo_unitario" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Custo unitario <span data-sort-icon aria-hidden="true">↕</span></button></th>
+                                        <th data-sort="desconto_valor" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Desconto (R$) <span data-sort-icon aria-hidden="true">↕</span></button></th>
+                                        <th data-sort="subtotal_item" aria-sort="none"><button type="button" class="btn btn-sm p-0 fw-bold text-start">Subtotal <span data-sort-icon aria-hidden="true">↕</span></button></th>
                                         <th>Acao</th>
                                     </tr>
                                 </thead>
@@ -157,6 +158,7 @@ include '../includes/header.php';
                             </table>
                         </div>
                         <div class="small text-muted mt-2">Cada item precisa distribuir 100% da quantidade entre Loja e Estoque Auxiliar.</div>
+                        <div class="small text-muted">Edite os campos na tabela. O desconto em reais se aplica ao total do item. Clique nos cabeçalhos para alternar a ordem crescente/decrescente ou arraste pela alça ↕. Use Alt + ↑/↓ na alça para mover pelo teclado.</div>
                     </div>
                 </div>
             </div>
@@ -171,7 +173,7 @@ include '../includes/header.php';
                                 <input type="text" class="form-control" id="valorFrete" inputmode="decimal" value="0,00" data-money-input>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label" for="valorDesconto">Desconto</label>
+                                <label class="form-label" for="valorDesconto">Desconto adicional</label>
                                 <input type="text" class="form-control" id="valorDesconto" inputmode="decimal" value="0,00" data-money-input>
                             </div>
                             <div class="col-md-4">
@@ -257,7 +259,7 @@ window.compraEntradaBootstrap = {
     }
 };
 </script>
-<script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js?v=telefone-mask-2'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<script src="<?= htmlspecialchars(app_url('assets/js/br_input_masks.js?v=telefone-mask-3'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/cep_lookup.js?v=endereco-com-cep-1'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_url('assets/js/cnpj_lookup.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 <script src="<?= htmlspecialchars(app_asset_url('assets/js/compra_entrada.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
