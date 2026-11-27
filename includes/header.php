@@ -28,6 +28,7 @@
     $servicosActive = strpos($currentRoute, '/servicos/') !== false ? ' active' : '';
     $comprasActive = strpos($currentRoute, '/compras/') !== false ? ' active' : '';
     $styleActive = strpos($currentRoute, '/assets/css/') !== false ? ' active' : '';
+    $refinedModule = preg_match('~^/(vendas|servicos|compras|despesas)/~', $currentRoute) === 1;
 ?>
 
 <!DOCTYPE html>
@@ -88,7 +89,7 @@
     <script src="<?= htmlspecialchars(app_asset_url('assets/js/theme_preference.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
     <script src="<?= htmlspecialchars(app_asset_url('assets/js/app_speech_feedback.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 </head>
-<body>
+<body<?= $refinedModule ? ' class="app-refined"' : '' ?>>
     <?php
         // Esses dados alimentam o menu de conta e o painel lateral do usuario autenticado.
         $authUser = function_exists('auth_user') ? auth_user() : null;

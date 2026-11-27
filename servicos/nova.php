@@ -243,7 +243,7 @@ include '../includes/header.php';
                             </table>
                         </div>
 
-                        <div class="border rounded p-3" style="background:#fff7e6;border-color:#ffb84d !important;">
+                        <div class="border rounded p-3 microservices-panel">
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-5">
                                     <label class="form-label" for="microDescricao">Micro-serviço</label>
@@ -265,7 +265,7 @@ include '../includes/header.php';
 
                         <div class="table-responsive mt-3">
                             <table class="table table-sm table-bordered align-middle" id="itensMicroTable">
-                                <thead style="background:#ffd79a;">
+                                <thead class="microservices-heading">
                                     <tr>
                                       <th>Item</th>
                                       <th>Descrição</th>

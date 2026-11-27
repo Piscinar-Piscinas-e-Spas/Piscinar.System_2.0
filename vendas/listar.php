@@ -394,6 +394,53 @@ include '../includes/header.php';
         const dashboardFiltros = <?= json_encode($filtrosDashboard, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
         const dashboardConteudo = document.getElementById('dashboardVendasCollapse');
         let graficoInicializado = false;
+        let graficoVendas = null;
+
+        // Resolve CSS tokens on every update so an open chart follows theme changes.
+        // Explicit hover colors avoid Chart.js deriving RGB colors from OKLCH strings.
+        const temaGraficoVendas = {
+            id: 'piscinarSalesTheme',
+            beforeUpdate(chart) {
+                const styles = getComputedStyle(document.body);
+                const token = (name) => styles.getPropertyValue(name).trim();
+                const principal = ['light', 'dark'].includes(document.documentElement.dataset.appTheme);
+                chart.data.datasets.forEach((dataset, index) => {
+                    const name = index === 0 ? 'primary' : 'success';
+                    const stroke = token(`--app-chart-${name}`);
+                    const fill = token(`--app-chart-${name}-fill`);
+                    Object.assign(dataset, {
+                        borderColor: stroke,
+                        backgroundColor: fill,
+                        hoverBorderColor: stroke,
+                        hoverBackgroundColor: fill,
+                        pointBorderColor: stroke,
+                        pointBackgroundColor: stroke,
+                        pointHoverBorderColor: stroke,
+                        pointHoverBackgroundColor: stroke
+                    });
+                });
+                const text = principal ? token('--refined-text') : Chart.defaults.color;
+                const grid = principal ? token('--refined-border') : Chart.defaults.borderColor;
+                Object.values(chart.options.scales).forEach((scale) => {
+                    scale.ticks.color = text;
+                    scale.grid.color = grid;
+                    scale.border.color = grid;
+                });
+                chart.options.plugins.legend.labels.color = text;
+                const defaults = Chart.defaults.plugins.tooltip;
+                Object.assign(chart.options.plugins.tooltip, {
+                    backgroundColor: principal ? token('--refined-surface') : defaults.backgroundColor,
+                    titleColor: principal ? text : defaults.titleColor,
+                    bodyColor: principal ? text : defaults.bodyColor,
+                    borderColor: principal ? token('--refined-control') : defaults.borderColor,
+                    borderWidth: principal ? 1 : defaults.borderWidth
+                });
+            }
+        };
+
+        window.addEventListener('app-theme-change', () => {
+            if (graficoVendas) graficoVendas.update('none');
+        });
 
         document.querySelectorAll('.js-toggle-section').forEach((botao) => {
             botao.addEventListener('click', () => {
@@ -509,16 +556,15 @@ include '../includes/header.php';
 
                     const tipoGrafico = payload.agrupamento === 'mes' ? 'bar' : 'line';
 
-                    new Chart(graficoCanvas.getContext('2d'), {
+                    graficoVendas = new Chart(graficoCanvas.getContext('2d'), {
                         type: tipoGrafico,
+                        plugins: [temaGraficoVendas],
                         data: {
                             labels: payload.labels,
                             datasets: [
                                 {
                                     label: 'Faturamento (R$)',
                                     data: payload.series?.faturamento || [],
-                                    borderColor: '#0d6efd',
-                                    backgroundColor: 'rgba(13, 110, 253, 0.25)',
                                     borderWidth: 2,
                                     fill: tipoGrafico === 'line',
                                     tension: 0.2,
@@ -527,8 +573,6 @@ include '../includes/header.php';
                                 {
                                     label: 'Quantidade de vendas',
                                     data: payload.series?.quantidade_vendas || [],
-                                    borderColor: '#198754',
-                                    backgroundColor: 'rgba(25, 135, 84, 0.35)',
                                     borderWidth: 2,
                                     type: 'line',
                                     tension: 0.2,
@@ -539,11 +583,13 @@ include '../includes/header.php';
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
+                            animations: { colors: false },
                             interaction: {
                                 mode: 'index',
                                 intersect: false
                             },
                             scales: {
+                                x: {},
                                 y: {
                                     position: 'left',
                                     beginAtZero: true,
